@@ -99,7 +99,8 @@ async def android_configs():
     """实例列表：面板靠它判定「服务是否活着」，并标出正在运行的那几份配置。"""
     names = _config_names()
     running = [name for name in names if _is_alive(name)]
-    return {'configs': names, 'running': running}
+    warning = [name for name in names if _runner_state_code(name) == 'warning']
+    return {'configs': names, 'running': running, 'warning': warning}
 
 
 @android_app.get('/status')
