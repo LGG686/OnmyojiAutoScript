@@ -327,7 +327,7 @@ window_background >>> DroidCast_raw >  ADB_nc >> DroidCast > uiautomator2 ~= ADB
     </message>
 	<message>
         <source>low_spec_mode_help</source>
-        <translation>默认关闭。开启后截图帧保留 10 秒，OCR 改用小模型，并将图像对比阈值统一降低 0.1。修改后需停止当前运行的脚本，再重新启动脚本生效。</translation>
+        <translation>默认关闭。开启后 OCR 改用 small 档模型，降低内存占用，代价是文字识别率降低。修改后需停止当前运行的脚本，再重新启动脚本生效。</translation>
     </message>
 	<message>
         <source>Resource Precache Enable</source>

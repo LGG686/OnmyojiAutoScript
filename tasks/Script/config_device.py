@@ -91,6 +91,11 @@ class Device(BaseModel):
         default=False,
         description='resource_precache_enable_help',
     )
+    # 低配模式：OCR 改用 small 档模型，牺牲小 ROI 的识别率换内存
+    low_spec_mode: bool = Field(
+        default=False,
+        description='low_spec_mode_help',
+    )
 
 
 if __name__ == '__main__':
