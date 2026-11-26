@@ -5,14 +5,39 @@ from module.logger import logger
 from tasks.DraftDuel.strategy import lineup
 from tasks.DraftDuel.strategy.panel_weights import model, template_for
 
+# gen3 排名修正系数：panel_model 是本地 round=50 训练产物，部分式神（如歌留多/市加美）
+# 与 gen3 遥测排序倒挂；用 gen3 模型分做小幅线性修正，不改动 panel_model 本身。
+GEN3_DRAFT_ADJUST_SCALE = 0.4
+_GEN3_PAIR_CACHE = None
+
+
+def _gen3_hero(name):
+    return lineup.GEN3_PACK.get('heroes', {}).get(name, {})
+
+
+def _gen3_pair_table():
+    global _GEN3_PAIR_CACHE
+    if _GEN3_PAIR_CACHE is None:
+        table = {}
+        for a, b, weight in lineup.GEN3_PACK.get('synergy_pairs', ()):
+            table[frozenset((a, b))] = weight
+        for a, b, weight in lineup.GEN3_PACK.get('conflict_pairs', ()):
+            table[frozenset((a, b))] = weight
+        _GEN3_PAIR_CACHE = table
+    return _GEN3_PAIR_CACHE
+
 
 def choose_pick(owner, offers, team=(), *, template_keys=None):
     offers = tuple(offers)
     if template_keys:
         candidates = [(name, template_for(name, template_keys.get(name))) for name in offers if name not in team]
         if candidates and all(row for _, row in candidates):
-            name, row = max(candidates, key=lambda candidate: candidate[1]['draft'])
-            return lineup.Pick(name, row['draft'], ('第 50 轮模板选卡权重', row['key']), ())
+            def adjusted(item):
+                name, row = item
+                return row['draft'] + _gen3_hero(name).get('model_score', 0) * GEN3_DRAFT_ADJUST_SCALE
+            name, row = max(candidates, key=adjusted)
+            return lineup.Pick(name, adjusted((name, row)),
+                               ('模板选卡权重 + gen3 排名修正', row['key']), ())
     return lineup.choose_pick(offers, team=team)
 
 
@@ -28,8 +53,15 @@ def _score(rows):
     vectors = [row['vector'] for row in rows]
     pair_scores = [sum(x * sum(m * y for m, y in zip(axis, b)) for x, axis in zip(a, data['matrix']))
                    for a, b in combinations(vectors, 2)]
-    return (data['intercept'] + sum(row['bias'] for row in rows) / len(rows)
+    base = (data['intercept'] + sum(row['bias'] for row in rows) / len(rows)
             + (sum(pair_scores) / len(pair_scores) if pair_scores else 0.))
+    # gen3 修正：式神级模型分平均 + 02 手册 pair 权重平均，同口径 ×0.4。
+    names = [row['name'] for row in rows]
+    single_adj = sum(_gen3_hero(name).get('model_score', 0) for name in names) / len(names)
+    pair_table = _gen3_pair_table()
+    gen3_pairs = [pair_table.get(frozenset((a, b)), 0) for a, b in combinations(names, 2)]
+    pair_adj = sum(gen3_pairs) / len(gen3_pairs) if gen3_pairs else 0
+    return base + (single_adj + pair_adj) * GEN3_DRAFT_ADJUST_SCALE
 
 
 def _lineups(names, locked, size):

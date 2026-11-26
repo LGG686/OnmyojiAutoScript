@@ -22,6 +22,30 @@ except Exception:  # 离线单文件测试时允许缺统计模块
 CATALOG_PATH = Path(__file__).resolve().parents[1] / 'catalog.json'
 ENCYCLOPEDIA_PATH = Path(__file__).resolve().parents[1] / 'encyclopedia.json'
 STRENGTH_PATH = Path(__file__).resolve().parents[1] / 'strength_scores.json'
+GEN3_PACK_PATH = Path(__file__).resolve().parents[1] / 'gen3_pack.json'
+
+
+def load_gen3_pack() -> dict:
+    """gen3 遥测策略包（由 tools/build_gen3_pack.py 生成）；缺失时分组走内置兜底。"""
+    if not GEN3_PACK_PATH.exists():
+        return {}
+    try:
+        return json.loads(GEN3_PACK_PATH.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+
+
+GEN3_PACK = load_gen3_pack()
+GEN3_GROUPS = GEN3_PACK.get('groups', {})
+# gen3 档位小幅修正（规则分尺度）：T0 抬、T3/T4 压，T2 不动。
+GEN3_TIER_POINTS = {'T0': 6, 'T1': 3, 'T2': 0, 'T3': -3, 'T4': -6}
+# 02 手册的拟合 pair 权重（约 ±0.2~0.36）映射到规则分尺度。
+GEN3_PAIR_WEIGHT_SCALE = 30
+# 幻境互顶惩罚：双火幻境重罚，广义幻境轻一档。
+FIRE_REALM_PENALTY = 18
+REALM_PENALTY = 10
+# 纯火冗余：第 3 个纯火起每个 -12（对应实测 -12pp）。
+PURE_FIRE_PENALTY = 12
 TIER_POINTS = {'特等': 40, '上等': 30, '中等': 20, '下等': 10}
 ENCYCLOPEDIA_POINTS = {'SS': 12, 'S': 8, 'A': 4, 'B': 0,
                        'C': -4, 'D': -8, 'E': -12}
@@ -46,7 +70,13 @@ USER_TIERS = {'莹草': '特等', '云间不见岳': '特等',
               # 六番阵容里各出现 4 套的常驻火机/辅助（百科无样本, 按实战略高定档）
               '思金神': '特等', '神无月': '特等',
               '鬼童丸': '特等', '茨木童子': '特等'}
-SUMMON_SLOT_USERS = frozenset({'猫川', '千姬', '雪御前', '跳跳妹妹', '惠比寿'})
+# 机制分组以 gen3 遥测口径为准（2026-11-27）：召唤 6 个含丑时之女。
+# 文件缺失时退回旧的 5 个内置名单，保证离线单文件可导入。
+SUMMON_SLOT_USERS = frozenset(GEN3_GROUPS.get(
+    'summon', ('猫川', '千姬', '雪御前', '跳跳妹妹', '惠比寿')))
+PURE_FIRE_SLOTS = frozenset(GEN3_GROUPS.get('pure_fire', ()))
+REALM_CONFLICT = frozenset(GEN3_GROUPS.get('realm_conflict', ()))
+FIRE_REALM_CLASH = frozenset(GEN3_GROUPS.get('fire_realm_clash', ()))
 USER_ROLES = {
     '梦山白藏主': {'support'},
     '灼华桃花妖': {'sustain'},
@@ -137,10 +167,12 @@ NO_FIRE_CORE = frozenset({'莹草', '化鲸', '荒川之主', '大夜摩天阎�
 # 用户钦定的高优先级打火: 薰(自解控 + 帮队友驱散 + 回火), 缺火时优先于其它打火机
 PRIORITY_FIRE = frozenset({'薰'})
 # 用户钦定的强单卡（2026-10-28）：百科样本少或胜率一般也算核心, 不参与 <45% 硬过滤。
-USER_STRONG_CARDS = frozenset({'蚀月吸血姬', '莹草', '化鲸', '鬼童丸'})
+USER_STRONG_CARDS = frozenset({'蚀月吸血姬', '莹草', '化鲸', '鬼童丸',
+                              # gen3 遥测全卡第一（T0、67.1% 胜率），本地旧表低估，按强卡豁免硬过滤
+                              '歌留多'})
 # 用户钦定的强输出核心：遇到就优先拿, 不受百科胜率门槛限制。
 USER_STRONG_DPS = frozenset({'蚀月吸血姬', '平将门', '季', '本真三尾狐',
-                             '化鲸', '鬼童丸', '黑童子', '茨木童子'})
+                             '化鲸', '鬼童丸', '黑童子', '茨木童子', '歌留多'})
 # 用户钦定的强组合（名单 + 加分）；能打出六番胜的阵容按强力处理, 不能当弱卡。
 USER_COMBOS = (
     (frozenset({'流光追月神', '季', '本真三尾狐'}), 30),
@@ -631,6 +663,9 @@ def team_score(names: Iterable[str], catalog: Mapping[str, Entry] = CATALOG,
                    if name in STRENGTH_SCORES
                    and isinstance(STRENGTH_SCORES[name]['combo'], (int, float))
                    else 0)
+                # gen3 档位修正：T0 +6、T1 +3、T3 -3、T4 -6
+                + GEN3_TIER_POINTS.get(
+                    GEN3_PACK.get('heroes', {}).get(name, {}).get('tier'), 0)
                 for name in team)
     for role, value in ROLE_POINTS.items():
         count = sum(role in item for item in tags)
@@ -667,6 +702,18 @@ def team_score(names: Iterable[str], catalog: Mapping[str, Entry] = CATALOG,
     elif len(team) >= 4:
         score -= 12
     score -= 20 * max(0, len(SUMMON_SLOT_USERS.intersection(team)) - 1)
+    # gen3 口径：双火幻境（辉夜/因幡/鲸汐）严禁同上，重罚；
+    # 广义幻境（帝释天/花鸟卷/月读/祸津神等）互顶轻一档，不重复计入双火部分。
+    fire_realm_members = FIRE_REALM_CLASH.intersection(team)
+    realm_members = REALM_CONFLICT.intersection(team)
+    if len(fire_realm_members) >= 2:
+        score -= FIRE_REALM_PENALTY * (len(fire_realm_members) - 1)
+    if len(realm_members) >= 2 and realm_members - fire_realm_members:
+        score -= REALM_PENALTY * (len(realm_members) - 1)
+    # gen3 口径：纯火位 ≥3 冗余，第 3 个起每个 -12。
+    pure_fire_count = len(PURE_FIRE_SLOTS.intersection(team))
+    if pure_fire_count >= 3:
+        score -= PURE_FIRE_PENALTY * (pure_fire_count - 2)
     # 表中明确写出的正向搭配。仅命中实际同队名称才加分。
     pairs = (
         ({'初音未来', '鲸汐千姬'}, 9),
@@ -694,6 +741,14 @@ def team_score(names: Iterable[str], catalog: Mapping[str, Entry] = CATALOG,
                  for name in team if SIX_WIN_FREQUENCY.get(name, 0) > 1)
     if {'帝释天', '纺愿缘结神'} <= set(team):
         score -= 8  # 组合表提示两名单拉重复。
+    # gen3 02 手册：高频正向配合 / 负向冲突对，权重 ×30 映射到规则分。
+    team_set = set(team)
+    for left, right, weight in GEN3_PACK.get('synergy_pairs', ()):
+        if left in team_set and right in team_set:
+            score += weight * GEN3_PAIR_WEIGHT_SCALE
+    for left, right, weight in GEN3_PACK.get('conflict_pairs', ()):
+        if left in team_set and right in team_set:
+            score += weight * GEN3_PAIR_WEIGHT_SCALE
     return float(score)
 
 
