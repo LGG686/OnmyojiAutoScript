@@ -1149,7 +1149,10 @@ class ScriptTask(GameUi, ReplaceShikigami, KekkaiUtilizeAssets):
         p1 = (safe_pos_x, safe_pos_y)
         p2 = (safe_pos_x, safe_pos_y - 416)
         logger.info('Swipe %s -> %s, %sS ' % (point2str(*p1), point2str(*p2), duration))
-        self.device.swipe_adb(p1, p2, duration=duration)
+        if self._is_oasaos():
+            self.device.swipe_oasaos(p1, p2, duration=duration)
+        else:
+            self.device.swipe_adb(p1, p2, duration=duration)
 
         # self.swipe(self.S_U_UP, duration=1, wait_up_time=1)
         self.device.click_record_clear()

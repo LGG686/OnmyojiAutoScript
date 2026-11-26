@@ -18,6 +18,7 @@ from module.atom.swipe import RuleSwipe
 from module.base.timer import Timer
 from module.config.config import Config
 from module.device.device import Device
+from module.device.method.oasaos import OASAOS_SERIAL
 from module.exception import ScriptError, GameStuckError, NetworkRecoveryRequired
 from module.image.rpc import get_image_client
 from module.logger import logger
@@ -61,6 +62,17 @@ class BaseTask(GlobalGameAssets, CostumeBase):
 
         # 战斗次数相关
         self.current_count = 0  # 战斗次数
+
+    def _is_oasaos(self) -> bool:
+        """当前设备是否走 Oasaos 桥（手机虚拟屏）。
+
+        判据与 AutoCheckinBigGod / PortraitUIMixin 一致：serial 哨兵值，
+        或截图方法为 oasaos。
+        """
+        if getattr(getattr(self, 'device', None), 'serial', None) == OASAOS_SERIAL:
+            return True
+        script = getattr(getattr(self, 'config', None), 'script', None)
+        return getattr(getattr(script, 'device', None), 'screenshot_method', '') == 'oasaos'
 
     def _burst(self) -> bool:
         """

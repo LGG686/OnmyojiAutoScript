@@ -834,8 +834,12 @@ class ScriptTask(GeneralBattle, GameUi, SwitchSoul, QuickLoadout, AbyssShadowsAs
         p1 = (197, 568)
         import random
         dx, dy = random.randint(-radius, radius), random.randint(-radius, radius)
-        self.device.swipe_adb(p1, (p1[0] + dx, p1[1] + dy), duration=0.5)
-        logger.info(f"Swipe {p1} to {(p1[0] + dx, p1[1] + dy)}")
+        p2 = (p1[0] + dx, p1[1] + dy)
+        if self._is_oasaos():
+            self.device.swipe_oasaos(p1, p2, duration=0.5)
+        else:
+            self.device.swipe_adb(p1, p2, duration=0.5)
+        logger.info(f"Swipe {p1} to {p2}")
 
     def get_next_dt(self, now: datetime, success: bool = False) -> datetime:
         """
