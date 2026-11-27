@@ -353,6 +353,8 @@ class ScriptTask(GameUi, Summon, DailyTriflesAssets):
                 logger.warning('There is no any luck msg')
                 break
 
+        # 等待奖励弹窗关闭后再导航，避免残留帧被误判为棋局结算页
+        self.wait_until_disappear(self.I_UI_REWARD, timeout=3)
         self.goto_page(page_main)
         self.config.daily_trifles.done_record.luck_msg_dt = datetime.now()
 
