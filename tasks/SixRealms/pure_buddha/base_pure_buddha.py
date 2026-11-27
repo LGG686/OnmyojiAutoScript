@@ -1,0 +1,22 @@
+from tasks.Component.GeneralBattle.config_general_battle import GeneralBattleConfig
+from tasks.Component.GeneralBattle.general_battle import BattleContext, BattleAction
+from tasks.SixRealms.moon_sea.base_moon_sea import BaseMoonSea
+
+
+class BasePureBuddha(BaseMoonSea):
+    """直接复用月之海战斗与奖励流程，仅把技能选择固定为第四个万相之赐。"""
+
+    def _handle_result(self, context: BattleContext, config: GeneralBattleConfig) -> BattleAction:
+        context.reward_no_battle_ts = None
+        if self.appear(self.I_BOSS_BATTLE_GIVEUP):
+            context.is_win = False
+            self.click(self.I_BOSS_BATTLE_GIVEUP, interval=0.8)
+            return BattleAction.CONTINUE
+        if self.appear(self.I_UI_CONFIRM_SAMLL):
+            self.click(self.I_UI_CONFIRM_SAMLL, interval=0.8)
+            return BattleAction.CONTINUE
+        # 净佛刹奖励四选一固定选第四个“万相之赐”
+        if self.appear(self.I_SELECT_3, interval=1.5):
+            context.is_win = True
+            self.appear_then_click(self.I_SELECT_3, interval=1)
+        return BattleAction.CONTINUE
