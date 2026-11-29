@@ -80,5 +80,31 @@ class ScriptWSManager:
             await self.disconnect(connection)
 
 
+# 跨配置的全局广播组：常驻工具（半自动点击）是全局互斥的，不属于任何脚本配置，
+# 而每个 ScriptProcess 只持有自己配置的连接。工具态要推给所有已连接的宿主，需要这一份单例。
+#
+# Global broadcast group shared across configs: the long-running tool is globally
+# exclusive and belongs to no script config, while each ScriptProcess only keeps its
+# own config's connections. Tool state must reach every connected host, so it goes
+# through this singleton.
+#
+# 这个组只做广播成员表：握手 accept 与断开 close 仍由 per-config 的 ScriptProcess
+# 负责一次，这里不重复 accept / close，避免对同一条 WebSocket 二次握手或二次关闭。
+# This group only keeps the broadcast membership list; accept()/close() stay owned
+# by the per-config ScriptProcess, so the socket is not accepted/closed twice.
+class _GlobalBroadcastGroup(ScriptWSManager):
+
+    async def connect(self, ws: WebSocket):
+        if ws not in self.active_connections:
+            self.active_connections.append(ws)
+
+    async def disconnect(self, ws: WebSocket):
+        if ws in self.active_connections:
+            self.active_connections.remove(ws)
+
+
+global_ws_manager = _GlobalBroadcastGroup()
+
+
 
 

@@ -30,6 +30,8 @@ from module.server.config_manager import (
 from module.server.i18n import Addition
 from module.server.main_manager import mm
 from module.server.script_process import ScriptProcess, ScriptState
+from module.server.script_websocket import global_ws_manager
+from module.server.tool_process import tool_process
 
 from tasks.Component.config_base import TimeDelta
 
@@ -570,11 +572,19 @@ async def websocket_endpoint(websocket: WebSocket, script_name: str):
         mm.script_process[script_name] = ScriptProcess(script_name)
     script_process = mm.script_process[script_name]
     await script_process.connect(websocket)
+    # 同时挂进全局广播组：工具态是跨配置的，新连接要能收到后续工具帧。
+    # Also register with the global group: tool state is cross-config, so a fresh
+    # connection must receive later tool frames.
+    await global_ws_manager.connect(websocket)
     log_ws_event(f"ws[{script_name}] connected")
 
     try:
         await script_process.send_json(websocket, {"state": script_process.state})
         log_ws_event(f"ws[{script_name}] connect state: {script_process.state}")
+        # 握手后首推一次当前工具态，不等下一次工具启停。
+        # Send the current tool state right after handshake instead of waiting for
+        # the next tool start/stop.
+        await script_process.send_json(websocket, {"tool": tool_process.status()})
         config = mm.config_cache(script_name)
         config.get_next()
         schedule_data = config.get_schedule_data()
@@ -601,7 +611,9 @@ async def websocket_endpoint(websocket: WebSocket, script_name: str):
     except WebSocketDisconnect:
         log_ws_event(f"ws[{script_name}] disconnect", level="warning")
         await script_process.disconnect(websocket)
+        await global_ws_manager.disconnect(websocket)
     except Exception as e:
         log_ws_event(f"ws[{script_name}] error: {type(e).__name__}: {e}", level="error")
         logger.exception(f'[{script_name}] websocket error: {e}')
         await script_process.disconnect(websocket)
+        await global_ws_manager.disconnect(websocket)

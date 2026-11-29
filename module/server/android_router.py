@@ -36,6 +36,7 @@ from module.server import hot_update
 from module.server.log_service import log_browser_service
 from module.server.main_manager import mm
 from module.server.script_process import ScriptState
+from module.server.script_websocket import global_ws_manager
 from module.server.tool_process import tool_names, tool_process
 
 android_app = APIRouter(prefix='/android', tags=['android'])
@@ -151,6 +152,7 @@ async def android_start(config: str = ''):
         return JSONResponse({'ok': False, 'error': 'no config available'}, status_code=400)
     if tool_process.alive:
         await asyncio.to_thread(tool_process.stop)
+        await global_ws_manager.broadcast_state({"tool": tool_process.status()})
     if name not in mm.script_process:
         mm.add_script_file(name)
     await mm.script_process[name].start()
@@ -252,6 +254,9 @@ async def android_tool_start(name: str = '', config: str = ''):
         await asyncio.to_thread(tool_process.start, name, config_name)
     except ValueError as error:
         return JSONResponse({'ok': False, 'error': str(error)}, status_code=400)
+    # 工具态变化推给所有已连接的宿主，App 侧不再轮询工具进程。
+    # Push the tool state to every connected host, so the app stops polling it.
+    await global_ws_manager.broadcast_state({"tool": tool_process.status()})
     return {'ok': True, 'tools': tool_names()}
 
 
@@ -259,6 +264,7 @@ async def android_tool_start(name: str = '', config: str = ''):
 async def android_tool_stop():
     """停止常驻工具；没在跑时直接成功。"""
     await asyncio.to_thread(tool_process.stop)
+    await global_ws_manager.broadcast_state({"tool": tool_process.status()})
     return {'ok': True}
 
 
