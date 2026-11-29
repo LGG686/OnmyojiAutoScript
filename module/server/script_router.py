@@ -209,6 +209,8 @@ async def config_rename(old_name: str = '', new_name: str = ''):
         del mm.script_process[old_name]
     if not mm.rename(old_name, new_name):
         raise HTTPException(status_code=400, detail='Rename failed')
+    # 旧名已从注册表摘除，新名要补回去；否则注册表与磁盘不一致，依赖注册表成员判断的接口会误判
+    mm.add_script_file(new_name)
     return True
 
 
@@ -366,14 +368,17 @@ async def script_task(script_name: str, task: str, group: str, argument: str, ty
 
 @script_app.put('/{script_name}/{task}/sync_next_run')
 async def sync_next_run(script_name: str, task: str, target_dt: str):
-    if script_name not in mm.script_process:
+    # 准入按磁盘配置判断，与 set_argument 保持一致：script_process 只是进程/广播句柄的启动快照，
+    # 改名或启动后新增的配置不一定在表里，不能据此拒绝写配置。
+    if script_name not in mm.all_script_files():
         return False
     config = mm.config_cache(script_name)
     target = datetime.strptime(target_dt, '%Y-%m-%d %H:%M:%S') if target_dt else None
     config.task_delay(task=task, success=True, target=target)
-    script_process = mm.script_process[script_name]
     config.get_next()
-    await script_process.broadcast_state({"schedule": config.get_schedule_data()})
+    script_process = mm.script_process.get(script_name)
+    if script_process is not None:
+        await script_process.broadcast_state({"schedule": config.get_schedule_data()})
     return True
 
 
