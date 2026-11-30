@@ -23,6 +23,27 @@ from tasks.WeeklyTrifles.page import page_shikigami_share, page_touch_fish
 
 class ScriptTask(GameUi, WeeklyTriflesAssets):
 
+    WECHAT_PACKAGE = 'com.tencent.mm'
+
+    def _is_oasaos(self) -> bool:
+        return getattr(self.config.script.device, 'control_method', '') == 'oasaos'
+
+    def _wechat_foreground(self) -> bool:
+        """虚拟屏前台是否微信；按包名判定，不依赖图像匹配。"""
+        component = self.device.app_current_component_oasaos()
+        return component.startswith(self.WECHAT_PACKAGE)
+
+    def _fake_share_close(self) -> None:
+        """假分享：微信分享页停留 5s 后按返回关闭，回到游戏领奖。
+
+        返回键必须显式指定虚拟屏 displayId，否则 keyevent 默认 -1 跟随物理屏
+        焦点，会落到 App 自身而不是虚拟屏里的微信窗口。
+        """
+        display_id = self.device.oasaos_display_id
+        logger.info(f'Fake share: wait 5s then press back on display {display_id}')
+        sleep(5)
+        self.device.oasaos_shell(f'input -d {display_id} keyevent KEYCODE_BACK')
+
     def run(self):
         con = self.config.weekly_trifles.trifles
         if con.share_collect:
@@ -45,8 +66,50 @@ class ScriptTask(GameUi, WeeklyTriflesAssets):
         :param wechat:
         :return:
         """
-        # 点击分享
-        # self.ui_click(wechat, self.I_WT_QR_CODE)
+        if self._is_oasaos():
+            return self._click_share_oasaos(wechat)
+        return self._click_share_image(wechat)
+
+    def _click_share_oasaos(self, wechat) -> bool:
+        """手机端假分享：点入口 -> 检测微信拉起 -> 停留 5s -> 返回关闭 -> 领奖。
+
+        游戏内是两级：点底部入口图标弹出分享面板，面板顶部还有一个微信按钮；
+        面板识别仍用游戏横屏画面的二维码模板，只有"微信是否拉起"改用前台
+        component 判定，不依赖微信页面截图。
+        """
+        wait_wechat = Timer(8).start()
+        while 1:
+            self.screenshot()
+            if self.ui_reward_appear_click():
+                logger.info('Get reward')
+                return True
+            if self._wechat_foreground():
+                break
+            if self.appear(self.I_WT_QR_CODE):
+                self.appear_then_click(
+                    self.I_WT_QR_CODE, self.C_WT_WECHAT, interval=2.5)
+            else:
+                self.appear_then_click(wechat, interval=2.5)
+            if wait_wechat.reached():
+                logger.warning('Wechat share panel not detected, skip')
+                return False
+            sleep(0.5)
+
+        self._fake_share_close()
+
+        get_timer = Timer(7).start()
+        while 1:
+            self.screenshot()
+            if self.ui_reward_appear_click():
+                logger.info('Get reward')
+                return True
+            if get_timer.reached():
+                logger.warning('Share timeout. The reward may have been obtained')
+                return False
+            sleep(0.5)
+
+    def _click_share_image(self, wechat) -> bool:
+        """模拟器旧流程：等分享二维码模板出现，再点微信按钮。"""
         while 1:
             self.screenshot()
             if self.appear(self.I_WT_QR_CODE):
@@ -54,8 +117,7 @@ class ScriptTask(GameUi, WeeklyTriflesAssets):
             if self.appear_then_click(wechat, interval=2.5):
                 continue
         logger.info('Click share')
-        get_timer = Timer(7)
-        get_timer.start()
+        get_timer = Timer(7).start()
         while 1:
             self.screenshot()
             if self.ui_reward_appear_click():
@@ -142,30 +204,7 @@ class ScriptTask(GameUi, WeeklyTriflesAssets):
         """
         logger.hr('Share collect')
         self.goto_page(page_shikigami_share)
-        # 点击分享
-        appeared = self.ui_click_until_appear_or_timeout(
-            self.I_WT_COLLECT_WECHAT, self.I_WT_QR_CODE, 1.2, 5
-        )
-        if not appeared:
-            logger.info('Not appear qr code, maybe already shared, skip')
-            return
-        logger.info('Click share')
-        get_timer = Timer(3)
-        get_timer.start()
-        while 1:
-            self.screenshot()
-
-            if self.ui_reward_appear_click():
-                logger.info('Get reward')
-                break
-
-            if self.appear_then_click(
-                self.I_WT_QR_CODE, self.C_WT_WECHAT, interval=0.8
-            ):
-                continue
-            if get_timer.reached():
-                logger.warning('Share timeout. The reward may have been obtained')
-                break
+        self.click_share(self.I_WT_COLLECT_WECHAT)
         self.goto_page(page_main)
 
     def _share_area_boss(self):

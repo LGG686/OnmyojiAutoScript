@@ -529,6 +529,31 @@ class Oasaos:
         logger.attr('App current (oasaos)', '')
         return ''
 
+    def app_current_component_oasaos(self, timeout: float = 30) -> str:
+        """返回虚拟屏前台完整组件 `包名/Activity`；取不到返回空串。
+
+        :meth:`app_current_oasaos` 只回包名，这里保留 Activity，供不靠图像匹配判定
+        第三方分享页（如微信选择会话界面）使用。
+        """
+        out = self.oasaos_shell_output(
+            'dumpsys window displays | grep -E "Display|mCurrentFocus|mFocusedApp"',
+            timeout=timeout)
+        display_id = self.oasaos_display_id
+        for block in re.split(r'\n\s*(?=Display)', out):
+            if not re.search(r'(?:displayId|mDisplayId)=%d\b' % display_id, block):
+                continue
+            match = re.search(
+                r'mCurrentFocus=Window\{[^}]*?\s([\w.$]+)/([\w.$]+)', block)
+            if not match:
+                match = re.search(
+                    r'mFocusedApp=.*?ActivityRecord\{[^}]*?\s([\w.$]+)/([\w.$]+)', block)
+            if match:
+                component = f'{match.group(1)}/{match.group(2)}'
+                logger.attr('App current component (oasaos)', component)
+                return component
+        logger.attr('App current component (oasaos)', '')
+        return ''
+
     # ---------------------------------------------------------------- 兼容钩子
 
     def get_orientation(self):
