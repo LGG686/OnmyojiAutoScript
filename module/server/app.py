@@ -64,11 +64,26 @@ if annotator_static_dir.exists():
     app.mount("/tool/annotator/static", StaticFiles(directory=str(annotator_static_dir)), name="annotator_static")
 
 
+class _NoCacheStaticFiles(StaticFiles):
+    """网页控制台静态资源：响应强制不缓存，避免热更后命中旧资源。"""
+
+    def file_response(self, full_path, stat_result, scope, status_code=200):
+        response = super().file_response(
+            full_path, stat_result, scope, status_code=status_code
+        )
+        response.headers["Cache-Control"] = "no-cache, must-revalidate"
+        return response
+
+
 # 网页控制台（OASX web）：构建时打进 web/gui，存在才挂载，缺失时容器照常启动。
 # Web console (OASX web): bundled into web/gui at build time; mounted only when present.
 oasx_web_dir = Path(__file__).resolve().parent / "web" / "gui"
 if (oasx_web_dir / "index.html").exists():
-    app.mount("/gui", StaticFiles(directory=str(oasx_web_dir), html=True), name="oasx_web")
+    app.mount(
+        "/gui",
+        _NoCacheStaticFiles(directory=str(oasx_web_dir), html=True),
+        name="oasx_web",
+    )
 
 
 async def on_startup():
