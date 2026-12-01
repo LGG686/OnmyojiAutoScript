@@ -78,7 +78,7 @@
     "roiBack": "108,141,173,122",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": "description"
+    "description": "失败的结算的椒图"
   },
   {
     "itemName": "boss_battle_again",
