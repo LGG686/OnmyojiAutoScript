@@ -1944,6 +1944,62 @@
       "overall": null,
       "overall_tier": "待定",
       "partners": "通用输出/增伤体系"
+    },
+    "洛天依": {
+      "strength": 80,
+      "strength_tier": "T1",
+      "combo": 82,
+      "overall": 80.8,
+      "overall_tier": "T1",
+      "partners": "言和/输出核心"
+    },
+    "言和": {
+      "strength": 85,
+      "strength_tier": "T1",
+      "combo": 86,
+      "overall": 85.4,
+      "overall_tier": "T1",
+      "partners": "洛天依"
+    },
+    "石长姬": {
+      "strength": 75,
+      "strength_tier": "T2",
+      "combo": 80,
+      "overall": 77.0,
+      "overall_tier": "T2",
+      "partners": "思金神/云间不见岳"
+    },
+    "咲耶": {
+      "strength": 77,
+      "strength_tier": "T2",
+      "combo": 80,
+      "overall": 78.2,
+      "overall_tier": "T2",
+      "partners": "不知火/鬼切/食灵"
+    },
+    "百羽凤凰火": {
+      "strength": 86,
+      "strength_tier": "T1",
+      "combo": 85,
+      "overall": 85.6,
+      "overall_tier": "T1",
+      "partners": "禅心云外镜/鬼王酒吞童子"
+    },
+    "大天狗·高天铁羽": {
+      "strength": 73,
+      "strength_tier": "T2",
+      "combo": 75,
+      "overall": 73.8,
+      "overall_tier": "T2",
+      "partners": "千姬/缘结神"
+    },
+    "笼梦祸津神": {
+      "strength": 89,
+      "strength_tier": "T0",
+      "combo": 95,
+      "overall": 91.4,
+      "overall_tier": "T0",
+      "partners": "思金神/蚀月吸血姬"
     }
   },
   "combinations": [
