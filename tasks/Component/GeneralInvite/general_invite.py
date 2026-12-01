@@ -348,6 +348,12 @@ class GeneralInvite(BaseTask, GeneralInviteAssets):
                 break
             if self.appear_then_click(self.I_ADD_2, interval=1):
                 continue
+            if self.is_in_room(False) and self.room_type == RoomType.NORMAL_3:
+                if not self.appear(self.I_ADD_1) and not self.appear(self.I_ADD_2):
+                    logger.info('Room filled while preparing another invitation')
+                    return True
+                if self.appear_then_click(self.I_ADD_1, interval=1):
+                    continue
             if self.appear_then_click(self.I_ADD_5_4, interval=1):
                 continue
             if self.appear_then_click(self.I_ADD_SEA, interval=1):
