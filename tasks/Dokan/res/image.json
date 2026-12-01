@@ -350,16 +350,6 @@
     "description": "状态：道馆投票 继续突破"
   },
   {
-    "itemName": "ryou_dokan_quit_battle_ensure",
-    "imageName": "res_ryou_dokan_quit_battle_ensure.png",
-    "profile": "High",
-    "roiFront": "0,0,1280,720",
-    "roiBack": "0,0,1280,720",
-    "method": "Template matching",
-    "threshold": 0.8,
-    "description": "道馆战斗界面 点击退出按钮后 弹出的确认按钮"
-  },
-  {
     "itemName": "ryou_dokan_exit_ensure",
     "imageName": "res_ryou_dokan_exit_ensure.png",
     "profile": "High",

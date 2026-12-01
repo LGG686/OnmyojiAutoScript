@@ -104,8 +104,8 @@ class ScriptTask(GameUi, SwitchSoul, GeneralBattle, DokanAssets):
             self.screenshot()
             if self.appear(self.I_RYOU_DOKAN_CENTER_TOP):
                 return True
-            if self.appear(self.I_RYOU_DOKAN_QUIT_BATTLE_ENSURE):
-                self.ui_click_until_disappear(self.I_RYOU_DOKAN_QUIT_BATTLE_ENSURE)
+            if self.appear(self.I_UI_CONFIRM):
+                self.ui_click_until_disappear(self.I_UI_CONFIRM)
                 return True
             self.screenshot()
             if not self.appear(self.I_RYOU_DOKAN_CENTER_TOP):
