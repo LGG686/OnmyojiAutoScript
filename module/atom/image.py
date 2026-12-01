@@ -558,7 +558,6 @@ class RuleImage(RuleImageMallResourceMixin):
         """
         image = self.corp(image, self.roi_front)
         average_color = cv2.mean(image)
-        self.debug_mode = True
         if self.debug_mode:
             logger.info(f'{self.name} average_color: {average_color}, template: {color}, bias: {bias}')
         for i in range(3):
