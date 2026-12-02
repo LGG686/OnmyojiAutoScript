@@ -3,12 +3,24 @@
 # github https://github.com/runhey
 import time
 
+from module.base.timer import Timer
 from module.logger import logger
 
-from tasks.GameUi.page import page_main, page_summon
+from tasks.GameUi.page import page_summon
 from tasks.GameUi.game_ui import GameUi
 from tasks.WeeklyPurchase.assets import WeeklyPurchaseAssets
 from tasks.WeeklyPurchase.config import Shrine as ConfigShrine
+
+# 每档价格，单位御灵券（金币不能用于神龛）
+BLACK_PRICE = 1500
+WHITE_FIVE_PRICE = 1200
+WHITE_FOUR_PRICE = 200
+# 详情弹窗的打开/关闭等待上限
+OPEN_TIMEOUT = 6
+CLOSE_TIMEOUT = 6
+# 购买后等待奖励弹窗
+REWARD_APPEAR_TIMEOUT = 3
+REWARD_DISMISS_TIMEOUT = 6
 
 
 class Shrine(GameUi, WeeklyPurchaseAssets):
@@ -42,84 +54,95 @@ class Shrine(GameUi, WeeklyPurchaseAssets):
             logger.warning('OCR current money failed')
             return False
         if current >= mix:
-            logger.info('Money is enough')
+            logger.info(f'Money is enough, totem pass: {current}')
             return True
-        logger.info('Money is not enough')
+        logger.info(f'Money is not enough, totem pass: {current}, need: {mix}')
         return False
 
-    def _check_bought(self, target) -> bool:
+    def _open_detail(self, card) -> bool:
         """
-        检查是否已经购买, 弃用，无法识别任何文字
-        :return: True 已经购买
+        商品卡片一旦兑换过就被横幅盖住，图片匹配不上，所以匹配到就说明还能买；
+        匹配不到直接跳过，不盲点坐标（不同期神龛的卡片位置会变）
         """
         self.screenshot()
-        result = target.ocr(self.device.image)
-        if '已' in result or '兑' in result or '换' in result:
-            logger.info('Already bought')
+        if not self.appear(card):
+            logger.info(f'{card.name} is not purchasable')
+            return False
+        if self.ui_click_until_appear_or_timeout(card, self.I_S_POPUP, interval=1, timeout=OPEN_TIMEOUT):
             return True
-        logger.info('Not bought')
+        logger.warning(f'Open detail failed: {card.name}')
         return False
+
+    def _close_detail(self) -> bool:
+        """
+        点弹窗外空白关闭详情，带超时与点击次数上限，避免连点触发 GameTooManyClickError
+        """
+        if self.ui_click_until_disappear(self.I_S_POPUP, click_target=self.C_S_POPUP_CLOSE,
+                                         timeout=CLOSE_TIMEOUT, max_clicks=3, confirm_frames=2):
+            return True
+        logger.warning('Close detail failed')
+        return False
+
+    def _wait_reward(self) -> bool:
+        """
+        购买后等待获得奖励弹窗，只点奖励弹窗本身，不盲点页面
+        """
+        timer = Timer(REWARD_APPEAR_TIMEOUT)
+        timer.start()
+        while not timer.reached():
+            self.screenshot()
+            if self.appear(self.I_UI_REWARD, threshold=0.6):
+                break
+        else:
+            logger.warning('Reward popup not shown')
+            return False
+
+        timer = Timer(REWARD_DISMISS_TIMEOUT)
+        timer.start()
+        while not timer.reached():
+            self.screenshot()
+            self.ui_reward_appear_click()
+            if not self.appear(self.I_UI_REWARD, threshold=0.6):
+                logger.info('Get reward success')
+                return True
+        logger.warning('Reward popup not dismissed')
+        return False
+
+    def _buy(self) -> bool:
+        """
+        点击价格条即购买，随后等奖励弹窗确认真的买到了
+        """
+        self.click(self.I_S_BUY_BTN)
+        if not self._wait_reward():
+            logger.warning('Buy reward not shown, skip')
+            self._close_detail()
+            return False
+        self._close_detail()
+        return True
 
     def shrine_black_daruma(self):
         logger.hr('Shrine black daruma', 2)
-        self.screenshot()
-        if not self.shrine_check_money(1500):
+        if not self.shrine_check_money(BLACK_PRICE):
             return
-        if not self.appear(self.I_S_BLACK):
-            logger.info('Already bought black daruma')
+        if not self._open_detail(self.I_S_BLACK):
             return
-        self.ui_click(self.I_S_BLACK, self.I_S_CHECK_BLACK)
-        self.screenshot()
-        if not self.appear(self.I_S_BUY_BLACK, threshold=0.6):
-            logger.info('Already bought black daruma')
-            self.ui_click_until_disappear(self.I_UI_BACK_RED)
-            time.sleep(0.5)
-            return
-        self.ui_click(self.I_S_BUY_BLACK, self.I_S_CONFIRM_BLACK)
-        self.ui_get_reward(self.I_S_CONFIRM_BLACK)
-        self.ui_click_until_disappear(self.I_UI_BACK_RED)
-        time.sleep(1)
+        self._buy()
 
     def shrine_white_five(self):
         logger.hr('Shrine white five', 2)
-        self.screenshot()
-        if not self.appear(self.I_S_WHITE_FIVE):
-            logger.info('White five is not available')
+        if not self.shrine_check_money(WHITE_FIVE_PRICE):
             return
-        if not self.shrine_check_money(1200):
+        if not self._open_detail(self.I_S_WHITE_FIVE):
             return
-        self.ui_click(self.I_S_WHITE_FIVE, self.I_S_CHECK_WHITE_FIVE)
-        self.screenshot()
-        if not self.appear(self.I_S_BUY_WHITE_FIVE, threshold=0.9):
-            logger.info('Already bought white five')
-            self.ui_click_until_disappear(self.I_UI_BACK_RED)
-            time.sleep(1)
-            return
-        self.ui_click(self.I_S_BUY_WHITE_FIVE, self.I_S_CONFIRM_WHITE_FIVE)
-        self.ui_get_reward(self.I_S_CONFIRM_WHITE_FIVE)
-        self.ui_click_until_disappear(self.I_UI_BACK_RED)
-        time.sleep(1)
+        self._buy()
 
     def shrine_white_four(self):
         logger.hr('Shrine white four', 2)
-        self.screenshot()
-        if not self.appear(self.I_S_WHITE_FOUR):
-            logger.info('White four is not available')
+        if not self.shrine_check_money(WHITE_FOUR_PRICE):
             return
-        if not self.shrine_check_money(400):
+        if not self._open_detail(self.I_S_WHITE_FOUR):
             return
-        self.ui_click(self.I_S_WHITE_FOUR, self.I_S_CHECK_WHITE_FOUR)
-        self.screenshot()
-        if not self.appear(self.I_S_BUY_WHITE_FOUR, threshold=0.9):
-            logger.info('Already bought white four')
-            self.ui_click_until_disappear(self.I_UI_BACK_RED)
-            time.sleep(1)
-            return
-        self.ui_click(self.I_S_BUY_WHITE_FOUR, self.I_S_CONFIRM_WHITE_FOUR)
-        self.ui_get_reward(self.I_S_CONFIRM_WHITE_FOUR)
-        self.ui_click_until_disappear(self.I_UI_BACK_RED)
-        time.sleep(1)
-
+        self._buy()
 
 
 if __name__ == '__main__':
@@ -130,9 +153,4 @@ if __name__ == '__main__':
     d = Device(c)
     t = Shrine(c, d)
 
-    # t.shrine_white_four()
     t.execute_shrine(t.config.model.weekly_purchase.shrine)
-    # t.screenshot()
-    # print(t.appear(t.I_S_BUY_WHITE_FIVE, threshold=0.9))
-
-

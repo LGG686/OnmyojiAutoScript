@@ -15,31 +15,55 @@ from module.base.timer import Timer
 from tasks.base_task import BaseTask
 from tasks.Component.Buy.assets import BuyAssets
 
+# 购买按钮的点击间隔、点击次数上限与整体超时（点不到时尽快退出，避免无限循环与连点报错）
+BUY_CLICK_INTERVAL = 2.8
+BUY_CLICK_MAX = 8
+BUY_TIMEOUT = 30
+# 点开商品详情的点击上限：点 3 次还没出现弹窗，说明打不开（例如与店主的羁绊不够），直接跳过
+BUY_OPEN_MAX = 3
+
+
 class Buy(BaseTask, BuyAssets):
 
     def buy_one(self, start_click: Union[RuleImage, RuleOcr, RuleClick],
-                check_image: RuleImage):
+                check_image: RuleImage,
+                buy_click: Union[RuleImage, RuleClick] = None):
         """
         购买一个物品
         :param check_image: 购买确认时候的图片
         :param start_click: 开始点击
-        :return:
+        :param buy_click: 购买按钮，缺省用 C_BUY_ONE。不同商品详情弹窗按钮位置不同时由调用方传入，
+                          传 RuleImage 则匹配到才点，传 RuleClick 则按坐标点
+        :return: True 买到，False 没买（如人民币弹窗/没点成），None 详情打不开（如与店主羁绊不够）
         """
+        open_count = 0
         while 1:
             self.screenshot()
 
             if self.appear(check_image):
                 break
+            if open_count >= BUY_OPEN_MAX:
+                logger.warning(f'Can not open {start_click.name}, skip')
+                return None
 
             if isinstance(start_click, RuleImage):
                 if self.appear_then_click(start_click, interval=1):
+                    open_count += 1
                     continue
             elif isinstance(start_click, RuleOcr):
                 if self.ocr_appear_click(start_click, interval=1):
+                    open_count += 1
                     continue
             elif isinstance(start_click, RuleClick):
                 if self.click(start_click, interval=1):
+                    open_count += 1
                     continue
+        # 购买按钮：调用方没传就用默认的 C_BUY_ONE
+        if buy_click is None:
+            buy_click = self.C_BUY_ONE
+        click_count = 0
+        timer = Timer(BUY_TIMEOUT)
+        timer.start()
         while 1:
             self.screenshot()
 
@@ -71,7 +95,17 @@ class Buy(BaseTask, BuyAssets):
                         continue
                 break
 
-            if self.click(self.C_BUY_ONE, interval=2.8):
+            # 点不到商品就及时退出：连点次数上限 + 整体超时，避免无限循环和 GameTooManyClickError
+            if click_count >= BUY_CLICK_MAX or timer.reached():
+                logger.warning(f'Buy failed, click_count: {click_count}')
+                return False
+
+            if isinstance(buy_click, RuleImage):
+                if self.appear_then_click(buy_click, interval=BUY_CLICK_INTERVAL):
+                    click_count += 1
+                    continue
+            elif self.click(buy_click, interval=BUY_CLICK_INTERVAL):
+                click_count += 1
                 continue
 
         return True

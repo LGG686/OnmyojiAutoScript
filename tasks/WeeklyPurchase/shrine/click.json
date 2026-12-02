@@ -1,0 +1,8 @@
+[
+  {
+    "itemName": "s_popup_close",
+    "roiFront": "121,2,100,22",
+    "roiBack": "121,2,100,22",
+    "description": "点击弹窗外空白，关闭详情弹窗"
+  }
+]

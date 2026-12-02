@@ -2,51 +2,61 @@
   {
     "itemName": "buy_plus",
     "imageName": "buy_buy_plus.png",
-    "profile": "High",
     "roiFront": "759,422,50,58",
     "roiBack": "746,397,98,156",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "拉满"
   },
   {
     "itemName": "buy_add",
     "imageName": "buy_buy_add.png",
-    "profile": "High",
     "roiFront": "671,428,51,54",
     "roiBack": "645,412,111,141",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "加一个"
   },
   {
     "itemName": "buy_sub",
     "imageName": "buy_buy_sub.png",
-    "profile": "High",
     "roiFront": "467,429,50,48",
     "roiBack": "452,412,85,147",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "减"
   },
   {
     "itemName": "buy_rmb",
     "imageName": "buy_buy_rmb.png",
-    "profile": "High",
-    "roiFront": "610,532,35,32",
-    "roiBack": "548,483,178,119",
+    "roiFront": "616,470,34,70",
+    "roiBack": "515,450,230,154",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "出现用魂玉购买"
   },
   {
     "itemName": "buy_success",
     "imageName": "buy_buy_success.png",
-    "profile": "High",
     "roiFront": "512,53,261,44",
     "roiBack": "449,0,405,167",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "购买成功"
+  },
+  {
+    "itemName": "buy_jade",
+    "imageName": "buy_buy_jade.png",
+    "roiFront": "607,478,38,57",
+    "roiBack": "430,419,366,212",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "勾玉购买的按钮（多个商品详情弹窗通用）"
   }
 ]

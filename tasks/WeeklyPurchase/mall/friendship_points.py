@@ -2,10 +2,12 @@
 # @author runhey
 # github https://github.com/runhey
 import time
+from typing import Union
 
 from module.logger import logger
 from module.atom.image import RuleImage
 from module.atom.ocr import RuleOcr
+from module.atom.click import RuleClick
 
 from tasks.WeeklyPurchase.mall.special import Special
 from tasks.WeeklyPurchase.config import FriendshipPoints as FriendshipPointsConfig
@@ -32,13 +34,15 @@ class FriendshipPoints(Special):
             self.buy_mall_more(buy_button=self.I_FS_BROKEN, remain_number=False, money_ocr=self.O_MALL_RESOURCE_5,
                                buy_number=con.broken_amulet, buy_max=99, buy_money=100)
 
-    def buy_mall_one(self, buy_button: RuleImage, buy_check: RuleImage, money_ocr: RuleOcr, buy_money: int):
+    def buy_mall_one(self, buy_button: RuleImage, buy_check: RuleImage, money_ocr: RuleOcr, buy_money: int,
+                     buy_click: Union[RuleImage, RuleClick] = None):
         """
         针对只能买一个的
         :param buy_button:
         :param buy_check:
         :param money_ocr:
         :param buy_money: 买这一个花多少
+        :param buy_click: 详情弹窗里的购买按钮，缺省用通用的 C_BUY_ONE
         :return:
         """
         logger.hr(buy_button.name, 3)
@@ -62,7 +66,7 @@ class FriendshipPoints(Special):
             logger.warning(f'No enough money {current_money}')
             return False
         # 点击购买
-        return self.buy_one(buy_button, buy_check)
+        return self.buy_one(buy_button, buy_check, buy_click)
 
     def buy_mall_more(self, buy_button: RuleImage, remain_number: bool, money_ocr: RuleOcr,
                       buy_number: int, buy_max: int, buy_money: int):

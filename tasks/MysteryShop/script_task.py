@@ -6,6 +6,8 @@ from time import sleep
 from datetime import timedelta, datetime, time
 from cached_property import cached_property
 
+import numpy as np
+
 from module.exception import TaskEnd
 from module.logger import logger
 from module.base.timer import Timer
@@ -17,6 +19,13 @@ from tasks.MysteryShop.config import MysteryShop, ShopConfig
 from tasks.MysteryShop.assets import MysteryShopAssets
 from tasks.Component.GeneralInvite.general_invite import GeneralInvite
 from tasks.Component.GeneralInvite.config_invite import InviteConfig
+
+# 货架分屏扫描：首屏 + 最多两次上滑
+SHOP_SCAN_MAX = 3
+# 上滑前后的画面平均差，低于该值认为已经滑到底
+SHOP_SCROLL_STOP = 2.0
+# 切换好友的点击上限：点 3 次还没换到下一个好友就放弃本轮
+NEXT_FRIEND_MAX = 3
 
 class ScriptTask(FriendshipPoints, MysteryShopAssets, GeneralInvite):
 
@@ -31,7 +40,8 @@ class ScriptTask(FriendshipPoints, MysteryShopAssets, GeneralInvite):
         con = self.config.mystery_shop
         self.share(con.invite_config)
         while 1:
-            self.run_shop(con.shop_config)
+            if not self.run_shop(con.shop_config):
+                logger.info('Friend shop is locked, switch to next friend')
             if not self.next_one():
                 break
         self.shop_reward()
@@ -68,40 +78,73 @@ class ScriptTask(FriendshipPoints, MysteryShopAssets, GeneralInvite):
             return True
 
         present_friend = self.O_MS_FRIEND.ocr(self.device.image)
-        while 1:
+        for _ in range(NEXT_FRIEND_MAX):
+            if self.appear_then_click(self.I_MS_NEXT, interval=2.5):
+                sleep(1.5)
             self.screenshot()
             next_friend = self.O_MS_FRIEND.ocr(self.device.image)
             if present_friend != next_friend:
-                break
-            if self.appear_then_click(self.I_MS_NEXT, interval=2.5):
-                continue
+                logger.info('Switch to next friend')
+                return True
+        logger.warning('Can not switch to next friend, give up')
+        return False
 
-        logger.info('Switch to next friend')
+
+
+    def run_shop(self, shop_config: ShopConfig = None) -> bool:
+        """
+        在当前的商店进行购买：分屏扫描，买完一屏再上滑，最多 SHOP_SCAN_MAX 屏
+        :return: False 表示这间商店打不开（例如与店主羁绊不够），调用方应直接换下一个好友
+        """
+        for scan in range(SHOP_SCAN_MAX):
+            if not self._buy_on_screen(shop_config):
+                return False
+            if scan == SHOP_SCAN_MAX - 1:
+                break
+            self.screenshot()
+            prev = self.device.image.copy()
+            self.swipe(self.S_SHOP_DOWN)
+            sleep(1)
+            self.screenshot()
+            diff = np.abs(prev.astype(np.int16) - self.device.image.astype(np.int16)).mean()
+            if diff < SHOP_SCROLL_STOP:
+                logger.info('Shop has reached bottom')
+                break
         return True
 
-
-
-    def run_shop(self, shop_config: ShopConfig = None):
+    def _buy_on_screen(self, shop_config: ShopConfig = None) -> bool:
         """
-        在当前的商店进行购买
-        :return:
+        把当前一屏里能买的都买掉
+        :return: False 表示商品详情点不开（与店主羁绊不够），这一屏不用再买
         """
         if shop_config.mystery_amulet:
-            while self.buy_mall_one(buy_button=self.I_MS_BLUE, buy_check=self.I_MS_CHECK_BLUE,
-                                    money_ocr=self.O_MALL_RESOURCE_5, buy_money=85):
-                pass
+            if not self._buy_one_until_done(self.I_MS_BLUE, self.I_MS_CHECK_BLUE, 85):
+                return False
         if shop_config.black_daruma_scrap:
-            while self.buy_mall_one(buy_button=self.I_MS_BLACK, buy_check=self.I_MS_CHECK_BLACK,
-                                    money_ocr=self.O_MALL_RESOURCE_5, buy_money=60):
-                pass
+            if not self._buy_one_until_done(self.I_MS_BLACK, self.I_MS_CHECK_BLACK, 60):
+                return False
         if shop_config.shop_kaiko_3:
-            while self.buy_mall_one(buy_button=self.I_MS_TAIKO_3, buy_check=self.I_MS_CHECK_TAIKO_3,
-                                    money_ocr=self.O_MALL_RESOURCE_5, buy_money=45):
-                pass
+            if not self._buy_one_until_done(self.I_MS_TAIKO_3, self.I_MS_CHECK_TAIKO_3, 45):
+                return False
         if shop_config.shop_kaiko_4:
-            while self.buy_mall_one(buy_button=self.I_MS_TAIKO_4, buy_check=self.I_MS_CHECK_TAIKO_4,
-                                    money_ocr=self.O_MALL_RESOURCE_5, buy_money=80):
-                pass
+            if not self._buy_one_until_done(self.I_MS_TAIKO_4, self.I_MS_CHECK_TAIKO_4, 80):
+                return False
+        return True
+
+    def _buy_one_until_done(self, buy_button, buy_check, buy_money: int) -> bool:
+        """
+        反复买同一个商品直到买不了
+        :return: False 表示详情打不开（与店主羁绊不够）
+        """
+        while 1:
+            result = self.buy_mall_one(buy_button=buy_button, buy_check=buy_check,
+                                       money_ocr=self.O_MALL_RESOURCE_5, buy_money=buy_money,
+                                       buy_click=self.I_BUY_JADE)
+            if result is None:
+                logger.warning('Shop can not be opened, skip this friend')
+                return False
+            if not result:
+                return True
 
     def share(self, invite_config: InviteConfig = None):
         logger.hr('Share', 3)

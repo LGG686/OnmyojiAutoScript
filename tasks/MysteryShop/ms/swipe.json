@@ -1,0 +1,9 @@
+[
+  {
+    "itemName": "shop_down",
+    "roiFront": "58,455,80,40",
+    "roiBack": "60,218,80,40",
+    "mode": "default",
+    "description": "上滑浏览下一排货架"
+  }
+]

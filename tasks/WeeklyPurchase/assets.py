@@ -1,4 +1,5 @@
 from module.atom.image import RuleImage
+from module.atom.frame import RuleFrame, Image, Ocr, Click
 from module.atom.click import RuleClick
 from module.atom.scatter import RuleScatter
 from module.atom.long_click import RuleLongClick
@@ -62,11 +63,11 @@ class WeeklyPurchaseAssets:
 	O_ITACHI_COIN = RuleOcr(roi=(1102,13,134,38), area=(1102,13,134,38), mode="DigitCounter", method="Default", keyword="", name="itachi_coin")
 	#  
 	O_ITACHI_BUY_COST = RuleOcr(roi=(634,530,70,41), area=(634,530,70,41), mode="Digit", method="Default", keyword="", name="itachi_buy_cost")
-	# 小型鼬乐礼盒
+	# 小型鼬乐礼盒 
 	O_ITACHI_MINI = RuleOcr(roi=(736,133,145,42), area=(677,101,452,474), mode="Single", method="Default", keyword="小型鼬乐礼盒", name="itachi_mini")
-	# 中型鼬乐礼盒
+	# 中型鼬乐礼盒 
 	O_ITACHI_MEDIUM = RuleOcr(roi=(949,136,145,42), area=(677,101,452,474), mode="Single", method="Default", keyword="中型鼬乐礼盒", name="itachi_medium")
-	# 大型鼬乐礼盒
+	# 大型鼬乐礼盒 
 	O_ITACHI_LARGE = RuleOcr(roi=(733,363,145,42), area=(677,101,452,474), mode="Single", method="Default", keyword="大型鼬乐礼盒", name="itachi_large")
 
 
@@ -324,50 +325,33 @@ class WeeklyPurchaseAssets:
 	S_SP_DOWN = RuleSwipe(roi_front=(249,419,486,22), roi_back=(339,300,301,22), mode="default", name="sp_down")
 
 
+	# Click Rule Assets
+	# 点击弹窗外空白，关闭详情弹窗
+	C_S_POPUP_CLOSE = RuleClick(roi_front=(121,2,100,22), roi_back=(121,2,100,22), name="s_popup_close")
+
+
 	# Image Rule Assets
 	# 下期预览 
-	I_S_NEXT_PERIOD = RuleImage(roi_front=(1083,574,90,86), roi_back=(1083,574,90,86), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_next_period.png")
-	# description 
-	I_S_WHITE_FIVE = RuleImage(roi_front=(769,143,77,85), roi_back=(769,143,77,85), threshold=0.85, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_white_five.png")
-	# description 
-	I_S_WHITE_FOUR = RuleImage(roi_front=(951,144,73,82), roi_back=(951,144,73,82), threshold=0.85, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_white_four.png")
+	I_S_NEXT_PERIOD = RuleImage(roi_front=(1077,570,90,86), roi_back=(1060,547,124,133), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_next_period.png")
 	# 黑蛋 
-	I_S_BLACK = RuleImage(roi_front=(588,143,78,83), roi_back=(588,143,78,83), threshold=0.9, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_black.png")
-	# description 
-	I_S_BUY_BLACK = RuleImage(roi_front=(777,508,173,60), roi_back=(777,508,173,60), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_buy_black.png")
-	# description 
-	I_S_BUY_WHITE_FIVE = RuleImage(roi_front=(778,512,177,56), roi_back=(778,512,177,56), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_buy_white_five.png")
-	# description 
-	I_S_BUY_WHITE_FOUR = RuleImage(roi_front=(779,507,173,64), roi_back=(779,507,173,64), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_buy_white_four.png")
-	# description 
-	I_S_CONFIRM_WHITE_FIVE = RuleImage(roi_front=(554,522,174,61), roi_back=(520,416,220,193), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_confirm_white_five.png")
-	# description 
-	I_S_CONFIRM_WHITE_FOUR = RuleImage(roi_front=(548,486,176,62), roi_back=(509,404,252,231), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_confirm_white_four.png")
-	# description 
-	I_S_CONFIRM_BLACK = RuleImage(roi_front=(547,496,180,62), roi_back=(532,426,214,184), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_confirm_black.png")
-	# description 
-	I_S_BUY_UP = RuleImage(roi_front=(762,412,56,54), roi_back=(762,412,56,54), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_buy_up.png")
-	# description 
-	I_S_CHECK_BLACK = RuleImage(roi_front=(811,225,108,178), roi_back=(811,225,108,178), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_check_black.png")
-	# description 
-	I_S_CHECK_WHITE_FIVE = RuleImage(roi_front=(810,222,109,182), roi_back=(810,222,109,182), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_check_white_five.png")
-	# description 
-	I_S_CHECK_WHITE_FOUR = RuleImage(roi_front=(808,222,113,181), roi_back=(808,222,113,181), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_check_white_four.png")
+	I_S_BLACK = RuleImage(roi_front=(588,143,78,83), roi_back=(193,121,867,464), threshold=0.9, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_black.png")
+	# 五星奉为达摩 
+	I_S_WHITE_FIVE = RuleImage(roi_front=(769,193,80,35), roi_back=(206,124,867,475), threshold=0.9, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_white_five.png")
+	# 四星奉为达摩 
+	I_S_WHITE_FOUR = RuleImage(roi_front=(951,196,75,30), roi_back=(196,109,856,486), threshold=0.9, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_white_four.png")
 	# 召唤页面前往神龛标志 
 	I_S_SUMMON_TO_SHRINE = RuleImage(roi_front=(1235,353,16,38), roi_back=(864,210,413,337), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_summon_to_shrine.png")
+	# 神龛详情弹窗左框（弹窗是否打开/关闭的锚点） 
+	I_S_POPUP = RuleImage(roi_front=(426,190,10,240), roi_back=(400,120,460,500), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_popup.png")
+	# 神龛购买按钮左边（不含价格数字；灰色禁用时不命中） 
+	I_S_BUY_BTN = RuleImage(roi_front=(553,516,29,59), roi_back=(404,450,470,203), threshold=0.9, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/shrine/shrine_s_buy_btn.png")
 
 
 	# Ocr Rule Assets
 	# Ocr-description 
 	O_S_TOTAL = RuleOcr(roi=(1134,11,112,36), area=(1134,11,112,36), mode="Digit", method="Default", keyword="", name="s_total")
-	# 已兑换 
-	O_S_BLACK = RuleOcr(roi=(582,179,84,48), area=(582,179,84,48), mode="Single", method="Default", keyword="", name="s_black")
-	# Ocr-description 
-	O_S_WHITE_FIVE = RuleOcr(roi=(774,174,69,44), area=(774,174,69,44), mode="Single", method="Default", keyword="", name="s_white_five")
-	# Ocr-description 
-	O_S_WHITE_FOUR = RuleOcr(roi=(952,168,74,60), area=(952,168,74,60), mode="Single", method="Default", keyword="", name="s_white_four")
 	# 买两个四星蛋 
-	O_S_FOUR_NUMBER = RuleOcr(roi=(581,414,46,45), area=(581,414,46,45), mode="Digit", method="Default", keyword="2", name="s_four_number")
+	O_S_FOUR_NUMBER = RuleOcr(roi=(579,459,46,45), area=(579,459,46,45), mode="Digit", method="Default", keyword="2", name="s_four_number")
 
 
 	# Image Rule Assets
