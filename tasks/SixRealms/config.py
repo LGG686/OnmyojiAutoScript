@@ -24,6 +24,8 @@ class SixRealmsGate(BaseModel):
     # 限制次数
     limit_count: int = Field(default=1, description='limit_count_help')
     six_realms_type: SixRealmsType = Field(default=SixRealmsType.MOON_SEA, description='six_realms_type_help')
+    # 净佛刹神秘之屿遇到仿造按钮时是否仿造大妖威势
+    pb_mistery_imitate_enable: bool = Field(default=True, description='pb_mistery_imitate_enable_help')
 
     @property
     def limit_time_v(self) -> timedelta:

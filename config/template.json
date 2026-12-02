@@ -861,7 +861,8 @@
     "six_realms_gate": {
       "limit_time": "00:30:00",
       "limit_count": 1,
-      "six_realms_type": "MoonSea"
+      "six_realms_type": "MoonSea",
+      "pb_mistery_imitate_enable": true
     },
     "switch_soul_config": {
       "enable": false,

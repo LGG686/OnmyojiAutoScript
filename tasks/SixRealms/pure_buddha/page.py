@@ -5,14 +5,20 @@ from tasks.GameUi.matcher import all_of, any_of, not_
 from tasks.GameUi.page_definition import Page
 from tasks.GlobalGame.assets import GlobalGameAssets
 from tasks.SixRealms.assets import SixRealmsAssets
-from tasks.SixRealms.page import page_pure_buddha_realm
+from tasks.SixRealms.page import page_pure_buddha_realm, page_sr_open_store
 
 # 净佛刹准备流程：选式神 -> 布阵 -> 金刚杵 -> 大妖威势
 page_pb_prepare = Page(any_of(SixRealmsAssets.I_PB_CONFIRM, SixRealmsAssets.I_PB_OPEN60,
                               SixRealmsAssets.I_PB_WEAPON_SELECT, SixRealmsAssets.I_PB_SKILL_SELECT))
-# 入口页也有“净佛刹”标题，用开启按钮排除
-page_pb_main = Page(all_of(SixRealmsAssets.I_PB_CHECK_MAIN, not_(SixRealmsAssets.I_PB_START)),
-                    category="pure_buddha", priority=25)
+# 入口页也有“净佛刹”标题，用开启/继续按钮排除
+page_pb_main = Page(
+    all_of(
+        SixRealmsAssets.I_PB_CHECK_MAIN,
+        not_(any_of(SixRealmsAssets.I_PB_START, SixRealmsAssets.I_PB_CONTINUE)),
+    ),
+    category="pure_buddha",
+    priority=25,
+)
 page_pb_prepare.connect(page_pb_main, sequence(SixRealmsAssets.I_PB_CONFIRM, SixRealmsAssets.I_PB_OPEN60,
                                                SixRealmsAssets.I_PB_WEAPON_SELECT, SixRealmsAssets.I_PB_SKILL_SELECT,
                                                success_index=3),
@@ -48,3 +54,6 @@ page_pb_boss = Page(SixRealmsAssets.I_PB_TITLE_BOSS, category="pure_buddha", pri
 
 # 战斗结算后可能回主地图，也可能回合数已满直接跳 BOSS 页
 pb_battle_exit = any_of(SixRealmsAssets.I_PB_CHECK_MAIN, SixRealmsAssets.I_PB_TITLE_BOSS)
+
+# 误触唤息商店弹窗时取消返回主地图
+page_sr_open_store.connect(page_pb_main, GlobalGameAssets.I_UI_CANCEL, key="page_sr_open_store->page_pb_main")

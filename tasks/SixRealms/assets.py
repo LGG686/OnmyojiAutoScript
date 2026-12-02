@@ -294,6 +294,11 @@ class SixRealmsAssets:
 	O_PK_STORE_REFRESH_TIME = RuleOcr(roi=(585,660,114,29), area=(585,660,114,29), mode="Single", method="Default", keyword="", name="pk_store_refresh_time")
 
 
+	# Click Rule Assets
+	# 混沌战斗红标中间小怪
+	C_PB_CHAOS_MARK = RuleClick(roi_front=(594,281,39,42), roi_back=(594,281,39,42), name="pb_chaos_mark")
+
+
 	# Image Rule Assets
 	# 淬炼之屿岛屿文字 
 	I_PB_LAND_TEMPER = RuleImage(roi_front=(642,315,33,95), roi_back=(124,140,1013,515), threshold=0.8, method="Template matching", profile="High", file="./tasks/SixRealms/pure_buddha/pb/pb_land_temper.png")
@@ -335,6 +340,12 @@ class SixRealmsAssets:
 	I_PB_LAND_EXIT = RuleImage(roi_front=(1187,629,59,58), roi_back=(1129,590,150,130), threshold=0.8, method="Template matching", profile="High", file="./tasks/SixRealms/pure_buddha/pb/pb_land_exit.png")
 	# 混沌精英标签 
 	I_PB_ELITE_FLAG = RuleImage(roi_front=(617,191,39,41), roi_back=(472,144,393,301), threshold=0.8, method="Template matching", profile="High", file="./tasks/SixRealms/pure_buddha/pb/pb_elite_flag.png")
+	# 神秘之屿仿造界面中「大妖威势」的图标 
+	I_PB_MISTERY_SKILL_POWER = RuleImage(roi_front=(841,197,50,39), roi_back=(811,162,105,106), threshold=0.8, method="Template matching", profile="High", file="./tasks/SixRealms/pure_buddha/pb/pb_mistery_skill_power.png")
+	# 净佛刹的「仿造」按钮 
+	I_PB_MISTERY_IMITATE = RuleImage(roi_front=(1154,610,82,82), roi_back=(1137,598,119,113), threshold=0.8, method="Template matching", profile="High", file="./tasks/SixRealms/pure_buddha/pb/pb_mistery_imitate.png")
+	# 净佛刹「继续」按钮 
+	I_PB_CONTINUE = RuleImage(roi_front=(1135,586,84,88), roi_back=(1050,530,220,180), threshold=0.8, method="Template matching", profile="High", file="./tasks/SixRealms/pure_buddha/pb/pb_pb_continue.png")
 
 
 	# Click Rule Assets

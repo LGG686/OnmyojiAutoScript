@@ -29,6 +29,7 @@ _SIX_REALMS_TITLE = "SIXREALMS"
 _SIX_REALMS_TASK_NAMES = {
     "MOONSEA": "MoonSea",
     "PEACOCKKINGDOM": "PeacockKingdom",
+    "PUREBUDDHA": "PureBuddha",
 }
 
 # 事件规则：日志正文命中其中一条就记一条事件。加事件类型只加一行。

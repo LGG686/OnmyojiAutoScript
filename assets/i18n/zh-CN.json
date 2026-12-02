@@ -192,7 +192,7 @@
   "auto_switch_shikigami": "自动切换式神",
   "guild_auto_switch_shikigami_help": "开启后会在式神经验全满后自动切换式神",
   "six_realms_type": "六道之门类型",
-  "six_realms_type_help": "月之海椒图: sp06+椒图+丑女+3水系\n孔雀国觉: 觉+老千0帝卷(4顺势)\n净佛刹茨木: 因须帝丑茨铃 直奔boss具体配队自行查询",
+  "six_realms_type_help": "月之海椒图: sp06+椒图+丑女+3水系\n孔雀国觉: 觉+老千0帝卷(4顺势)\n净佛刹茨木: 因须帝丑茨铃 直奔boss具体配队自行查询（混沌精英战开局自动点击中间小怪红标）",
   "MoonSea": "月之海椒图",
   "PeacockKingdom": "孔雀国觉",
   "PureBuddha": "净佛刹茨木",
@@ -1495,5 +1495,7 @@
   "ExplorationFight": "探索推进",
   "CustomTask": "自定义任务",
   "exploration_fight_config": "通用设置",
-  "Success": "成功"
+  "Success": "成功",
+  "pb_mistery_imitate_enable": "净佛刹神秘仿造大妖威势",
+  "pb_mistery_imitate_enable_help": "开启后在净佛刹神秘之屿遇到仿造按钮时自动仿造「大妖威势」；关闭则直接离开神秘之屿。混沌精英战开局均会自动点击一次中间小怪红标。"
 }

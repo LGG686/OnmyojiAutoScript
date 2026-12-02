@@ -198,5 +198,32 @@
     "threshold": 0.8,
     "profile": "High",
     "description": "混沌精英标签"
+  },
+  {
+    "itemName": "pb_mistery_skill_power",
+    "imageName": "pb_mistery_skill_power.png",
+    "roiFront": "841,197,50,39",
+    "roiBack": "811,162,105,106",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "神秘之屿仿造界面中「大妖威势」的图标"
+  },
+  {
+    "itemName": "pb_mistery_imitate",
+    "imageName": "pb_mistery_imitate.png",
+    "roiFront": "1154,610,82,82",
+    "roiBack": "1137,598,119,113",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "净佛刹的「仿造」按钮"
+  },
+  {
+    "itemName": "pb_continue",
+    "imageName": "pb_pb_continue.png",
+    "roiFront": "1135,586,84,88",
+    "roiBack": "1050,530,220,180",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": ""
   }
 ]
