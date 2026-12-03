@@ -152,7 +152,7 @@ class DraftDuelSelectionMixin:
             if not self._capture_selection_details(number):
                 time.sleep(0.3)
                 continue
-            from tasks.DraftDuel.strategy.panel_weights import DETAIL_FRAMES, read_panel
+            from tasks.DraftDuel.strategy.panel_weights import DETAIL_FRAMES, panel_stats, read_panel
             if sampled_round != number:
                 sampled_round = number
                 sampled_templates.clear()
@@ -182,10 +182,15 @@ class DraftDuelSelectionMixin:
             keys = [panel['template_key'] if panel and panel['name'] == name else None
                     for name, panel in zip(names, panels)]
             template_keys = dict(zip(names, keys)) if any(keys) else {}
+            # 只有面板解析到完整模板的候选才可信地给出御魂/速度/防御。
+            stats = {panel['name']: value for panel in panels
+                     if panel and panel['name'] and (value := panel_stats(panel))}
             try:
                 if cooperating:
-                    pick = (self._captain_selection(number, names, template_keys=template_keys)
-                            if template_keys else self._captain_selection(number, names))
+                    pick = (self._captain_selection(number, names, template_keys=template_keys,
+                                                    panel_stats=stats)
+                            if template_keys else self._captain_selection(number, names,
+                                                                         panel_stats=stats))
                     if pick is None:
                         self._log_selection_wait('等待双方本轮候选及队长选卡指令')
                         time.sleep(0.3)
@@ -193,7 +198,8 @@ class DraftDuelSelectionMixin:
                 else:
                     from tasks.DraftDuel.strategy.runtime_policy import choose_pick as runtime_pick
                     pick = runtime_pick(self, [name for name in names if name], team=self.draft_selected,
-                                        **({'template_keys': template_keys} if template_keys else {}))
+                                        **({'template_keys': template_keys} if template_keys else {}),
+                                        **({'panel_stats': stats} if stats else {}))
             except ValueError as exc:
                 logger.warning(f'DraftDuel candidates cannot be selected: {exc}')
                 time.sleep(0.3)

@@ -3,12 +3,60 @@ from itertools import combinations, product
 
 from module.logger import logger
 from tasks.DraftDuel.strategy import lineup
-from tasks.DraftDuel.strategy.panel_weights import model, template_for
+from tasks.DraftDuel.strategy.panel_weights import model, panel_stats, template_for
 
 # gen3 排名修正系数：panel_model 是本地 round=50 训练产物，部分式神（如歌留多/市加美）
 # 与 gen3 遥测排序倒挂；用 gen3 模型分做小幅线性修正，不改动 panel_model 本身。
 GEN3_DRAFT_ADJUST_SCALE = 0.4
 _GEN3_PAIR_CACHE = None
+
+
+def _stats_from_panels(panels, name):
+    for panel in panels or ():
+        if panel and panel.get('name') == name:
+            value = panel_stats(panel)
+            if value:
+                return value
+    return None
+
+
+def _transcript_stats(transcript):
+    """已选式神的面板数据：只取当轮解析到完整模板的那些轮次。"""
+    stats = {}
+    rows = transcript.values() if isinstance(transcript, dict) else (transcript or ())
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        name = row.get('pick')
+        if not name or name in stats:
+            continue
+        value = _stats_from_panels(row.get('panels'), name)
+        if value:
+            stats[name] = value
+    return stats
+
+
+def _clean_stats(stats):
+    """协同交换的候选面板：只接受完整三元组，速度和防御必须是整数。"""
+    if not isinstance(stats, dict):
+        return {}
+    clean = {}
+    for name, value in stats.items():
+        if not isinstance(name, str) or not isinstance(value, dict):
+            continue
+        soul, speed, defense = value.get('soul'), value.get('speed'), value.get('defense')
+        if isinstance(soul, str) and type(speed) is int and type(defense) is int:
+            clean[name] = {'soul': soul, 'speed': speed, 'defense': defense}
+    return clean
+
+
+def _field_maps(*sources):
+    stats = {}
+    for source in sources:
+        stats.update(_clean_stats(source))
+    return ({name: value['soul'] for name, value in stats.items()},
+            {name: value['speed'] for name, value in stats.items()},
+            {name: value['defense'] for name, value in stats.items()})
 
 
 def _gen3_hero(name):
@@ -27,8 +75,10 @@ def _gen3_pair_table():
     return _GEN3_PAIR_CACHE
 
 
-def choose_pick(owner, offers, team=(), *, template_keys=None):
+def choose_pick(owner, offers, team=(), *, template_keys=None, panel_stats=None):
     offers = tuple(offers)
+    souls, speeds, defenses = _field_maps(
+        _transcript_stats(getattr(owner, '_draft_transcript', {})), panel_stats)
     if template_keys:
         candidates = [(name, template_for(name, template_keys.get(name))) for name in offers if name not in team]
         if candidates and all(row for _, row in candidates):
@@ -38,7 +88,7 @@ def choose_pick(owner, offers, team=(), *, template_keys=None):
             name, row = max(candidates, key=adjusted)
             return lineup.Pick(name, adjusted((name, row)),
                                ('模板选卡权重 + gen3 排名修正', row['key']), ())
-    return lineup.choose_pick(offers, team=team)
+    return lineup.choose_pick(offers, team=team, souls=souls, speeds=speeds, defenses=defenses)
 
 
 def _rows(names, transcript):
@@ -85,7 +135,10 @@ def plan_lineup(owner, available, *, team_size=3, locked=(), field_weights=None)
             best = max(groups, key=lambda group: _score([rows[name] for name in group]))
             logger.info(f'DraftDuel original matrix solo lineup: {best}')
             return best
+    souls, speeds, defenses = _field_maps(
+        _transcript_stats(getattr(owner, '_draft_transcript', {})))
     return lineup.plan_lineup(available, team_size=team_size, locked=locked,
+                              speeds=speeds, defenses=defenses, souls=souls,
                               field_weights=field_weights)
 
 
@@ -112,7 +165,10 @@ def plan_duel_lineup(owner, own, mate, *, locked=(), mate_locked=(), field_weigh
             logger.info(f'DraftDuel original matrix joint lineup: {best}')
             _log_composition(best[0] + best[1])
             return best
+    souls, speeds, defenses = _field_maps(_transcript_stats(local), _transcript_stats(peer))
     best = lineup.plan_duel_lineup(own, mate, locked=locked, mate_locked=mate_locked,
-                                   field_weights=field_weights, prioritize_minimum_roles=True)
+                                   souls=souls, speeds=speeds, defenses=defenses,
+                                   field_weights=field_weights,
+                                   prioritize_minimum_roles=True)
     _log_composition(best[0] + best[1])
     return best

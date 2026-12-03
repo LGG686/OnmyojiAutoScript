@@ -50,7 +50,6 @@ TIER_POINTS = {'特等': 40, '上等': 30, '中等': 20, '下等': 10}
 ENCYCLOPEDIA_POINTS = {'SS': 12, 'S': 8, 'A': 4, 'B': 0,
                        'C': -4, 'D': -8, 'E': -12}
 USER_RATINGS = {
-    '梦山白藏主': 'S',
     '灼华桃花妖': 'S',
     '蚀月吸血姬': 'S',
     '天火命铃彦姬': 'S',
@@ -131,6 +130,8 @@ OCR_NAME_ALIASES = {
     '披岸化': '彼岸花',
     # 用户确认：心发天神 = 心友犬神
     '心发天神': '心友犬神',
+    # 2026-12-03 规范名修正：游戏内为「晴思」
+    '情思日和坊': '晴思日和坊',
     # 2026-12-01 新增 UR：选人页带间隔点的整名易只认出后半截
     '高天铁羽': '大天狗·高天铁羽',
 }
@@ -243,7 +244,7 @@ SIX_WIN_OVERLAP_POINTS = {3: 8, 4: 18, 5: 32, 6: 45}
 # 治疗推荐按用户公式：SP桃花妖（灼华桃花妖）、萤草（百科名“莹草”，R卡治疗）、日和坊。
 ROLE_RECOMMEND = {
     'fire': ('流光追月神', '薰', '因幡辉夜姬', '神无月', '千姬'),
-    'sustain': ('灼华桃花妖', '莹草', '日和坊', '情思日和坊'),
+    'sustain': ('灼华桃花妖', '莹草', '日和坊', '晴思日和坊'),
     'control': ('百目鬼', '小松丸'),
     'shield': ('鲤鱼精', '一目连'),
     'damage': ('蚀月吸血姬', '平将门', '时曜泷夜叉姬',
@@ -451,12 +452,10 @@ def encyclopedia_points(name: str, *, team: Iterable[str] = (),
 
 
 def tier_points(entry: Entry, team: Iterable[str] = (), *, speed: int | None = None,
-                defense: int | None = None) -> int:
+                defense: int | None = None, soul: str | None = None) -> int:
     """条件未满足时取保守等级；未知等级不凭稀有度加分。"""
     if entry.name in USER_TIERS:
         return TIER_POINTS[USER_TIERS[entry.name]]
-    if entry.name == '梦山白藏主':
-        return 40
     label = entry.tier
     if label in TIER_POINTS:
         return TIER_POINTS[label]
@@ -479,10 +478,13 @@ def tier_points(entry: Entry, team: Iterable[str] = (), *, speed: int | None = N
         return 40 if '季' in names else 30
     if 'SP千姬上等' in label:
         return 30 if '鲸汐千姬' in names else 20
+    # 御魂名条件：只在面板识别的 soul 命中时升档，识别不到按下一档保守取值。
     if '伤魂鸟上等' in label:
-        return 30 if '伤魂鸟' in names else 20
+        return 30 if soul == '伤魂鸟' else 20
+    if '针女特等' in label:
+        return 40 if soul == '针女' else 20
     if '破势特等' in label:
-        return 40 if '破势' in names else 30
+        return 40 if soul == '破势' else 30
     if '上等到特等之间' in label or '上等特等之间' in label:
         return 35
     if '单上中等' in label or '120速中等' in label:
@@ -499,9 +501,9 @@ def tier_points(entry: Entry, team: Iterable[str] = (), *, speed: int | None = N
 
 
 def strength_points(entry: Entry, team: Iterable[str] = (), *, speed: int | None = None,
-                    defense: int | None = None) -> float:
+                    defense: int | None = None, soul: str | None = None) -> float:
     """新表独立强度分；用户指定评级及条件形态保持优先。"""
-    old = tier_points(entry, team, speed=speed, defense=defense)
+    old = tier_points(entry, team, speed=speed, defense=defense, soul=soul)
     if entry.name in USER_TIERS or entry.name in USER_RATINGS or entry.name in (
             '云外镜', '茨木童子'):
         return float(old)
@@ -649,7 +651,8 @@ def composition_counts(names: Iterable[str], catalog: Mapping[str, Entry] = CATA
 
 def team_score(names: Iterable[str], catalog: Mapping[str, Entry] = CATALOG,
                speeds: Mapping[str, int] | None = None,
-               defenses: Mapping[str, int] | None = None) -> float:
+               defenses: Mapping[str, int] | None = None,
+               souls: Mapping[str, str] | None = None) -> float:
     team = list(names)
     if len(team) != len(set(team)):
         raise ValueError('阵容中不能重复选择同名式神')
@@ -658,9 +661,10 @@ def team_score(names: Iterable[str], catalog: Mapping[str, Entry] = CATALOG,
         raise ValueError(f'未知式神: {unknown}')
     speeds = speeds or {}
     defenses = defenses or {}
+    souls = souls or {}
     tags = [role_tags(catalog[name], defense=defenses.get(name)) for name in team]
     score = sum(strength_points(catalog[name], team, speed=speeds.get(name),
-                            defense=defenses.get(name))
+                            defense=defenses.get(name), soul=souls.get(name))
                 # 百科胜率是大样本实战信号, 权重放大到 3 倍, 压过直觉/推荐名单
                 + 3 * encyclopedia_points(name, team=team, defense=defenses.get(name))
                 + ((STRENGTH_SCORES[name]['combo'] - 75) * 0.18
@@ -783,6 +787,7 @@ def _premium_dps(name: str, catalog: Mapping[str, Entry] = CATALOG) -> bool:
 def choose_pick(offers: Iterable[str], team: Iterable[str] = (), *,
                 team_size: int = 5, speeds: Mapping[str, int] | None = None,
                 defenses: Mapping[str, int] | None = None,
+                souls: Mapping[str, str] | None = None,
                 catalog: Mapping[str, Entry] = CATALOG) -> Pick:
     """在当前候选中选一个；候选识别不完整时由界面层重试 OCR。"""
     current = tuple(team)
@@ -895,13 +900,13 @@ def choose_pick(offers: Iterable[str], team: Iterable[str] = (), *,
                 candidates = list(pool) if strict else _widen(pool)
                 formula_hint = hint
                 break
-    baseline = team_score(current, catalog, speeds, defenses)
+    baseline = team_score(current, catalog, speeds, defenses, souls)
     existing_roles = set().union(*existing_tags)
     pick_table = battle_stats._tally('ours') if battle_stats is not None else None
     ranked = []
     for name in candidates:
         entry = catalog[name]
-        gain = team_score((*current, name), catalog, speeds, defenses) - baseline
+        gain = team_score((*current, name), catalog, speeds, defenses, souls) - baseline
         # 前两手先抢强力输出(用户口径): 此时阵容还没成型, 公式分不该压过强输出
         if len(current) < 2 and counts['damage'] < 2 and _premium_dps(name, catalog):
             gain += 24
@@ -967,7 +972,8 @@ def choose_pick(offers: Iterable[str], team: Iterable[str] = (), *,
                       'support': '辅助'}
             reasons.append('补位：' + '、'.join(labels[role] for role in sorted(new_roles)))
         ranked.append((gain, tier_points(entry, current, speed=(speeds or {}).get(name),
-                                        defense=(defenses or {}).get(name)),
+                                        defense=(defenses or {}).get(name),
+                                        soul=(souls or {}).get(name)),
                        name, tuple(reasons)))
     gain, _, name, reasons = max(ranked, key=lambda item: (item[0], item[1], item[2]))
     return Pick(name, gain, reasons, suggested_souls(catalog[name]))
@@ -976,6 +982,7 @@ def choose_pick(offers: Iterable[str], team: Iterable[str] = (), *,
 def plan_lineup(available: Iterable[str], *, team_size: int = 5,
                 locked: Iterable[str] = (), speeds: Mapping[str, int] | None = None,
                 defenses: Mapping[str, int] | None = None,
+                souls: Mapping[str, str] | None = None,
                 max_fire: int | None = None,
                 catalog: Mapping[str, Entry] = CATALOG,
                 field_weights: Mapping[str, float] | None = None) -> tuple[str, ...]:
@@ -1013,7 +1020,7 @@ def plan_lineup(available: Iterable[str], *, team_size: int = 5,
         if not next_states:
             raise ValueError('召唤位或打火数量限制后候选不足以组成阵容')
         states = sorted(next_states.values(),
-                        key=lambda lineup: (team_score(lineup, catalog, speeds, defenses) +
+                        key=lambda lineup: (team_score(lineup, catalog, speeds, defenses, souls) +
                                             (sum(field_weights.get(item, 0.0) for item in lineup) if field_weights is not None
                                              else sum(battle_stats.field_bonus(item, field_table)
                                                       for item in lineup) if battle_stats else 0.0),
@@ -1030,6 +1037,9 @@ def minimum_role_coverage(counts: Mapping[str, int]) -> int:
 def plan_duel_lineup(own: Iterable[str], mate: Iterable[str], *, locked: Iterable[str] = (),
                      mate_locked: Iterable[str] = (),
                      team_size: int = 3,
+                     speeds: Mapping[str, int] | None = None,
+                     defenses: Mapping[str, int] | None = None,
+                     souls: Mapping[str, str] | None = None,
                      field_weights: Mapping[str, float] | None = None,
                      catalog: Mapping[str, Entry] = CATALOG,
                      prioritize_minimum_roles: bool = False) -> tuple[tuple[str, ...], tuple[str, ...]]:
@@ -1037,7 +1047,7 @@ def plan_duel_lineup(own: Iterable[str], mate: Iterable[str], *, locked: Iterabl
 
     公式（用户口径）：2 打火 + 2 输出 + 1 治疗/盾 + 1 控制或拉条, 强力增伤可顶替后两个辅助位;
     两边合计 6 人；火机可全在一侧（如 2+0），不必每边 1 个。
-    评分使用 team_score（不带速度/防御）及双方上阵式神的实战胜率加分。
+    评分使用 team_score（带面板识别的速度/防御/御魂，识别不到时按无面板）及双方上阵式神的实战胜率加分。
     返回 (own_pick, mate_pick)，各 team_size 个。
     """
     from itertools import combinations
@@ -1069,11 +1079,11 @@ def plan_duel_lineup(own: Iterable[str], mate: Iterable[str], *, locked: Iterabl
             for mate_pick in combinations(mate_pool, team_size):
                 if not set(mate_required).issubset(mate_pick):
                     continue
-                counts = composition_counts((*own_pick, *mate_pick), catalog)
+                counts = composition_counts((*own_pick, *mate_pick), catalog, defenses)
                 if not formula(counts):
                     continue
                 try:
-                    score = team_score((*own_pick, *mate_pick), catalog)
+                    score = team_score((*own_pick, *mate_pick), catalog, speeds, defenses, souls)
                 except Exception:
                     continue
                 if field_weights is not None:

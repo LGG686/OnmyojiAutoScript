@@ -103,3 +103,18 @@ def template_for(name, key):
     data = model()
     row = data[1].get(key) if data and isinstance(key, str) else None
     return row if row and (normalize_name(row['name']) or row['name']) == name else None
+
+
+# 面板数值顺序：攻击/生命/防御/速度/暴击/暴伤/命中/抵抗。
+PANEL_DEFENSE, PANEL_SPEED = 2, 3
+
+
+def panel_stats(panel):
+    """Only panels resolved to a known template row are trusted for 御魂/速度/防御."""
+    if not panel or not panel.get('template_key'):
+        return None
+    values = panel.get('panel') or ()
+    soul = panel.get('soul')
+    if not soul or len(values) <= PANEL_SPEED:
+        return None
+    return {'soul': soul, 'speed': values[PANEL_SPEED], 'defense': values[PANEL_DEFENSE]}

@@ -1,108 +1,70 @@
 {
- "version": "live-816-gen3@0.0.816",
- "based_on_battles": 25969,
+ "version": "live-829-gen3@0.0.829",
+ "based_on_battles": 21397,
  "name_aliases": {
   "晨晖惠比寿": "晨辉惠比寿",
   "萤草": "莹草",
   "蜜桃&芥子": "蜜桃芥子",
   "夏目&猫老师": "夏目猫老师",
-  "晴思日和坊": "情思日和坊",
   "神乐&定春": "神乐定春",
   "镜音铃·连": "镜音铃连",
-  "弈": "奕"
+  "弈": "奕",
+  "情思日和坊": "晴思日和坊"
  },
  "heroes": {
-  "歌留多": {
+  "百羽凤凰火": {
    "rank": 1,
    "tier": "T0",
    "position": "输出",
-   "model_score": 1.803,
-   "best_soul": "海月火玉",
-   "best_soul_score": 1.89,
-   "win_rate": 0.671,
-   "avg_damage": 162041,
-   "avg_heal": 47951,
-   "fire_gen": 0.4,
+   "model_score": 1.381,
+   "best_soul": "轮入道",
+   "best_soul_score": 1.52,
+   "win_rate": 0.582,
+   "avg_damage": 129627,
+   "avg_heal": 70,
+   "fire_gen": 4.1,
    "fire_cost": 6.9,
    "control": 0.0,
-   "shield": 0.0,
+   "shield": 46.3,
    "tags": [
     "核心输出",
+    "主力供火",
+    "护盾保护",
+    "高频增益",
+    "推条压速"
+   ]
+  },
+  "洛天依": {
+   "rank": 2,
+   "tier": "T0",
+   "position": "输出",
+   "model_score": 1.106,
+   "best_soul": "共潜",
+   "best_soul_score": 1.19,
+   "win_rate": 0.581,
+   "avg_damage": 1471,
+   "avg_heal": 151,
+   "fire_gen": 1.5,
+   "fire_cost": 7.7,
+   "control": 0.0,
+   "shield": 2.5,
+   "tags": [
     "高耗火",
-    "主力治疗",
     "高频增益",
     "拉条提速"
    ]
   },
-  "流光追月神": {
-   "rank": 2,
-   "tier": "T0",
-   "position": "鬼火",
-   "model_score": 0.986,
-   "best_soul": "镜姬",
-   "best_soul_score": 1.07,
-   "win_rate": 0.536,
-   "avg_damage": 508,
-   "avg_heal": 1216,
-   "fire_gen": 0.5,
-   "fire_cost": 3.1,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "高频增益"
-   ]
-  },
-  "化鲸": {
+  "神无月": {
    "rank": 3,
    "tier": "T0",
-   "position": "输出/保护",
-   "model_score": 0.854,
-   "best_soul": "镜姬",
-   "best_soul_score": 1.07,
-   "win_rate": 0.568,
-   "avg_damage": 124259,
-   "avg_heal": 35039,
-   "fire_gen": 0.5,
-   "fire_cost": 1.5,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "低耗火/无火",
-    "主力治疗"
-   ]
-  },
-  "蚀月吸血姬": {
-   "rank": 4,
-   "tier": "T0",
-   "position": "输出",
-   "model_score": 0.801,
-   "best_soul": "贝吹坊",
-   "best_soul_score": 1.03,
-   "win_rate": 0.575,
-   "avg_damage": 116390,
-   "avg_heal": 191,
-   "fire_gen": 0.4,
-   "fire_cost": 8.0,
-   "control": 0.0,
-   "shield": 2.2,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "高频增益"
-   ]
-  },
-  "神无月": {
-   "rank": 5,
-   "tier": "T0",
    "position": "鬼火",
-   "model_score": 0.801,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.93,
-   "win_rate": 0.552,
-   "avg_damage": 1037,
-   "avg_heal": 202,
-   "fire_gen": 6.0,
+   "model_score": 1.006,
+   "best_soul": "火灵",
+   "best_soul_score": 1.16,
+   "win_rate": 0.594,
+   "avg_damage": 805,
+   "avg_heal": 272,
+   "fire_gen": 7.4,
    "fire_cost": 0.2,
    "control": 0.0,
    "shield": 0.0,
@@ -112,41 +74,62 @@
     "高频增益"
    ]
   },
-  "不见岳": {
-   "rank": 6,
+  "歌留多": {
+   "rank": 4,
    "tier": "T0",
-   "position": "保护/辅助",
-   "model_score": 0.788,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.89,
-   "win_rate": 0.573,
-   "avg_damage": 5653,
-   "avg_heal": 25363,
-   "fire_gen": 1.2,
-   "fire_cost": 1.8,
+   "position": "输出",
+   "model_score": 0.969,
+   "best_soul": "海月火玉",
+   "best_soul_score": 1.05,
+   "win_rate": 0.577,
+   "avg_damage": 106967,
+   "avg_heal": 31042,
+   "fire_gen": 0.5,
+   "fire_cost": 7.5,
    "control": 0.0,
-   "shield": 4.7,
+   "shield": 0.0,
    "tags": [
-    "低耗火/无火",
+    "核心输出",
+    "高耗火",
     "主力治疗",
+    "高频增益",
+    "拉条提速",
+    "推条压速"
+   ]
+  },
+  "不相狐禅": {
+   "rank": 5,
+   "tier": "T0",
+   "position": "输出",
+   "model_score": 0.96,
+   "best_soul": "贝吹坊",
+   "best_soul_score": 1.21,
+   "win_rate": 0.556,
+   "avg_damage": 23979,
+   "avg_heal": 167,
+   "fire_gen": 0.4,
+   "fire_cost": 5.0,
+   "control": 0.0,
+   "shield": 5.5,
+   "tags": [
     "护盾保护",
-    "高频增益"
+    "拉条提速"
    ]
   },
   "鬼童丸": {
-   "rank": 7,
+   "rank": 6,
    "tier": "T0",
    "position": "输出",
-   "model_score": 0.749,
-   "best_soul": "雪幽魂",
-   "best_soul_score": 1.01,
-   "win_rate": 0.562,
-   "avg_damage": 126185,
-   "avg_heal": 252,
-   "fire_gen": 0.5,
-   "fire_cost": 6.3,
-   "control": 2.3,
-   "shield": 1.5,
+   "model_score": 0.909,
+   "best_soul": "针女",
+   "best_soul_score": 1.16,
+   "win_rate": 0.578,
+   "avg_damage": 140215,
+   "avg_heal": 248,
+   "fire_gen": 0.4,
+   "fire_cost": 6.0,
+   "control": 2.8,
+   "shield": 1.6,
    "tags": [
     "核心输出",
     "高耗火",
@@ -154,18 +137,61 @@
     "高频增益"
    ]
   },
-  "山风": {
+  "言和": {
+   "rank": 7,
+   "tier": "T0",
+   "position": "输出",
+   "model_score": 0.787,
+   "best_soul": "珍珠",
+   "best_soul_score": 0.91,
+   "win_rate": 0.551,
+   "avg_damage": 1122,
+   "avg_heal": 310465,
+   "fire_gen": 0.5,
+   "fire_cost": 6.2,
+   "control": 0.0,
+   "shield": 41.4,
+   "tags": [
+    "高耗火",
+    "主力治疗",
+    "护盾保护",
+    "高频增益",
+    "拉条提速",
+    "推条压速"
+   ]
+  },
+  "蚀月吸血姬": {
    "rank": 8,
    "tier": "T0",
    "position": "输出",
-   "model_score": 0.742,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": 0.93,
-   "win_rate": 0.567,
-   "avg_damage": 112257,
-   "avg_heal": 10941,
+   "model_score": 0.781,
+   "best_soul": "贝吹坊",
+   "best_soul_score": 0.95,
+   "win_rate": 0.54,
+   "avg_damage": 106848,
+   "avg_heal": 218,
    "fire_gen": 0.5,
-   "fire_cost": 8.9,
+   "fire_cost": 7.8,
+   "control": 0.0,
+   "shield": 2.3,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "高频增益"
+   ]
+  },
+  "山风": {
+   "rank": 9,
+   "tier": "T0",
+   "position": "输出",
+   "model_score": 0.763,
+   "best_soul": "兵主部",
+   "best_soul_score": 0.94,
+   "win_rate": 0.555,
+   "avg_damage": 107525,
+   "avg_heal": 8397,
+   "fire_gen": 0.5,
+   "fire_cost": 9.1,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
@@ -175,59 +201,20 @@
     "拉条提速"
    ]
   },
-  "福悦座敷童子": {
-   "rank": 9,
-   "tier": "T0",
-   "position": "鬼火",
-   "model_score": 0.697,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.89,
-   "win_rate": 0.531,
-   "avg_damage": 459,
-   "avg_heal": 312,
-   "fire_gen": 2.3,
-   "fire_cost": 9.4,
-   "control": 0.4,
-   "shield": 0.0,
-   "tags": [
-    "辅助供火",
-    "高耗火",
-    "高频增益"
-   ]
-  },
-  "薰": {
+  "思金神": {
    "rank": 10,
    "tier": "T0",
-   "position": "保护/鬼火",
-   "model_score": 0.67,
-   "best_soul": "地藏像",
-   "best_soul_score": 0.77,
-   "win_rate": 0.522,
-   "avg_damage": 546,
-   "avg_heal": 270,
-   "fire_gen": 20.3,
-   "fire_cost": 4.4,
-   "control": 0.0,
-   "shield": 2.9,
-   "tags": [
-    "主力供火",
-    "高频增益"
-   ]
-  },
-  "思金神": {
-   "rank": 11,
-   "tier": "T0",
    "position": "鬼火",
-   "model_score": 0.667,
+   "model_score": 0.738,
    "best_soul": "镜姬",
-   "best_soul_score": 0.76,
-   "win_rate": 0.558,
-   "avg_damage": 21389,
-   "avg_heal": 1236,
-   "fire_gen": 9.2,
+   "best_soul_score": 0.83,
+   "win_rate": 0.545,
+   "avg_damage": 21033,
+   "avg_heal": 1229,
+   "fire_gen": 9.8,
    "fire_cost": 0.1,
    "control": 0.0,
-   "shield": 12.1,
+   "shield": 13.3,
    "tags": [
     "主力供火",
     "低耗火/无火",
@@ -235,60 +222,40 @@
     "高频增益"
    ]
   },
-  "麓铭大岳丸": {
-   "rank": 12,
+  "大天狗·高天铁羽": {
+   "rank": 11,
    "tier": "T0",
    "position": "输出",
-   "model_score": 0.611,
-   "best_soul": "网切",
-   "best_soul_score": 0.73,
-   "win_rate": 0.52,
-   "avg_damage": 72708,
-   "avg_heal": 187,
+   "model_score": 0.727,
+   "best_soul": "日女巳时",
+   "best_soul_score": 0.79,
+   "win_rate": 0.523,
+   "avg_damage": 130671,
+   "avg_heal": 302,
    "fire_gen": 0.5,
-   "fire_cost": 1.5,
-   "control": 5.2,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "低耗火/无火",
-    "主力控制",
-    "高频增益"
-   ]
-  },
-  "青行灯": {
-   "rank": 13,
-   "tier": "T0",
-   "position": "输出/鬼火",
-   "model_score": 0.587,
-   "best_soul": "遗念火",
-   "best_soul_score": 0.89,
-   "win_rate": 0.533,
-   "avg_damage": 76525,
-   "avg_heal": 140,
-   "fire_gen": 4.0,
-   "fire_cost": 6.4,
+   "fire_cost": 7.4,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
     "核心输出",
-    "主力供火"
+    "高耗火",
+    "拉条提速"
    ]
   },
   "聆海金鱼姬": {
-   "rank": 14,
+   "rank": 12,
    "tier": "T0",
    "position": "保护",
-   "model_score": 0.549,
+   "model_score": 0.691,
    "best_soul": "珍珠",
-   "best_soul_score": 0.7,
+   "best_soul_score": 0.81,
    "win_rate": 0.53,
-   "avg_damage": 47854,
-   "avg_heal": 46224,
+   "avg_damage": 50502,
+   "avg_heal": 53817,
    "fire_gen": 0.5,
-   "fire_cost": 3.7,
+   "fire_cost": 4.2,
    "control": 0.0,
-   "shield": 4.3,
+   "shield": 5.0,
    "tags": [
     "副输出",
     "主力治疗",
@@ -297,255 +264,117 @@
     "拉条提速"
    ]
   },
-  "因幡辉夜姬": {
-   "rank": 15,
+  "不见岳": {
+   "rank": 13,
    "tier": "T0",
-   "position": "输出/鬼火",
-   "model_score": 0.548,
-   "best_soul": "被服",
-   "best_soul_score": 0.72,
-   "win_rate": 0.528,
-   "avg_damage": 11509,
-   "avg_heal": 104,
-   "fire_gen": 0.6,
-   "fire_cost": 3.1,
+   "position": "保护/辅助",
+   "model_score": 0.672,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.79,
+   "win_rate": 0.545,
+   "avg_damage": 5753,
+   "avg_heal": 28989,
+   "fire_gen": 1.7,
+   "fire_cost": 2.2,
    "control": 0.0,
-   "shield": 6.6,
+   "shield": 5.5,
    "tags": [
+    "主力治疗",
     "护盾保护",
     "高频增益"
    ]
   },
-  "泷": {
-   "rank": 16,
-   "tier": "T0",
-   "position": "输出/保护",
-   "model_score": 0.545,
-   "best_soul": "木魅",
-   "best_soul_score": 0.73,
-   "win_rate": 0.543,
-   "avg_damage": 73792,
-   "avg_heal": 274,
-   "fire_gen": 0.4,
-   "fire_cost": 6.2,
-   "control": 0.0,
-   "shield": 4.7,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "护盾保护",
-    "高频增益",
-    "拉条提速"
-   ]
-  },
-  "天井下": {
-   "rank": 17,
+  "流光追月神": {
+   "rank": 14,
    "tier": "T0",
    "position": "鬼火",
-   "model_score": 0.536,
-   "best_soul": "地藏像",
-   "best_soul_score": 0.67,
-   "win_rate": 0.497,
-   "avg_damage": 361,
-   "avg_heal": 44517,
-   "fire_gen": 9.2,
-   "fire_cost": 0.2,
-   "control": 0.0,
-   "shield": 2.7,
-   "tags": [
-    "主力供火",
-    "低耗火/无火",
-    "主力治疗",
-    "高频增益"
-   ]
-  },
-  "匣中少女": {
-   "rank": 18,
-   "tier": "T0",
-   "position": "保护",
-   "model_score": 0.534,
-   "best_soul": "蚌精",
-   "best_soul_score": 0.68,
-   "win_rate": 0.526,
-   "avg_damage": 2706,
-   "avg_heal": 199,
-   "fire_gen": 1.1,
-   "fire_cost": 3.1,
-   "control": 0.0,
-   "shield": 1.4,
-   "tags": [
-    "高频增益"
-   ]
-  },
-  "灼华桃花妖": {
-   "rank": 19,
-   "tier": "T0",
-   "position": "保护",
-   "model_score": 0.533,
-   "best_soul": "珍珠",
-   "best_soul_score": 0.59,
-   "win_rate": 0.522,
-   "avg_damage": 978,
-   "avg_heal": 107977,
+   "model_score": 0.669,
+   "best_soul": "镜姬",
+   "best_soul_score": 0.74,
+   "win_rate": 0.521,
+   "avg_damage": 1116,
+   "avg_heal": 1095,
    "fire_gen": 0.5,
-   "fire_cost": 4.9,
+   "fire_cost": 3.5,
    "control": 0.0,
-   "shield": 14.5,
+   "shield": 0.0,
    "tags": [
-    "主力治疗",
-    "护盾保护",
+    "高频增益"
+   ]
+  },
+  "麓铭大岳丸": {
+   "rank": 15,
+   "tier": "T0",
+   "position": "输出",
+   "model_score": 0.662,
+   "best_soul": "破势",
+   "best_soul_score": 0.83,
+   "win_rate": 0.533,
+   "avg_damage": 73882,
+   "avg_heal": 177,
+   "fire_gen": 0.5,
+   "fire_cost": 1.3,
+   "control": 6.3,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "低耗火/无火",
+    "主力控制",
+    "高频增益"
+   ]
+  },
+  "福悦座敷童子": {
+   "rank": 16,
+   "tier": "T0",
+   "position": "鬼火",
+   "model_score": 0.621,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.87,
+   "win_rate": 0.554,
+   "avg_damage": 696,
+   "avg_heal": 309,
+   "fire_gen": 2.6,
+   "fire_cost": 10.2,
+   "control": 0.6,
+   "shield": 0.0,
+   "tags": [
+    "辅助供火",
+    "高耗火",
     "高频增益",
     "拉条提速"
    ]
   },
   "龙吟铃鹿御前": {
-   "rank": 20,
+   "rank": 17,
    "tier": "T0",
    "position": "输出",
-   "model_score": 0.531,
+   "model_score": 0.604,
    "best_soul": "针女",
-   "best_soul_score": 0.62,
-   "win_rate": 0.524,
-   "avg_damage": 103361,
-   "avg_heal": 174,
+   "best_soul_score": 0.67,
+   "win_rate": 0.555,
+   "avg_damage": 115424,
+   "avg_heal": 223,
    "fire_gen": 0.5,
-   "fire_cost": 4.0,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高频增益"
-   ]
-  },
-  "追月神": {
-   "rank": 21,
-   "tier": "T0",
-   "position": "鬼火",
-   "model_score": 0.497,
-   "best_soul": "薙魂",
-   "best_soul_score": 0.6,
-   "win_rate": 0.513,
-   "avg_damage": 144,
-   "avg_heal": 199,
-   "fire_gen": 0.5,
-   "fire_cost": 6.5,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "高耗火",
-    "高频增益"
-   ]
-  },
-  "铃彦姬": {
-   "rank": 22,
-   "tier": "T0",
-   "position": "输出",
-   "model_score": 0.487,
-   "best_soul": "日女巳时",
-   "best_soul_score": 0.63,
-   "win_rate": 0.514,
-   "avg_damage": 78287,
-   "avg_heal": 161,
-   "fire_gen": 0.2,
    "fire_cost": 4.2,
-   "control": 2.0,
-   "shield": 1.4,
-   "tags": [
-    "核心输出",
-    "低耗火/无火",
-    "辅助控制"
-   ]
-  },
-  "云间不见岳": {
-   "rank": 23,
-   "tier": "T0",
-   "position": "鬼火/辅助",
-   "model_score": 0.483,
-   "best_soul": "木魅",
-   "best_soul_score": 0.51,
-   "win_rate": 0.498,
-   "avg_damage": 27349,
-   "avg_heal": 31492,
-   "fire_gen": 1.4,
-   "fire_cost": 2.5,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
-    "主力供火",
-    "主力治疗",
-    "高频增益"
-   ]
-  },
-  "神启荒": {
-   "rank": 24,
-   "tier": "T1",
-   "position": "输出",
-   "model_score": 0.474,
-   "best_soul": "日女巳时",
-   "best_soul_score": 0.52,
-   "win_rate": 0.49,
-   "avg_damage": 135095,
-   "avg_heal": 166,
-   "fire_gen": 0.5,
-   "fire_cost": 4.3,
-   "control": 0.0,
-   "shield": 1.1,
-   "tags": [
     "核心输出",
-    "拉条提速"
-   ]
-  },
-  "鲸汐千姬": {
-   "rank": 25,
-   "tier": "T1",
-   "position": "输出/鬼火",
-   "model_score": 0.473,
-   "best_soul": "钓瓶火",
-   "best_soul_score": 0.68,
-   "win_rate": 0.487,
-   "avg_damage": 499,
-   "avg_heal": 4049,
-   "fire_gen": 1.1,
-   "fire_cost": 1.9,
-   "control": 0.0,
-   "shield": 9.9,
-   "tags": [
-    "主力供火",
-    "低耗火/无火",
-    "护盾保护",
     "高频增益"
-   ]
-  },
-  "惠比寿": {
-   "rank": 26,
-   "tier": "T1",
-   "position": "保护/鬼火/辅助",
-   "model_score": 0.464,
-   "best_soul": "三味",
-   "best_soul_score": 0.62,
-   "win_rate": 0.503,
-   "avg_damage": 3912,
-   "avg_heal": 306,
-   "fire_gen": 4.8,
-   "fire_cost": 2.3,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "主力供火"
    ]
   },
   "大岳丸": {
-   "rank": 27,
-   "tier": "T1",
+   "rank": 18,
+   "tier": "T0",
    "position": "输出/控制",
-   "model_score": 0.458,
+   "model_score": 0.582,
    "best_soul": "雪幽魂",
-   "best_soul_score": 0.69,
-   "win_rate": 0.526,
-   "avg_damage": 131728,
-   "avg_heal": 441,
+   "best_soul_score": 0.82,
+   "win_rate": 0.546,
+   "avg_damage": 130770,
+   "avg_heal": 309,
    "fire_gen": 0.5,
-   "fire_cost": 4.6,
+   "fire_cost": 4.7,
    "control": 1.9,
    "shield": 0.0,
    "tags": [
@@ -554,38 +383,257 @@
     "拉条提速"
    ]
   },
-  "辉夜姬": {
-   "rank": 28,
-   "tier": "T1",
-   "position": "鬼火",
-   "model_score": 0.424,
-   "best_soul": "木魅",
-   "best_soul_score": 0.65,
-   "win_rate": 0.473,
-   "avg_damage": 3774,
-   "avg_heal": 172,
-   "fire_gen": 9.7,
-   "fire_cost": 1.7,
-   "control": 0.1,
-   "shield": 0.0,
+  "因幡辉夜姬": {
+   "rank": 19,
+   "tier": "T0",
+   "position": "输出/鬼火",
+   "model_score": 0.573,
+   "best_soul": "被服",
+   "best_soul_score": 0.81,
+   "win_rate": 0.489,
+   "avg_damage": 12531,
+   "avg_heal": 114,
+   "fire_gen": 0.6,
+   "fire_cost": 3.7,
+   "control": 0.0,
+   "shield": 7.0,
    "tags": [
-    "主力供火",
-    "低耗火/无火",
+    "护盾保护",
     "高频增益"
    ]
   },
-  "天火命铃彦姬": {
+  "天井下": {
+   "rank": 20,
+   "tier": "T0",
+   "position": "鬼火",
+   "model_score": 0.536,
+   "best_soul": "地藏像",
+   "best_soul_score": 0.61,
+   "win_rate": 0.508,
+   "avg_damage": 212,
+   "avg_heal": 51600,
+   "fire_gen": 10.3,
+   "fire_cost": 0.2,
+   "control": 0.0,
+   "shield": 2.5,
+   "tags": [
+    "主力供火",
+    "低耗火/无火",
+    "主力治疗",
+    "高频增益"
+   ]
+  },
+  "匣中少女": {
+   "rank": 21,
+   "tier": "T0",
+   "position": "保护",
+   "model_score": 0.528,
+   "best_soul": "蚌精",
+   "best_soul_score": 0.76,
+   "win_rate": 0.513,
+   "avg_damage": 2988,
+   "avg_heal": 275,
+   "fire_gen": 1.0,
+   "fire_cost": 3.5,
+   "control": 0.0,
+   "shield": 1.6,
+   "tags": [
+    "高频增益",
+    "推条压速"
+   ]
+  },
+  "青行灯": {
+   "rank": 22,
+   "tier": "T0",
+   "position": "输出/鬼火",
+   "model_score": 0.525,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.76,
+   "win_rate": 0.51,
+   "avg_damage": 75548,
+   "avg_heal": 213,
+   "fire_gen": 4.3,
+   "fire_cost": 6.3,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "主力供火"
+   ]
+  },
+  "御怨般若": {
+   "rank": 23,
+   "tier": "T0",
+   "position": "输出/辅助",
+   "model_score": 0.507,
+   "best_soul": "狂骨",
+   "best_soul_score": 0.73,
+   "win_rate": 0.62,
+   "avg_damage": 21663,
+   "avg_heal": 185,
+   "fire_gen": 0.5,
+   "fire_cost": 3.9,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "拉条提速"
+   ]
+  },
+  "薰": {
+   "rank": 24,
+   "tier": "T0",
+   "position": "保护/鬼火",
+   "model_score": 0.495,
+   "best_soul": "地藏像",
+   "best_soul_score": 0.62,
+   "win_rate": 0.52,
+   "avg_damage": 434,
+   "avg_heal": 213,
+   "fire_gen": 22.6,
+   "fire_cost": 4.8,
+   "control": 0.0,
+   "shield": 3.0,
+   "tags": [
+    "主力供火",
+    "高频增益"
+   ]
+  },
+  "化鲸": {
+   "rank": 25,
+   "tier": "T1",
+   "position": "输出/保护",
+   "model_score": 0.493,
+   "best_soul": "镜姬",
+   "best_soul_score": 0.72,
+   "win_rate": 0.52,
+   "avg_damage": 105282,
+   "avg_heal": 32670,
+   "fire_gen": 0.5,
+   "fire_cost": 1.4,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "低耗火/无火",
+    "主力治疗"
+   ]
+  },
+  "灼华桃花妖": {
+   "rank": 26,
+   "tier": "T1",
+   "position": "保护",
+   "model_score": 0.483,
+   "best_soul": "珍珠",
+   "best_soul_score": 0.54,
+   "win_rate": 0.516,
+   "avg_damage": 1310,
+   "avg_heal": 118596,
+   "fire_gen": 0.6,
+   "fire_cost": 5.8,
+   "control": 0.0,
+   "shield": 16.6,
+   "tags": [
+    "主力治疗",
+    "护盾保护",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "夏目猫老师": {
+   "rank": 27,
+   "tier": "T1",
+   "position": "保护",
+   "model_score": 0.475,
+   "best_soul": "地藏像",
+   "best_soul_score": 0.62,
+   "win_rate": 0.503,
+   "avg_damage": 31324,
+   "avg_heal": 62068,
+   "fire_gen": 0.6,
+   "fire_cost": 7.1,
+   "control": 0.0,
+   "shield": 5.3,
+   "tags": [
+    "副输出",
+    "高耗火",
+    "主力治疗",
+    "护盾保护",
+    "高频增益",
+    "拉条提速",
+    "推条压速"
+   ]
+  },
+  "晨辉惠比寿": {
+   "rank": 28,
+   "tier": "T1",
+   "position": "保护/辅助",
+   "model_score": 0.469,
+   "best_soul": "应声虫",
+   "best_soul_score": 0.56,
+   "win_rate": 0.51,
+   "avg_damage": 1560,
+   "avg_heal": 90,
+   "fire_gen": 11.0,
+   "fire_cost": 5.3,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "主力供火",
+    "拉条提速"
+   ]
+  },
+  "鬼切": {
    "rank": 29,
    "tier": "T1",
    "position": "输出",
-   "model_score": 0.409,
-   "best_soul": "木魅",
-   "best_soul_score": 0.57,
-   "win_rate": 0.484,
-   "avg_damage": 103343,
-   "avg_heal": 188,
+   "model_score": 0.459,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": 0.67,
+   "win_rate": 0.517,
+   "avg_damage": 149720,
+   "avg_heal": 8924,
    "fire_gen": 0.5,
-   "fire_cost": 6.7,
+   "fire_cost": 6.0,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "辅助治疗",
+    "高频增益"
+   ]
+  },
+  "追月神": {
+   "rank": 30,
+   "tier": "T1",
+   "position": "鬼火",
+   "model_score": 0.449,
+   "best_soul": "镜姬",
+   "best_soul_score": 0.57,
+   "win_rate": 0.499,
+   "avg_damage": 314,
+   "avg_heal": 103,
+   "fire_gen": 0.4,
+   "fire_cost": 7.2,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "高耗火",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "泷": {
+   "rank": 31,
+   "tier": "T1",
+   "position": "输出/保护",
+   "model_score": 0.434,
+   "best_soul": "木魅",
+   "best_soul_score": 0.59,
+   "win_rate": 0.514,
+   "avg_damage": 77920,
+   "avg_heal": 97,
+   "fire_gen": 0.4,
+   "fire_cost": 6.8,
    "control": 0.0,
    "shield": 4.8,
    "tags": [
@@ -596,197 +644,373 @@
     "拉条提速"
    ]
   },
-  "晨辉惠比寿": {
-   "rank": 30,
+  "葛叶": {
+   "rank": 32,
    "tier": "T1",
-   "position": "保护/辅助",
-   "model_score": 0.408,
-   "best_soul": "应声虫",
-   "best_soul_score": 0.5,
+   "position": "输出/辅助",
+   "model_score": 0.43,
+   "best_soul": "地藏像",
+   "best_soul_score": 0.53,
+   "win_rate": 0.497,
+   "avg_damage": 148811,
+   "avg_heal": 12338,
+   "fire_gen": 5.5,
+   "fire_cost": 10.7,
+   "control": 0.0,
+   "shield": 4.5,
+   "tags": [
+    "核心输出",
+    "主力供火",
+    "高耗火",
+    "辅助治疗",
+    "护盾保护",
+    "高频增益"
+   ]
+  },
+  "鲸汐千姬": {
+   "rank": 33,
+   "tier": "T1",
+   "position": "输出/鬼火",
+   "model_score": 0.425,
+   "best_soul": "钓瓶火",
+   "best_soul_score": 0.56,
+   "win_rate": 0.476,
+   "avg_damage": 499,
+   "avg_heal": 4183,
+   "fire_gen": 1.1,
+   "fire_cost": 2.1,
+   "control": 0.0,
+   "shield": 10.9,
+   "tags": [
+    "主力供火",
+    "护盾保护",
+    "高频增益"
+   ]
+  },
+  "千姬": {
+   "rank": 34,
+   "tier": "T1",
+   "position": "鬼火/控制/辅助",
+   "model_score": 0.421,
+   "best_soul": "镇墓兽",
+   "best_soul_score": 0.55,
    "win_rate": 0.514,
-   "avg_damage": 1472,
-   "avg_heal": 258,
-   "fire_gen": 9.8,
-   "fire_cost": 4.9,
+   "avg_damage": 14193,
+   "avg_heal": 132,
+   "fire_gen": 0.6,
+   "fire_cost": 4.3,
+   "control": 0.5,
+   "shield": 1.6,
+   "tags": [
+    "拉条提速"
+   ]
+  },
+  "梦引蝴蝶精": {
+   "rank": 35,
+   "tier": "T1",
+   "position": "保护",
+   "model_score": 0.404,
+   "best_soul": "珍珠",
+   "best_soul_score": 0.6,
+   "win_rate": 0.513,
+   "avg_damage": 2309,
+   "avg_heal": 318635,
+   "fire_gen": 0.5,
+   "fire_cost": 5.2,
+   "control": 0.0,
+   "shield": 14.4,
+   "tags": [
+    "主力治疗",
+    "护盾保护",
+    "高频增益"
+   ]
+  },
+  "月读": {
+   "rank": 36,
+   "tier": "T1",
+   "position": "保护",
+   "model_score": 0.393,
+   "best_soul": "日女巳时",
+   "best_soul_score": 0.66,
+   "win_rate": 0.546,
+   "avg_damage": 58664,
+   "avg_heal": 72,
+   "fire_gen": 0.5,
+   "fire_cost": 7.4,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "拉条提速"
+   ]
+  },
+  "骁浪荒川之主": {
+   "rank": 37,
+   "tier": "T1",
+   "position": "输出",
+   "model_score": 0.383,
+   "best_soul": "地藏像",
+   "best_soul_score": 0.63,
+   "win_rate": 0.537,
+   "avg_damage": 49115,
+   "avg_heal": 14334,
+   "fire_gen": 0.7,
+   "fire_cost": 5.2,
+   "control": 0.0,
+   "shield": 3.1,
+   "tags": [
+    "副输出",
+    "辅助治疗",
+    "拉条提速"
+   ]
+  },
+  "惠比寿": {
+   "rank": 38,
+   "tier": "T1",
+   "position": "保护/鬼火/辅助",
+   "model_score": 0.381,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.62,
+   "win_rate": 0.496,
+   "avg_damage": 3776,
+   "avg_heal": 186,
+   "fire_gen": 5.7,
+   "fire_cost": 2.4,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
     "主力供火"
    ]
   },
-  "大夜摩天阎魔": {
-   "rank": 31,
+  "心友犬神": {
+   "rank": 39,
    "tier": "T1",
-   "position": "控制",
-   "model_score": 0.403,
-   "best_soul": "遗念火",
-   "best_soul_score": 0.56,
-   "win_rate": 0.527,
-   "avg_damage": 13440,
-   "avg_heal": 234,
-   "fire_gen": 0.6,
-   "fire_cost": 6.0,
-   "control": 2.7,
-   "shield": 2.4,
+   "position": "输出",
+   "model_score": 0.368,
+   "best_soul": "雪幽魂",
+   "best_soul_score": 0.59,
+   "win_rate": 0.513,
+   "avg_damage": 65352,
+   "avg_heal": 211,
+   "fire_gen": 0.5,
+   "fire_cost": 4.3,
+   "control": 5.2,
+   "shield": 7.7,
    "tags": [
-    "高耗火",
+    "核心输出",
+    "护盾保护",
+    "主力控制",
+    "高频增益"
+   ]
+  },
+  "季": {
+   "rank": 40,
+   "tier": "T1",
+   "position": "输出/控制",
+   "model_score": 0.364,
+   "best_soul": "钟灵",
+   "best_soul_score": 0.42,
+   "win_rate": 0.524,
+   "avg_damage": 97720,
+   "avg_heal": 55597,
+   "fire_gen": 1.4,
+   "fire_cost": 3.3,
+   "control": 2.4,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "主力治疗",
     "辅助控制"
    ]
   },
-  "祸津神": {
-   "rank": 32,
+  "市加美": {
+   "rank": 41,
    "tier": "T1",
-   "position": "保护/辅助",
-   "model_score": 0.39,
-   "best_soul": "遗念火",
-   "best_soul_score": 0.5,
-   "win_rate": 0.502,
-   "avg_damage": 41889,
-   "avg_heal": 203,
-   "fire_gen": 0.6,
-   "fire_cost": 3.6,
+   "position": "输出",
+   "model_score": 0.348,
+   "best_soul": "蚌精",
+   "best_soul_score": 0.39,
+   "win_rate": 0.538,
+   "avg_damage": 33919,
+   "avg_heal": 71,
+   "fire_gen": 0.5,
+   "fire_cost": 3.7,
    "control": 0.0,
-   "shield": 4.2,
+   "shield": 2.5,
    "tags": [
     "副输出",
+    "高频增益"
+   ]
+  },
+  "笼梦祸津神": {
+   "rank": 42,
+   "tier": "T1",
+   "position": "输出",
+   "model_score": 0.338,
+   "best_soul": "镜姬",
+   "best_soul_score": 0.37,
+   "win_rate": 0.475,
+   "avg_damage": 52385,
+   "avg_heal": 114,
+   "fire_gen": 0.6,
+   "fire_cost": 10.0,
+   "control": 0.0,
+   "shield": 3.5,
+   "tags": [
+    "副输出",
+    "高耗火",
+    "高频增益"
+   ]
+  },
+  "浮世青行灯": {
+   "rank": 43,
+   "tier": "T1",
+   "position": "输出/辅助",
+   "model_score": 0.337,
+   "best_soul": "破势",
+   "best_soul_score": 0.47,
+   "win_rate": 0.507,
+   "avg_damage": 45354,
+   "avg_heal": 72,
+   "fire_gen": 0.6,
+   "fire_cost": 4.8,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出"
+   ]
+  },
+  "莹草": {
+   "rank": 44,
+   "tier": "T1",
+   "position": "保护",
+   "model_score": 0.332,
+   "best_soul": "珍珠",
+   "best_soul_score": 0.49,
+   "win_rate": 0.486,
+   "avg_damage": 45554,
+   "avg_heal": 188814,
+   "fire_gen": 0.5,
+   "fire_cost": 4.7,
+   "control": 0.0,
+   "shield": 9.8,
+   "tags": [
+    "副输出",
+    "主力治疗",
     "护盾保护",
     "高频增益",
-    "拉条提速"
+    "反击/协战"
    ]
   },
   "茨木童子": {
-   "rank": 33,
+   "rank": 45,
    "tier": "T1",
    "position": "输出",
-   "model_score": 0.386,
-   "best_soul": "轮入道",
-   "best_soul_score": 0.54,
-   "win_rate": 0.507,
-   "avg_damage": 169971,
-   "avg_heal": 181,
+   "model_score": 0.321,
+   "best_soul": "破势",
+   "best_soul_score": 0.56,
+   "win_rate": 0.51,
+   "avg_damage": 168839,
+   "avg_heal": 456,
    "fire_gen": 0.6,
-   "fire_cost": 4.9,
+   "fire_cost": 5.5,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
     "核心输出"
    ]
   },
-  "鬼金羊": {
-   "rank": 34,
-   "tier": "T1",
-   "position": "鬼火/控制",
-   "model_score": 0.384,
-   "best_soul": "火灵",
-   "best_soul_score": 0.44,
-   "win_rate": 0.508,
-   "avg_damage": 203,
-   "avg_heal": 222,
-   "fire_gen": 12.2,
-   "fire_cost": 16.4,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "主力供火",
-    "高耗火",
-    "高频增益"
-   ]
-  },
-  "心狩鬼女红叶": {
-   "rank": 35,
-   "tier": "T1",
-   "position": "输出",
-   "model_score": 0.381,
-   "best_soul": "狰",
-   "best_soul_score": 0.51,
-   "win_rate": 0.54,
-   "avg_damage": 33448,
-   "avg_heal": 131,
-   "fire_gen": 0.6,
-   "fire_cost": 1.3,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "低耗火/无火",
-    "高频增益",
-    "拉条提速"
-   ]
-  },
-  "市加美": {
-   "rank": 36,
-   "tier": "T1",
-   "position": "输出",
-   "model_score": 0.37,
-   "best_soul": "蚌精",
-   "best_soul_score": 0.53,
-   "win_rate": 0.508,
-   "avg_damage": 46702,
-   "avg_heal": 183,
-   "fire_gen": 0.6,
-   "fire_cost": 4.9,
-   "control": 0.0,
-   "shield": 3.2,
-   "tags": [
-    "副输出",
-    "高频增益"
-   ]
-  },
-  "纺愿缘结神": {
-   "rank": 37,
+  "初音未来": {
+   "rank": 46,
    "tier": "T1",
    "position": "辅助",
-   "model_score": 0.358,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.45,
-   "win_rate": 0.512,
-   "avg_damage": 814,
-   "avg_heal": 46025,
-   "fire_gen": 2.0,
-   "fire_cost": 4.8,
+   "model_score": 0.314,
+   "best_soul": "火灵",
+   "best_soul_score": 0.38,
+   "win_rate": 0.506,
+   "avg_damage": 993,
+   "avg_heal": 440,
+   "fire_gen": 2.1,
+   "fire_cost": 2.9,
    "control": 0.0,
-   "shield": 3.0,
+   "shield": 17.2,
    "tags": [
-    "辅助供火",
-    "主力治疗",
-    "高频增益",
+    "主力供火",
+    "护盾保护",
+    "高频增益"
+   ]
+  },
+  "龙珏": {
+   "rank": 47,
+   "tier": "T1",
+   "position": "输出",
+   "model_score": 0.308,
+   "best_soul": "阴摩罗",
+   "best_soul_score": 0.42,
+   "win_rate": 0.525,
+   "avg_damage": 199417,
+   "avg_heal": 185,
+   "fire_gen": 0.5,
+   "fire_cost": 5.8,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
     "拉条提速"
    ]
   },
-  "夏目猫老师": {
-   "rank": 38,
+  "食灵": {
+   "rank": 48,
    "tier": "T1",
-   "position": "保护",
-   "model_score": 0.353,
-   "best_soul": "地藏像",
-   "best_soul_score": 0.38,
-   "win_rate": 0.504,
-   "avg_damage": 27939,
-   "avg_heal": 57620,
+   "position": "保护/辅助",
+   "model_score": 0.305,
+   "best_soul": "共潜",
+   "best_soul_score": 0.44,
+   "win_rate": 0.536,
+   "avg_damage": 8507,
+   "avg_heal": 212,
    "fire_gen": 0.6,
-   "fire_cost": 6.5,
+   "fire_cost": 3.3,
    "control": 0.0,
-   "shield": 4.2,
+   "shield": 0.0,
    "tags": [
-    "高耗火",
-    "主力治疗",
-    "护盾保护",
-    "高频增益",
-    "拉条提速"
+    "高频增益"
+   ]
+  },
+  "铃彦姬": {
+   "rank": 49,
+   "tier": "T1",
+   "position": "输出",
+   "model_score": 0.301,
+   "best_soul": "针女",
+   "best_soul_score": 0.42,
+   "win_rate": 0.516,
+   "avg_damage": 77549,
+   "avg_heal": 72,
+   "fire_gen": 0.2,
+   "fire_cost": 4.4,
+   "control": 1.5,
+   "shield": 1.4,
+   "tags": [
+    "核心输出",
+    "低耗火/无火",
+    "辅助控制",
+    "推条压速"
    ]
   },
   "阿修罗": {
-   "rank": 39,
+   "rank": 50,
    "tier": "T1",
    "position": "输出",
-   "model_score": 0.352,
+   "model_score": 0.295,
    "best_soul": "伤魂鸟",
-   "best_soul_score": 0.43,
-   "win_rate": 0.511,
-   "avg_damage": 126280,
-   "avg_heal": 8139,
-   "fire_gen": 0.5,
-   "fire_cost": 5.4,
+   "best_soul_score": 0.47,
+   "win_rate": 0.524,
+   "avg_damage": 125409,
+   "avg_heal": 9338,
+   "fire_gen": 0.6,
+   "fire_cost": 5.3,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
@@ -794,219 +1018,78 @@
     "辅助治疗"
    ]
   },
-  "时曜泷夜叉姬": {
-   "rank": 40,
+  "黑童子": {
+   "rank": 51,
    "tier": "T1",
    "position": "输出",
-   "model_score": 0.336,
-   "best_soul": "隐念",
-   "best_soul_score": 0.41,
-   "win_rate": 0.503,
-   "avg_damage": 156315,
-   "avg_heal": 257,
-   "fire_gen": 0.5,
-   "fire_cost": 7.7,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火"
-   ]
-  },
-  "修罗鬼童丸": {
-   "rank": 41,
-   "tier": "T1",
-   "position": "控制",
-   "model_score": 0.334,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.46,
-   "win_rate": 0.507,
-   "avg_damage": 88792,
-   "avg_heal": 477,
-   "fire_gen": 3.6,
-   "fire_cost": 10.1,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "辅助供火",
-    "高耗火",
-    "拉条提速"
-   ]
-  },
-  "鬼切": {
-   "rank": 42,
-   "tier": "T1",
-   "position": "输出",
-   "model_score": 0.325,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": 0.58,
-   "win_rate": 0.5,
-   "avg_damage": 146344,
-   "avg_heal": 15586,
-   "fire_gen": 0.5,
-   "fire_cost": 5.8,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "辅助治疗",
-    "高频增益"
-   ]
-  },
-  "千姬": {
-   "rank": 43,
-   "tier": "T1",
-   "position": "鬼火/控制/辅助",
-   "model_score": 0.319,
+   "model_score": 0.291,
    "best_soul": "镇墓兽",
-   "best_soul_score": 0.56,
-   "win_rate": 0.486,
-   "avg_damage": 9988,
-   "avg_heal": 131,
+   "best_soul_score": 0.44,
+   "win_rate": 0.517,
+   "avg_damage": 108927,
+   "avg_heal": 432,
    "fire_gen": 0.6,
-   "fire_cost": 3.6,
-   "control": 0.4,
-   "shield": 1.6,
-   "tags": [
-    "拉条提速"
-   ]
-  },
-  "孔雀明王": {
-   "rank": 44,
-   "tier": "T1",
-   "position": "输出",
-   "model_score": 0.318,
-   "best_soul": "共潜",
-   "best_soul_score": 0.36,
-   "win_rate": 0.504,
-   "avg_damage": 59397,
-   "avg_heal": 162,
-   "fire_gen": 0.6,
-   "fire_cost": 3.9,
-   "control": 12.1,
-   "shield": 0.0,
+   "fire_cost": 4.1,
+   "control": 0.0,
+   "shield": 1.3,
    "tags": [
     "核心输出",
-    "主力控制"
-   ]
-  },
-  "骁浪荒川之主": {
-   "rank": 45,
-   "tier": "T1",
-   "position": "输出",
-   "model_score": 0.317,
-   "best_soul": "破势",
-   "best_soul_score": 0.45,
-   "win_rate": 0.505,
-   "avg_damage": 54844,
-   "avg_heal": 15538,
-   "fire_gen": 0.7,
-   "fire_cost": 4.9,
-   "control": 0.0,
-   "shield": 2.6,
-   "tags": [
-    "副输出",
-    "辅助治疗",
-    "拉条提速"
-   ]
-  },
-  "初音未来": {
-   "rank": 46,
-   "tier": "T1",
-   "position": "辅助",
-   "model_score": 0.3,
-   "best_soul": "火灵",
-   "best_soul_score": 0.41,
-   "win_rate": 0.504,
-   "avg_damage": 1206,
-   "avg_heal": 332,
-   "fire_gen": 2.0,
-   "fire_cost": 2.7,
-   "control": 0.0,
-   "shield": 13.7,
-   "tags": [
-    "主力供火",
-    "护盾保护",
-    "高频增益"
-   ]
-  },
-  "莹草": {
-   "rank": 47,
-   "tier": "T1",
-   "position": "保护",
-   "model_score": 0.299,
-   "best_soul": "狰",
-   "best_soul_score": 0.46,
-   "win_rate": 0.489,
-   "avg_damage": 44025,
-   "avg_heal": 190609,
-   "fire_gen": 0.5,
-   "fire_cost": 4.8,
-   "control": 0.0,
-   "shield": 8.0,
-   "tags": [
-    "副输出",
-    "主力治疗",
-    "护盾保护",
-    "高频增益",
     "反击/协战"
    ]
   },
-  "椒图": {
-   "rank": 48,
+  "鬼金羊": {
+   "rank": 52,
    "tier": "T1",
-   "position": "保护/鬼火",
-   "model_score": 0.298,
-   "best_soul": "镜姬",
-   "best_soul_score": 0.52,
-   "win_rate": 0.502,
-   "avg_damage": 4317,
-   "avg_heal": 99577,
-   "fire_gen": 1.4,
-   "fire_cost": 6.9,
+   "position": "鬼火/控制",
+   "model_score": 0.287,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.36,
+   "win_rate": 0.486,
+   "avg_damage": 100,
+   "avg_heal": 188,
+   "fire_gen": 13.9,
+   "fire_cost": 18.2,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
+    "主力供火",
     "高耗火",
-    "主力治疗",
     "高频增益"
    ]
   },
-  "桃花妖": {
-   "rank": 49,
+  "神启荒": {
+   "rank": 53,
    "tier": "T1",
-   "position": "保护",
-   "model_score": 0.293,
-   "best_soul": "地藏像",
-   "best_soul_score": 0.44,
-   "win_rate": 0.496,
-   "avg_damage": 3189,
-   "avg_heal": 132433,
+   "position": "输出",
+   "model_score": 0.278,
+   "best_soul": "日女巳时",
+   "best_soul_score": 0.31,
+   "win_rate": 0.479,
+   "avg_damage": 135223,
+   "avg_heal": 397,
    "fire_gen": 0.5,
-   "fire_cost": 4.8,
+   "fire_cost": 4.6,
    "control": 0.0,
-   "shield": 5.8,
+   "shield": 1.6,
    "tags": [
-    "主力治疗",
-    "护盾保护",
-    "高频增益"
+    "核心输出",
+    "拉条提速"
    ]
   },
   "遥念烟烟罗": {
-   "rank": 50,
+   "rank": 54,
    "tier": "T1",
    "position": "控制",
-   "model_score": 0.289,
+   "model_score": 0.275,
    "best_soul": "钟灵",
-   "best_soul_score": 0.34,
-   "win_rate": 0.453,
-   "avg_damage": 48856,
-   "avg_heal": 278,
-   "fire_gen": 0.6,
-   "fire_cost": 8.7,
-   "control": 6.1,
-   "shield": 62.1,
+   "best_soul_score": 0.5,
+   "win_rate": 0.511,
+   "avg_damage": 48095,
+   "avg_heal": 105,
+   "fire_gen": 0.5,
+   "fire_cost": 9.0,
+   "control": 5.9,
+   "shield": 67.2,
    "tags": [
     "副输出",
     "高耗火",
@@ -1016,39 +1099,95 @@
     "拉条提速"
    ]
   },
-  "梦引蝴蝶精": {
-   "rank": 51,
+  "不知火": {
+   "rank": 55,
    "tier": "T1",
-   "position": "保护",
-   "model_score": 0.285,
-   "best_soul": "珍珠",
-   "best_soul_score": 0.37,
-   "win_rate": 0.518,
-   "avg_damage": 908,
-   "avg_heal": 290356,
+   "position": "输出/保护",
+   "model_score": 0.27,
+   "best_soul": "蚌精",
+   "best_soul_score": 0.45,
+   "win_rate": 0.503,
+   "avg_damage": 26012,
+   "avg_heal": 268,
    "fire_gen": 0.5,
-   "fire_cost": 4.5,
+   "fire_cost": 3.6,
    "control": 0.0,
-   "shield": 13.1,
+   "shield": 0.8,
    "tags": [
-    "主力治疗",
-    "护盾保护",
     "高频增益"
    ]
   },
-  "天剑韧心鬼切": {
-   "rank": 52,
+  "鬼王酒吞童子": {
+   "rank": 56,
+   "tier": "T1",
+   "position": "输出/保护/辅助",
+   "model_score": 0.261,
+   "best_soul": "镇墓兽",
+   "best_soul_score": 0.42,
+   "win_rate": 0.489,
+   "avg_damage": 11845,
+   "avg_heal": 63,
+   "fire_gen": 0.6,
+   "fire_cost": 2.9,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "高频增益"
+   ]
+  },
+  "渺念萤草": {
+   "rank": 57,
+   "tier": "T1",
+   "position": "保护",
+   "model_score": 0.245,
+   "best_soul": "狂骨",
+   "best_soul_score": 0.31,
+   "win_rate": 0.511,
+   "avg_damage": 71609,
+   "avg_heal": 156251,
+   "fire_gen": 0.6,
+   "fire_cost": 3.5,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "主力治疗",
+    "高频增益"
+   ]
+  },
+  "封阳君": {
+   "rank": 58,
    "tier": "T1",
    "position": "输出/控制",
-   "model_score": 0.284,
-   "best_soul": "青女房",
-   "best_soul_score": 0.36,
-   "win_rate": 0.486,
-   "avg_damage": 36352,
-   "avg_heal": 281,
+   "model_score": 0.245,
+   "best_soul": "镜姬",
+   "best_soul_score": 0.3,
+   "win_rate": 0.488,
+   "avg_damage": 62147,
+   "avg_heal": 157,
+   "fire_gen": 0.7,
+   "fire_cost": 6.4,
+   "control": 0.3,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "拉条提速"
+   ]
+  },
+  "天剑韧心鬼切": {
+   "rank": 59,
+   "tier": "T1",
+   "position": "输出/控制",
+   "model_score": 0.238,
+   "best_soul": "薙魂",
+   "best_soul_score": 0.32,
+   "win_rate": 0.488,
+   "avg_damage": 36933,
+   "avg_heal": 518,
    "fire_gen": 0.5,
-   "fire_cost": 2.9,
-   "control": 2.5,
+   "fire_cost": 3.2,
+   "control": 2.3,
    "shield": 0.0,
    "tags": [
     "副输出",
@@ -1056,512 +1195,79 @@
     "拉条提速"
    ]
   },
-  "葛叶": {
-   "rank": 53,
-   "tier": "T1",
-   "position": "输出/辅助",
-   "model_score": 0.279,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": 0.38,
-   "win_rate": 0.455,
-   "avg_damage": 147715,
-   "avg_heal": 15685,
-   "fire_gen": 4.1,
-   "fire_cost": 10.3,
-   "control": 0.0,
-   "shield": 3.7,
-   "tags": [
-    "核心输出",
-    "主力供火",
-    "高耗火",
-    "辅助治疗",
-    "高频增益"
-   ]
-  },
-  "浮世青行灯": {
-   "rank": 54,
-   "tier": "T1",
-   "position": "输出/辅助",
-   "model_score": 0.27,
-   "best_soul": "恶楼",
-   "best_soul_score": 0.45,
-   "win_rate": 0.502,
-   "avg_damage": 29940,
-   "avg_heal": 135,
-   "fire_gen": 0.6,
-   "fire_cost": 4.0,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "-"
-   ]
-  },
-  "夜溟彼岸花": {
-   "rank": 55,
-   "tier": "T1",
-   "position": "输出",
-   "model_score": 0.263,
-   "best_soul": "针女",
-   "best_soul_score": 0.36,
-   "win_rate": 0.486,
-   "avg_damage": 133940,
-   "avg_heal": 30696,
-   "fire_gen": 0.6,
-   "fire_cost": 5.4,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "主力治疗",
-    "高频增益",
-    "拉条提速"
-   ]
-  },
-  "龙珏": {
-   "rank": 56,
-   "tier": "T1",
-   "position": "输出",
-   "model_score": 0.255,
-   "best_soul": "三味",
-   "best_soul_score": 0.32,
-   "win_rate": 0.479,
-   "avg_damage": 203213,
-   "avg_heal": 136,
-   "fire_gen": 0.5,
-   "fire_cost": 5.7,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "拉条提速"
-   ]
-  },
-  "李小狼": {
-   "rank": 57,
-   "tier": "T1",
-   "position": "输出",
-   "model_score": 0.254,
-   "best_soul": "三味",
-   "best_soul_score": 0.41,
-   "win_rate": 0.505,
-   "avg_damage": 64997,
-   "avg_heal": 506,
-   "fire_gen": 0.4,
-   "fire_cost": 1.1,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "低耗火/无火",
-    "拉条提速"
-   ]
-  },
-  "渺念萤草": {
-   "rank": 58,
+  "鲤鱼精": {
+   "rank": 60,
    "tier": "T1",
    "position": "保护",
-   "model_score": 0.25,
-   "best_soul": "狂骨",
-   "best_soul_score": 0.34,
-   "win_rate": 0.484,
-   "avg_damage": 83453,
-   "avg_heal": 163783,
-   "fire_gen": 0.7,
-   "fire_cost": 3.9,
-   "control": 0.0,
-   "shield": 0.0,
+   "model_score": 0.233,
+   "best_soul": "地藏像",
+   "best_soul_score": 0.41,
+   "win_rate": 0.496,
+   "avg_damage": 3445,
+   "avg_heal": 481,
+   "fire_gen": 1.2,
+   "fire_cost": 11.6,
+   "control": 0.4,
+   "shield": 23.6,
    "tags": [
-    "核心输出",
-    "主力治疗",
-    "高频增益"
-   ]
-  },
-  "久次良": {
-   "rank": 59,
-   "tier": "T1",
-   "position": "输出/辅助",
-   "model_score": 0.248,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.4,
-   "win_rate": 0.503,
-   "avg_damage": 12836,
-   "avg_heal": 1080,
-   "fire_gen": 2.0,
-   "fire_cost": 5.9,
-   "control": 0.0,
-   "shield": 4.9,
-   "tags": [
-    "辅助供火",
+    "高耗火",
     "护盾保护",
-    "拉条提速",
-    "反击/协战"
-   ]
-  },
-  "不知火": {
-   "rank": 60,
-   "tier": "T2",
-   "position": "输出/保护",
-   "model_score": 0.246,
-   "best_soul": "幽谷响",
-   "best_soul_score": 0.39,
-   "win_rate": 0.49,
-   "avg_damage": 24153,
-   "avg_heal": 149,
-   "fire_gen": 0.5,
-   "fire_cost": 2.9,
-   "control": 0.0,
-   "shield": 1.3,
-   "tags": [
-    "高频增益"
-   ]
-  },
-  "黑童子": {
-   "rank": 61,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": 0.245,
-   "best_soul": "针女",
-   "best_soul_score": 0.34,
-   "win_rate": 0.463,
-   "avg_damage": 111589,
-   "avg_heal": 408,
-   "fire_gen": 0.6,
-   "fire_cost": 4.8,
-   "control": 0.0,
-   "shield": 1.3,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "鬼王酒吞童子": {
-   "rank": 62,
-   "tier": "T2",
-   "position": "输出/保护/辅助",
-   "model_score": 0.24,
-   "best_soul": "镇墓兽",
-   "best_soul_score": 0.35,
-   "win_rate": 0.504,
-   "avg_damage": 12477,
-   "avg_heal": 52,
-   "fire_gen": 0.5,
-   "fire_cost": 2.8,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "高频增益"
-   ]
-  },
-  "猫川": {
-   "rank": 63,
-   "tier": "T2",
-   "position": "输出/辅助",
-   "model_score": 0.231,
-   "best_soul": "狂骨",
-   "best_soul_score": 0.42,
-   "win_rate": 0.474,
-   "avg_damage": 56936,
-   "avg_heal": 228,
-   "fire_gen": 0.7,
-   "fire_cost": 0.7,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "低耗火/无火"
-   ]
-  },
-  "神堕八岐大蛇": {
-   "rank": 64,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": 0.228,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": 0.32,
-   "win_rate": 0.511,
-   "avg_damage": 133211,
-   "avg_heal": 25345,
-   "fire_gen": 0.5,
-   "fire_cost": 5.6,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "主力治疗",
-    "拉条提速"
-   ]
-  },
-  "兵俑": {
-   "rank": 65,
-   "tier": "T2",
-   "position": "控制",
-   "model_score": 0.225,
-   "best_soul": "贝吹坊",
-   "best_soul_score": 0.43,
-   "win_rate": 0.506,
-   "avg_damage": 30551,
-   "avg_heal": 420,
-   "fire_gen": 1.3,
-   "fire_cost": 5.6,
-   "control": 7.6,
-   "shield": 0.9,
-   "tags": [
-    "副输出",
-    "主力控制",
     "高频增益",
-    "反击/协战"
-   ]
-  },
-  "神酿星熊童子": {
-   "rank": 66,
-   "tier": "T2",
-   "position": "控制",
-   "model_score": 0.216,
-   "best_soul": "镜姬",
-   "best_soul_score": 0.35,
-   "win_rate": 0.513,
-   "avg_damage": 818,
-   "avg_heal": 1312,
-   "fire_gen": 0.6,
-   "fire_cost": 7.0,
-   "control": 4.9,
-   "shield": 0.0,
-   "tags": [
-    "高耗火",
-    "主力控制",
-    "高频增益"
-   ]
-  },
-  "季": {
-   "rank": 67,
-   "tier": "T2",
-   "position": "输出/控制",
-   "model_score": 0.213,
-   "best_soul": "钟灵",
-   "best_soul_score": 0.3,
-   "win_rate": 0.468,
-   "avg_damage": 82882,
-   "avg_heal": 52478,
-   "fire_gen": 1.5,
-   "fire_cost": 3.4,
-   "control": 1.7,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "主力治疗",
-    "辅助控制"
-   ]
-  },
-  "寻森小鹿男": {
-   "rank": 68,
-   "tier": "T2",
-   "position": "控制",
-   "model_score": 0.209,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.35,
-   "win_rate": 0.472,
-   "avg_damage": 46007,
-   "avg_heal": 57,
-   "fire_gen": 3.1,
-   "fire_cost": 7.9,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "辅助供火",
-    "高耗火",
-    "高频增益",
-    "拉条提速"
-   ]
-  },
-  "封阳君": {
-   "rank": 69,
-   "tier": "T2",
-   "position": "输出/控制",
-   "model_score": 0.204,
-   "best_soul": "镜姬",
-   "best_soul_score": 0.3,
-   "win_rate": 0.498,
-   "avg_damage": 65420,
-   "avg_heal": 158,
-   "fire_gen": 0.7,
-   "fire_cost": 6.8,
-   "control": 0.1,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火",
     "拉条提速"
    ]
   },
   "言灵": {
-   "rank": 70,
-   "tier": "T2",
+   "rank": 61,
+   "tier": "T1",
    "position": "控制",
-   "model_score": 0.194,
+   "model_score": 0.232,
    "best_soul": "涂佛",
    "best_soul_score": 0.3,
-   "win_rate": 0.436,
-   "avg_damage": 51906,
-   "avg_heal": 103,
+   "win_rate": 0.502,
+   "avg_damage": 48734,
+   "avg_heal": 80,
    "fire_gen": 0.6,
-   "fire_cost": 5.0,
-   "control": 1.2,
+   "fire_cost": 5.4,
+   "control": 1.4,
    "shield": 0.0,
    "tags": [
     "副输出",
+    "辅助控制",
     "高频增益"
    ]
   },
-  "缘结神": {
-   "rank": 71,
+  "夜溟彼岸花": {
+   "rank": 62,
    "tier": "T2",
-   "position": "保护",
-   "model_score": 0.193,
-   "best_soul": "火灵",
-   "best_soul_score": 0.26,
-   "win_rate": 0.453,
-   "avg_damage": 1033,
-   "avg_heal": 44649,
-   "fire_gen": 4.1,
-   "fire_cost": 3.8,
+   "position": "输出",
+   "model_score": 0.22,
+   "best_soul": "狂骨",
+   "best_soul_score": 0.38,
+   "win_rate": 0.517,
+   "avg_damage": 128639,
+   "avg_heal": 32573,
+   "fire_gen": 0.6,
+   "fire_cost": 5.5,
    "control": 0.0,
-   "shield": 6.0,
+   "shield": 0.0,
    "tags": [
-    "主力供火",
+    "核心输出",
     "主力治疗",
-    "护盾保护",
+    "高频增益",
     "拉条提速"
    ]
   },
-  "清姬": {
-   "rank": 72,
-   "tier": "T2",
-   "position": "控制/辅助",
-   "model_score": 0.189,
-   "best_soul": "雪幽魂",
-   "best_soul_score": 0.38,
-   "win_rate": 0.512,
-   "avg_damage": 28765,
-   "avg_heal": 229,
-   "fire_gen": 0.6,
-   "fire_cost": 6.0,
-   "control": 3.2,
-   "shield": 0.0,
-   "tags": [
-    "高耗火",
-    "主力控制"
-   ]
-  },
-  "饭笥": {
-   "rank": 73,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": 0.184,
-   "best_soul": "雪幽魂",
-   "best_soul_score": 0.38,
-   "win_rate": 0.471,
-   "avg_damage": 102320,
-   "avg_heal": 195,
-   "fire_gen": 0.6,
-   "fire_cost": 3.0,
-   "control": 1.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高频增益"
-   ]
-  },
-  "鲤鱼精": {
-   "rank": 74,
-   "tier": "T2",
-   "position": "保护",
-   "model_score": 0.182,
-   "best_soul": "火灵",
-   "best_soul_score": 0.34,
-   "win_rate": 0.481,
-   "avg_damage": 2974,
-   "avg_heal": 598,
-   "fire_gen": 1.4,
-   "fire_cost": 10.8,
-   "control": 0.3,
-   "shield": 22.0,
-   "tags": [
-    "高耗火",
-    "护盾保护",
-    "高频增益"
-   ]
-  },
-  "灵海蝶": {
-   "rank": 75,
-   "tier": "T2",
-   "position": "保护",
-   "model_score": 0.178,
-   "best_soul": "火灵",
-   "best_soul_score": 0.23,
-   "win_rate": 0.469,
-   "avg_damage": 2304,
-   "avg_heal": 41092,
-   "fire_gen": 1.8,
-   "fire_cost": 3.6,
-   "control": 2.0,
-   "shield": 0.0,
-   "tags": [
-    "主力供火",
-    "主力治疗",
-    "辅助控制"
-   ]
-  },
-  "玉藻前": {
-   "rank": 76,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": 0.176,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": 0.38,
-   "win_rate": 0.507,
-   "avg_damage": 147542,
-   "avg_heal": 20049,
-   "fire_gen": 0.6,
-   "fire_cost": 4.8,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "主力治疗"
-   ]
-  },
-  "木之本樱": {
-   "rank": 77,
-   "tier": "T2",
-   "position": "控制",
-   "model_score": 0.169,
-   "best_soul": "雪幽魂",
-   "best_soul_score": 0.32,
-   "win_rate": 0.494,
-   "avg_damage": 38928,
-   "avg_heal": 119,
-   "fire_gen": 0.5,
-   "fire_cost": 5.8,
-   "control": 6.1,
-   "shield": 11.9,
-   "tags": [
-    "副输出",
-    "护盾保护",
-    "主力控制",
-    "高频增益"
-   ]
-  },
   "绘世花鸟卷": {
-   "rank": 78,
+   "rank": 63,
    "tier": "T2",
    "position": "保护/辅助",
-   "model_score": 0.167,
-   "best_soul": "镜姬",
+   "model_score": 0.216,
+   "best_soul": "遗念火",
    "best_soul_score": 0.33,
-   "win_rate": 0.461,
-   "avg_damage": 23252,
-   "avg_heal": 70847,
-   "fire_gen": 0.7,
+   "win_rate": 0.495,
+   "avg_damage": 23155,
+   "avg_heal": 65393,
+   "fire_gen": 0.6,
    "fire_cost": 1.9,
    "control": 0.0,
    "shield": 0.0,
@@ -1571,191 +1277,852 @@
     "高频增益"
    ]
   },
-  "童女": {
-   "rank": 79,
+  "粉婆婆": {
+   "rank": 64,
    "tier": "T2",
-   "position": "输出/保护",
-   "model_score": 0.165,
-   "best_soul": "珍珠",
-   "best_soul_score": 0.25,
-   "win_rate": 0.48,
-   "avg_damage": 2249,
-   "avg_heal": 136139,
+   "position": "输出",
+   "model_score": 0.21,
+   "best_soul": "兵主部",
+   "best_soul_score": 0.35,
+   "win_rate": 0.489,
+   "avg_damage": 108195,
+   "avg_heal": 121,
    "fire_gen": 0.6,
-   "fire_cost": 2.0,
-   "control": 0.0,
-   "shield": 3.9,
-   "tags": [
-    "低耗火/无火",
-    "主力治疗",
-    "高频增益"
-   ]
-  },
-  "大天狗": {
-   "rank": 80,
-   "tier": "T2",
-   "position": "输出/控制",
-   "model_score": 0.163,
-   "best_soul": "日女巳时",
-   "best_soul_score": 0.26,
-   "win_rate": 0.496,
-   "avg_damage": 83704,
-   "avg_heal": 109,
-   "fire_gen": 0.7,
-   "fire_cost": 4.6,
+   "fire_cost": 6.4,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
     "核心输出",
+    "高耗火",
+    "拉条提速",
+    "推条压速"
+   ]
+  },
+  "夜刀神": {
+   "rank": 65,
+   "tier": "T2",
+   "position": "输出/控制",
+   "model_score": 0.209,
+   "best_soul": "地藏像",
+   "best_soul_score": 0.33,
+   "win_rate": 0.485,
+   "avg_damage": 59458,
+   "avg_heal": 29,
+   "fire_gen": 0.6,
+   "fire_cost": 6.4,
+   "control": 0.4,
+   "shield": 3.4,
+   "tags": [
+    "核心输出",
+    "高耗火",
     "拉条提速"
    ]
   },
-  "梦寻山兔": {
-   "rank": 81,
+  "祸津神": {
+   "rank": 66,
    "tier": "T2",
-   "position": "控制/辅助",
-   "model_score": 0.163,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.29,
-   "win_rate": 0.482,
-   "avg_damage": 25716,
-   "avg_heal": 116,
-   "fire_gen": 1.7,
-   "fire_cost": 4.9,
-   "control": 0.4,
-   "shield": 0.0,
+   "position": "保护/辅助",
+   "model_score": 0.208,
+   "best_soul": "遗念火",
+   "best_soul_score": 0.28,
+   "win_rate": 0.456,
+   "avg_damage": 42129,
+   "avg_heal": 169,
+   "fire_gen": 0.7,
+   "fire_cost": 4.1,
+   "control": 0.0,
+   "shield": 4.0,
    "tags": [
+    "副输出",
     "高频增益",
     "拉条提速"
    ]
   },
-  "御怨般若": {
-   "rank": 82,
-   "tier": "T2",
-   "position": "输出/辅助",
-   "model_score": 0.162,
-   "best_soul": "镇墓兽",
-   "best_soul_score": 0.24,
-   "win_rate": 0.472,
-   "avg_damage": 23787,
-   "avg_heal": 216,
-   "fire_gen": 0.7,
-   "fire_cost": 3.9,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "拉条提速"
-   ]
-  },
-  "食灵": {
-   "rank": 83,
-   "tier": "T2",
-   "position": "保护/辅助",
-   "model_score": 0.159,
-   "best_soul": "涂佛",
-   "best_soul_score": 0.3,
-   "win_rate": 0.473,
-   "avg_damage": 8336,
-   "avg_heal": 83,
-   "fire_gen": 0.6,
-   "fire_cost": 3.6,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "高频增益"
-   ]
-  },
-  "心友犬神": {
-   "rank": 84,
+  "心狩鬼女红叶": {
+   "rank": 67,
    "tier": "T2",
    "position": "输出",
-   "model_score": 0.148,
-   "best_soul": "雪幽魂",
-   "best_soul_score": 0.4,
-   "win_rate": 0.456,
-   "avg_damage": 63290,
-   "avg_heal": 19,
-   "fire_gen": 0.7,
-   "fire_cost": 4.3,
-   "control": 4.9,
-   "shield": 7.3,
-   "tags": [
-    "核心输出",
-    "护盾保护",
-    "主力控制"
-   ]
-  },
-  "食发鬼": {
-   "rank": 85,
-   "tier": "T2",
-   "position": "输出/控制",
-   "model_score": 0.145,
-   "best_soul": "魅妖",
-   "best_soul_score": 0.26,
-   "win_rate": 0.5,
-   "avg_damage": 33776,
-   "avg_heal": 288,
-   "fire_gen": 1.6,
-   "fire_cost": 7.1,
-   "control": 0.5,
+   "model_score": 0.2,
+   "best_soul": "针女",
+   "best_soul_score": 0.29,
+   "win_rate": 0.493,
+   "avg_damage": 38424,
+   "avg_heal": 227,
+   "fire_gen": 0.6,
+   "fire_cost": 1.6,
+   "control": 0.0,
    "shield": 0.0,
    "tags": [
     "副输出",
-    "高耗火"
+    "低耗火/无火",
+    "高频增益",
+    "拉条提速"
    ]
   },
-  "花鸟卷": {
-   "rank": 86,
+  "椒图": {
+   "rank": 68,
    "tier": "T2",
-   "position": "保护",
-   "model_score": 0.142,
-   "best_soul": "针女",
-   "best_soul_score": 0.27,
-   "win_rate": 0.461,
-   "avg_damage": 7551,
-   "avg_heal": 197802,
+   "position": "保护/鬼火",
+   "model_score": 0.198,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.37,
+   "win_rate": 0.477,
+   "avg_damage": 4509,
+   "avg_heal": 120479,
+   "fire_gen": 1.5,
+   "fire_cost": 7.6,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "高耗火",
+    "主力治疗",
+    "高频增益"
+   ]
+  },
+  "闻人翊悬": {
+   "rank": 69,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.194,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": 0.29,
+   "win_rate": 0.452,
+   "avg_damage": 111238,
+   "avg_heal": 15313,
    "fire_gen": 0.6,
+   "fire_cost": 8.8,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "辅助治疗",
+    "拉条提速"
+   ]
+  },
+  "大夜摩天阎魔": {
+   "rank": 70,
+   "tier": "T2",
+   "position": "控制",
+   "model_score": 0.186,
+   "best_soul": "蚌精",
+   "best_soul_score": 0.26,
+   "win_rate": 0.498,
+   "avg_damage": 13086,
+   "avg_heal": 51,
+   "fire_gen": 0.6,
+   "fire_cost": 5.9,
+   "control": 2.4,
+   "shield": 3.3,
+   "tags": [
+    "辅助控制"
+   ]
+  },
+  "天火命铃彦姬": {
+   "rank": 71,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.186,
+   "best_soul": "木魅",
+   "best_soul_score": 0.41,
+   "win_rate": 0.447,
+   "avg_damage": 114748,
+   "avg_heal": 202,
+   "fire_gen": 0.6,
+   "fire_cost": 7.0,
+   "control": 0.0,
+   "shield": 5.2,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "护盾保护",
+    "高频增益",
+    "拉条提速",
+    "推条压速"
+   ]
+  },
+  "巡音流歌": {
+   "rank": 72,
+   "tier": "T2",
+   "position": "辅助",
+   "model_score": 0.185,
+   "best_soul": "共潜",
+   "best_soul_score": 0.24,
+   "win_rate": 0.465,
+   "avg_damage": 834,
+   "avg_heal": 417,
+   "fire_gen": 0.5,
+   "fire_cost": 6.2,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "高耗火",
+    "高频增益"
+   ]
+  },
+  "兵俑": {
+   "rank": 73,
+   "tier": "T2",
+   "position": "控制",
+   "model_score": 0.185,
+   "best_soul": "贝吹坊",
+   "best_soul_score": 0.43,
+   "win_rate": 0.533,
+   "avg_damage": 25206,
+   "avg_heal": 117,
+   "fire_gen": 1.2,
    "fire_cost": 4.8,
-   "control": 0.4,
-   "shield": 6.6,
+   "control": 6.5,
+   "shield": 1.1,
+   "tags": [
+    "主力控制",
+    "高频增益",
+    "反击/协战"
+   ]
+  },
+  "童女": {
+   "rank": 74,
+   "tier": "T2",
+   "position": "输出/保护",
+   "model_score": 0.183,
+   "best_soul": "珍珠",
+   "best_soul_score": 0.28,
+   "win_rate": 0.462,
+   "avg_damage": 2388,
+   "avg_heal": 138881,
+   "fire_gen": 0.5,
+   "fire_cost": 2.1,
+   "control": 0.0,
+   "shield": 4.4,
    "tags": [
     "主力治疗",
+    "护盾保护",
+    "高频增益"
+   ]
+  },
+  "梦山白藏主": {
+   "rank": 75,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.178,
+   "best_soul": "镜姬",
+   "best_soul_score": 0.23,
+   "win_rate": 0.461,
+   "avg_damage": 43917,
+   "avg_heal": 207,
+   "fire_gen": 0.6,
+   "fire_cost": 4.4,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "高频增益"
+   ]
+  },
+  "紧那罗": {
+   "rank": 76,
+   "tier": "T2",
+   "position": "输出/保护/辅助",
+   "model_score": 0.174,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.31,
+   "win_rate": 0.513,
+   "avg_damage": 40352,
+   "avg_heal": 51778,
+   "fire_gen": 3.5,
+   "fire_cost": 2.1,
+   "control": 0.0,
+   "shield": 2.3,
+   "tags": [
+    "副输出",
+    "主力供火",
+    "主力治疗",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "玉藻前": {
+   "rank": 77,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.16,
+   "best_soul": "网切",
+   "best_soul_score": 0.32,
+   "win_rate": 0.511,
+   "avg_damage": 114868,
+   "avg_heal": 13970,
+   "fire_gen": 0.6,
+   "fire_cost": 4.1,
+   "control": 0.1,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "辅助治疗"
+   ]
+  },
+  "百目鬼": {
+   "rank": 78,
+   "tier": "T2",
+   "position": "控制",
+   "model_score": 0.156,
+   "best_soul": "雪幽魂",
+   "best_soul_score": 0.33,
+   "win_rate": 0.51,
+   "avg_damage": 18185,
+   "avg_heal": 311,
+   "fire_gen": 0.5,
+   "fire_cost": 5.2,
+   "control": 0.1,
+   "shield": 1.4,
+   "tags": [
+    "-"
+   ]
+  },
+  "久次良": {
+   "rank": 79,
+   "tier": "T2",
+   "position": "输出/辅助",
+   "model_score": 0.151,
+   "best_soul": "兵主部",
+   "best_soul_score": 0.3,
+   "win_rate": 0.477,
+   "avg_damage": 13017,
+   "avg_heal": 1039,
+   "fire_gen": 1.5,
+   "fire_cost": 6.0,
+   "control": 0.0,
+   "shield": 5.5,
+   "tags": [
+    "护盾保护",
+    "拉条提速",
+    "反击/协战"
+   ]
+  },
+  "灵海蝶": {
+   "rank": 80,
+   "tier": "T2",
+   "position": "保护",
+   "model_score": 0.147,
+   "best_soul": "火灵",
+   "best_soul_score": 0.24,
+   "win_rate": 0.47,
+   "avg_damage": 2452,
+   "avg_heal": 43152,
+   "fire_gen": 2.4,
+   "fire_cost": 3.9,
+   "control": 2.4,
+   "shield": 0.0,
+   "tags": [
+    "主力供火",
+    "主力治疗",
+    "辅助控制"
+   ]
+  },
+  "空相面灵气": {
+   "rank": 81,
+   "tier": "T2",
+   "position": "输出/辅助",
+   "model_score": 0.142,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.29,
+   "win_rate": 0.456,
+   "avg_damage": 43666,
+   "avg_heal": 289,
+   "fire_gen": 3.4,
+   "fire_cost": 12.5,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "辅助供火",
+    "高耗火",
+    "拉条提速"
+   ]
+  },
+  "时曜泷夜叉姬": {
+   "rank": 82,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.141,
+   "best_soul": "隐念",
+   "best_soul_score": 0.26,
+   "win_rate": 0.513,
+   "avg_damage": 147004,
+   "avg_heal": 104,
+   "fire_gen": 0.5,
+   "fire_cost": 7.6,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "高频增益"
+   ]
+  },
+  "嘴平伊之助": {
+   "rank": 83,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.141,
+   "best_soul": "魍魉之匣",
+   "best_soul_score": 0.42,
+   "win_rate": 0.487,
+   "avg_damage": 94201,
+   "avg_heal": 85,
+   "fire_gen": 0.6,
+   "fire_cost": 7.6,
+   "control": 3.8,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "主力控制",
+    "拉条提速"
+   ]
+  },
+  "桃花妖": {
+   "rank": 84,
+   "tier": "T2",
+   "position": "保护",
+   "model_score": 0.136,
+   "best_soul": "珍珠",
+   "best_soul_score": 0.32,
+   "win_rate": 0.456,
+   "avg_damage": 3731,
+   "avg_heal": 116804,
+   "fire_gen": 0.5,
+   "fire_cost": 4.7,
+   "control": 0.0,
+   "shield": 7.2,
+   "tags": [
+    "主力治疗",
+    "护盾保护",
+    "高频增益"
+   ]
+  },
+  "云间不见岳": {
+   "rank": 85,
+   "tier": "T2",
+   "position": "鬼火/辅助",
+   "model_score": 0.136,
+   "best_soul": "木魅",
+   "best_soul_score": 0.24,
+   "win_rate": 0.487,
+   "avg_damage": 34311,
+   "avg_heal": 34776,
+   "fire_gen": 2.0,
+   "fire_cost": 3.1,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "主力供火",
+    "主力治疗",
+    "高频增益"
+   ]
+  },
+  "妖刀姬·绯夜猎刃": {
+   "rank": 86,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.133,
+   "best_soul": "狰",
+   "best_soul_score": 0.19,
+   "win_rate": 0.428,
+   "avg_damage": 110605,
+   "avg_heal": 152,
+   "fire_gen": 0.6,
+   "fire_cost": 7.3,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "拉条提速",
+    "反击/协战"
+   ]
+  },
+  "神乐定春": {
+   "rank": 87,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.129,
+   "best_soul": "木魅",
+   "best_soul_score": 0.21,
+   "win_rate": 0.506,
+   "avg_damage": 22148,
+   "avg_heal": 423,
+   "fire_gen": 0.5,
+   "fire_cost": 8.2,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "高耗火",
+    "高频增益",
+    "拉条提速",
+    "反击/协战"
+   ]
+  },
+  "缘结神": {
+   "rank": 88,
+   "tier": "T2",
+   "position": "保护",
+   "model_score": 0.125,
+   "best_soul": "镜姬",
+   "best_soul_score": 0.24,
+   "win_rate": 0.469,
+   "avg_damage": 1074,
+   "avg_heal": 44517,
+   "fire_gen": 4.3,
+   "fire_cost": 3.7,
+   "control": 0.0,
+   "shield": 5.2,
+   "tags": [
+    "主力供火",
+    "主力治疗",
+    "护盾保护",
+    "拉条提速"
+   ]
+  },
+  "辉夜姬": {
+   "rank": 89,
+   "tier": "T2",
+   "position": "鬼火",
+   "model_score": 0.123,
+   "best_soul": "镜姬",
+   "best_soul_score": 0.35,
+   "win_rate": 0.452,
+   "avg_damage": 3207,
+   "avg_heal": 275,
+   "fire_gen": 11.5,
+   "fire_cost": 2.1,
+   "control": 0.2,
+   "shield": 0.0,
+   "tags": [
+    "主力供火",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "修罗鬼童丸": {
+   "rank": 90,
+   "tier": "T2",
+   "position": "控制",
+   "model_score": 0.121,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.3,
+   "win_rate": 0.515,
+   "avg_damage": 98221,
+   "avg_heal": 122,
+   "fire_gen": 4.0,
+   "fire_cost": 11.1,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "辅助供火",
+    "高耗火",
+    "拉条提速"
+   ]
+  },
+  "迦楼罗": {
+   "rank": 91,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.12,
+   "best_soul": "魅妖",
+   "best_soul_score": 0.33,
+   "win_rate": 0.471,
+   "avg_damage": 87317,
+   "avg_heal": 1878,
+   "fire_gen": 0.7,
+   "fire_cost": 6.5,
+   "control": 2.6,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "辅助控制"
+   ]
+  },
+  "本真三尾狐": {
+   "rank": 92,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.116,
+   "best_soul": "兵主部",
+   "best_soul_score": 0.2,
+   "win_rate": 0.462,
+   "avg_damage": 85410,
+   "avg_heal": 10,
+   "fire_gen": 0.6,
+   "fire_cost": 6.6,
+   "control": 0.0,
+   "shield": 4.8,
+   "tags": [
+    "核心输出",
+    "高耗火",
     "护盾保护",
     "高频增益",
     "拉条提速"
    ]
   },
-  "一目连": {
-   "rank": 87,
+  "酒吞童子": {
+   "rank": 93,
    "tier": "T2",
-   "position": "保护",
-   "model_score": 0.142,
-   "best_soul": "木魅",
-   "best_soul_score": 0.34,
-   "win_rate": 0.434,
-   "avg_damage": 2716,
-   "avg_heal": 125,
-   "fire_gen": 0.6,
-   "fire_cost": 6.2,
+   "position": "输出",
+   "model_score": 0.116,
+   "best_soul": "狂骨",
+   "best_soul_score": 0.25,
+   "win_rate": 0.489,
+   "avg_damage": 81908,
+   "avg_heal": 6611,
+   "fire_gen": 0.5,
+   "fire_cost": 0.2,
    "control": 0.0,
-   "shield": 2.7,
+   "shield": 3.8,
    "tags": [
-    "高耗火",
+    "核心输出",
+    "低耗火/无火",
+    "辅助治疗",
     "高频增益",
     "拉条提速"
    ]
   },
-  "炼狱茨木童子": {
-   "rank": 88,
+  "木之本樱": {
+   "rank": 94,
+   "tier": "T2",
+   "position": "控制",
+   "model_score": 0.113,
+   "best_soul": "雪幽魂",
+   "best_soul_score": 0.28,
+   "win_rate": 0.514,
+   "avg_damage": 53535,
+   "avg_heal": 295,
+   "fire_gen": 0.4,
+   "fire_cost": 7.8,
+   "control": 7.7,
+   "shield": 14.6,
+   "tags": [
+    "副输出",
+    "高耗火",
+    "护盾保护",
+    "主力控制",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "虫师": {
+   "rank": 95,
+   "tier": "T2",
+   "position": "保护/辅助",
+   "model_score": 0.109,
+   "best_soul": "珍珠",
+   "best_soul_score": 0.23,
+   "win_rate": 0.482,
+   "avg_damage": 5425,
+   "avg_heal": 166584,
+   "fire_gen": 1.9,
+   "fire_cost": 7.6,
+   "control": 0.0,
+   "shield": 5.8,
+   "tags": [
+    "辅助供火",
+    "高耗火",
+    "主力治疗",
+    "护盾保护",
+    "推条压速"
+   ]
+  },
+  "八岐大蛇": {
+   "rank": 96,
    "tier": "T2",
    "position": "输出",
-   "model_score": 0.139,
+   "model_score": 0.109,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": 0.4,
+   "win_rate": 0.481,
+   "avg_damage": 101225,
+   "avg_heal": 9839,
+   "fire_gen": 0.7,
+   "fire_cost": 7.9,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "辅助治疗",
+    "拉条提速"
+   ]
+  },
+  "猫川": {
+   "rank": 97,
+   "tier": "T2",
+   "position": "输出/辅助",
+   "model_score": 0.106,
    "best_soul": "狂骨",
-   "best_soul_score": 0.24,
-   "win_rate": 0.499,
-   "avg_damage": 138730,
-   "avg_heal": 338,
+   "best_soul_score": 0.26,
+   "win_rate": 0.481,
+   "avg_damage": 55995,
+   "avg_heal": 113,
    "fire_gen": 0.6,
+   "fire_cost": 0.6,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "低耗火/无火"
+   ]
+  },
+  "寻森小鹿男": {
+   "rank": 98,
+   "tier": "T2",
+   "position": "控制",
+   "model_score": 0.104,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.23,
+   "win_rate": 0.444,
+   "avg_damage": 36971,
+   "avg_heal": 54,
+   "fire_gen": 2.9,
+   "fire_cost": 6.2,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "辅助供火",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "李小狼": {
+   "rank": 99,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.095,
+   "best_soul": "轮入道",
+   "best_soul_score": 0.16,
+   "win_rate": 0.455,
+   "avg_damage": 61856,
+   "avg_heal": 128,
+   "fire_gen": 0.5,
+   "fire_cost": 1.1,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "低耗火/无火",
+    "拉条提速"
+   ]
+  },
+  "入内雀": {
+   "rank": 100,
+   "tier": "T2",
+   "position": "保护",
+   "model_score": 0.091,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.18,
+   "win_rate": 0.428,
+   "avg_damage": 8504,
+   "avg_heal": 260,
+   "fire_gen": 2.0,
+   "fire_cost": 5.6,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "辅助供火",
+    "高频增益"
+   ]
+  },
+  "金鱼姬": {
+   "rank": 101,
+   "tier": "T2",
+   "position": "输出/保护",
+   "model_score": 0.088,
+   "best_soul": "狰",
+   "best_soul_score": 0.19,
+   "win_rate": 0.477,
+   "avg_damage": 7186,
+   "avg_heal": 18916,
+   "fire_gen": 0.6,
+   "fire_cost": 2.9,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "辅助治疗"
+   ]
+  },
+  "神堕八岐大蛇": {
+   "rank": 102,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.08,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": 0.28,
+   "win_rate": 0.474,
+   "avg_damage": 101632,
+   "avg_heal": 18979,
+   "fire_gen": 0.5,
+   "fire_cost": 5.3,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "辅助治疗",
+    "拉条提速"
+   ]
+  },
+  "孟婆": {
+   "rank": 103,
+   "tier": "T2",
+   "position": "输出/控制",
+   "model_score": 0.07,
+   "best_soul": "火灵",
+   "best_soul_score": 0.17,
+   "win_rate": 0.466,
+   "avg_damage": 23479,
+   "avg_heal": 39,
+   "fire_gen": 2.1,
+   "fire_cost": 6.3,
+   "control": 6.6,
+   "shield": 0.0,
+   "tags": [
+    "主力供火",
+    "高耗火",
+    "主力控制",
+    "拉条提速"
+   ]
+  },
+  "天照": {
+   "rank": 104,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.061,
+   "best_soul": "隐念",
+   "best_soul_score": 0.11,
+   "win_rate": 0.463,
+   "avg_damage": 100669,
+   "avg_heal": 118,
+   "fire_gen": 0.6,
+   "fire_cost": 5.1,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "拉条提速"
+   ]
+  },
+  "雪御前": {
+   "rank": 105,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.06,
+   "best_soul": "网切",
+   "best_soul_score": 0.19,
+   "win_rate": 0.448,
+   "avg_damage": 92087,
+   "avg_heal": 256,
+   "fire_gen": 0.5,
    "fire_cost": 4.0,
    "control": 0.0,
    "shield": 0.0,
@@ -1763,308 +2130,58 @@
     "核心输出"
    ]
   },
-  "樱花妖": {
-   "rank": 89,
-   "tier": "T2",
-   "position": "保护",
-   "model_score": 0.137,
-   "best_soul": "火灵",
-   "best_soul_score": 0.29,
-   "win_rate": 0.472,
-   "avg_damage": 16283,
-   "avg_heal": 197881,
-   "fire_gen": 2.1,
-   "fire_cost": 5.1,
-   "control": 0.2,
-   "shield": 0.0,
-   "tags": [
-    "主力供火",
-    "主力治疗"
-   ]
-  },
-  "初翎山风": {
-   "rank": 90,
+  "孔雀明王": {
+   "rank": 106,
    "tier": "T2",
    "position": "输出",
-   "model_score": 0.13,
-   "best_soul": "破势",
-   "best_soul_score": 0.19,
-   "win_rate": 0.458,
-   "avg_damage": 70173,
-   "avg_heal": 347,
-   "fire_gen": 0.7,
-   "fire_cost": 8.9,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "拉条提速"
-   ]
-  },
-  "梦山白藏主": {
-   "rank": 91,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": 0.128,
-   "best_soul": "镜姬",
-   "best_soul_score": 0.18,
-   "win_rate": 0.456,
-   "avg_damage": 25370,
-   "avg_heal": 117,
-   "fire_gen": 0.6,
-   "fire_cost": 3.5,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "-"
-   ]
-  },
-  "虫师": {
-   "rank": 92,
-   "tier": "T2",
-   "position": "保护/辅助",
-   "model_score": 0.119,
-   "best_soul": "珍珠",
-   "best_soul_score": 0.25,
-   "win_rate": 0.45,
-   "avg_damage": 5285,
-   "avg_heal": 157482,
-   "fire_gen": 1.4,
-   "fire_cost": 7.1,
-   "control": 0.0,
-   "shield": 6.2,
-   "tags": [
-    "高耗火",
-    "主力治疗",
-    "护盾保护"
-   ]
-  },
-  "夜刀神": {
-   "rank": 93,
-   "tier": "T2",
-   "position": "输出/控制",
-   "model_score": 0.118,
-   "best_soul": "遗念火",
-   "best_soul_score": 0.28,
-   "win_rate": 0.445,
-   "avg_damage": 63853,
-   "avg_heal": 42,
-   "fire_gen": 0.6,
-   "fire_cost": 6.4,
-   "control": 0.3,
-   "shield": 2.8,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "拉条提速"
-   ]
-  },
-  "妖刀姬·绯夜猎刃": {
-   "rank": 94,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": 0.116,
-   "best_soul": "狰",
-   "best_soul_score": 0.29,
-   "win_rate": 0.431,
-   "avg_damage": 121695,
-   "avg_heal": 287,
-   "fire_gen": 0.6,
-   "fire_cost": 8.4,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "拉条提速",
-    "反击/协战"
-   ]
-  },
-  "蜜桃芥子": {
-   "rank": 95,
-   "tier": "T2",
-   "position": "保护",
-   "model_score": 0.097,
-   "best_soul": "火灵",
-   "best_soul_score": 0.24,
-   "win_rate": 0.473,
-   "avg_damage": 892,
-   "avg_heal": 89274,
-   "fire_gen": 1.4,
-   "fire_cost": 4.6,
-   "control": 0.0,
-   "shield": 3.6,
-   "tags": [
-    "主力治疗",
-    "拉条提速"
-   ]
-  },
-  "雪御前": {
-   "rank": 96,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": 0.089,
-   "best_soul": "隐念",
-   "best_soul_score": 0.17,
-   "win_rate": 0.451,
-   "avg_damage": 92614,
-   "avg_heal": 39,
-   "fire_gen": 0.4,
-   "fire_cost": 3.8,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "缚骨清姬": {
-   "rank": 97,
-   "tier": "T2",
-   "position": "输出/辅助",
-   "model_score": 0.08,
-   "best_soul": "蝠翼",
-   "best_soul_score": 0.22,
-   "win_rate": 0.44,
-   "avg_damage": 26770,
-   "avg_heal": 216,
-   "fire_gen": 0.6,
-   "fire_cost": 4.1,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "拉条提速"
-   ]
-  },
-  "镰鼬": {
-   "rank": 98,
-   "tier": "T2",
-   "position": "辅助",
-   "model_score": 0.07,
-   "best_soul": "遗念火",
-   "best_soul_score": 0.16,
-   "win_rate": 0.485,
-   "avg_damage": 5380,
+   "model_score": 0.056,
+   "best_soul": "共潜",
+   "best_soul_score": 0.15,
+   "win_rate": 0.443,
+   "avg_damage": 43956,
    "avg_heal": 59,
-   "fire_gen": 3.1,
-   "fire_cost": 3.6,
-   "control": 0.3,
+   "fire_gen": 0.6,
+   "fire_cost": 3.2,
+   "control": 11.6,
    "shield": 0.0,
    "tags": [
-    "辅助供火",
-    "高频增益",
-    "拉条提速"
+    "副输出",
+    "主力控制"
    ]
   },
-  "日和坊": {
-   "rank": 99,
-   "tier": "T2",
-   "position": "保护",
-   "model_score": 0.069,
-   "best_soul": "火灵",
-   "best_soul_score": 0.21,
-   "win_rate": 0.426,
-   "avg_damage": 3979,
-   "avg_heal": 124477,
-   "fire_gen": 1.3,
-   "fire_cost": 4.7,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "主力治疗"
-   ]
-  },
-  "八岐大蛇": {
-   "rank": 100,
+  "石长姬": {
+   "rank": 107,
    "tier": "T2",
    "position": "输出",
-   "model_score": 0.067,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": 0.16,
-   "win_rate": 0.434,
-   "avg_damage": 107149,
-   "avg_heal": 10707,
-   "fire_gen": 0.6,
-   "fire_cost": 9.0,
+   "model_score": 0.055,
+   "best_soul": "破势",
+   "best_soul_score": 0.12,
+   "win_rate": 0.455,
+   "avg_damage": 96154,
+   "avg_heal": 48,
+   "fire_gen": 0.5,
+   "fire_cost": 5.4,
    "control": 0.0,
-   "shield": 0.1,
+   "shield": 26.9,
    "tags": [
     "核心输出",
-    "高耗火",
-    "辅助治疗"
-   ]
-  },
-  "情思日和坊": {
-   "rank": 101,
-   "tier": "T2",
-   "position": "保护",
-   "model_score": 0.061,
-   "best_soul": "珍珠",
-   "best_soul_score": 0.22,
-   "win_rate": 0.417,
-   "avg_damage": 2410,
-   "avg_heal": 120481,
-   "fire_gen": 0.7,
-   "fire_cost": 5.8,
-   "control": 0.0,
-   "shield": 18.2,
-   "tags": [
-    "主力治疗",
     "护盾保护",
-    "高频增益"
-   ]
-  },
-  "般若": {
-   "rank": 102,
-   "tier": "T2",
-   "position": "控制/辅助",
-   "model_score": 0.057,
-   "best_soul": "魅妖",
-   "best_soul_score": 0.17,
-   "win_rate": 0.494,
-   "avg_damage": 24313,
-   "avg_heal": 617,
-   "fire_gen": 2.0,
-   "fire_cost": 4.5,
-   "control": 0.7,
-   "shield": 1.3,
-   "tags": [
-    "主力供火"
-   ]
-  },
-  "神乐定春": {
-   "rank": 103,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": 0.044,
-   "best_soul": "木魅",
-   "best_soul_score": 0.1,
-   "win_rate": 0.416,
-   "avg_damage": 23227,
-   "avg_heal": 23,
-   "fire_gen": 0.6,
-   "fire_cost": 9.0,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "高耗火",
     "高频增益",
-    "拉条提速",
-    "反击/协战"
+    "拉条提速"
    ]
   },
   "荒骷髅": {
-   "rank": 104,
+   "rank": 108,
    "tier": "T2",
    "position": "输出/保护",
-   "model_score": 0.043,
+   "model_score": 0.052,
    "best_soul": "木魅",
-   "best_soul_score": 0.2,
-   "win_rate": 0.409,
-   "avg_damage": 72184,
-   "avg_heal": 61,
-   "fire_gen": 0.7,
-   "fire_cost": 6.4,
+   "best_soul_score": 0.3,
+   "win_rate": 0.451,
+   "avg_damage": 78341,
+   "avg_heal": 72,
+   "fire_gen": 0.8,
+   "fire_cost": 6.6,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
@@ -2072,375 +2189,79 @@
     "高耗火"
    ]
   },
-  "雪童子": {
-   "rank": 105,
-   "tier": "T2",
-   "position": "输出/控制",
-   "model_score": 0.042,
-   "best_soul": "雪幽魂",
-   "best_soul_score": 0.23,
-   "win_rate": 0.476,
-   "avg_damage": 73790,
-   "avg_heal": 268,
-   "fire_gen": 2.1,
-   "fire_cost": 7.0,
-   "control": 4.1,
-   "shield": 1.9,
-   "tags": [
-    "核心输出",
-    "辅助供火",
-    "高耗火",
-    "主力控制"
-   ]
-  },
-  "慧明灯": {
-   "rank": 106,
-   "tier": "T2",
-   "position": "辅助",
-   "model_score": 0.039,
-   "best_soul": "钓瓶火",
-   "best_soul_score": 0.16,
-   "win_rate": 0.409,
-   "avg_damage": 1494,
-   "avg_heal": 37564,
-   "fire_gen": 4.4,
-   "fire_cost": 6.9,
-   "control": 0.9,
-   "shield": 0.0,
-   "tags": [
-    "主力供火",
-    "主力治疗",
-    "高频增益"
-   ]
-  },
-  "巡音流歌": {
-   "rank": 107,
-   "tier": "T2",
-   "position": "辅助",
-   "model_score": 0.037,
-   "best_soul": "遗念火",
-   "best_soul_score": 0.12,
-   "win_rate": 0.443,
-   "avg_damage": 723,
-   "avg_heal": 276,
-   "fire_gen": 0.6,
-   "fire_cost": 4.7,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "高频增益"
-   ]
-  },
-  "嘴平伊之助": {
-   "rank": 108,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": 0.032,
-   "best_soul": "针女",
-   "best_soul_score": 0.24,
-   "win_rate": 0.431,
-   "avg_damage": 86237,
-   "avg_heal": 55,
-   "fire_gen": 0.6,
-   "fire_cost": 7.3,
-   "control": 2.6,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "辅助控制",
-    "拉条提速"
-   ]
-  },
-  "紧那罗": {
+  "我妻善逸": {
    "rank": 109,
    "tier": "T2",
-   "position": "输出/保护/辅助",
-   "model_score": 0.03,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.13,
-   "win_rate": 0.465,
-   "avg_damage": 33806,
-   "avg_heal": 42514,
-   "fire_gen": 3.1,
-   "fire_cost": 1.4,
+   "position": "输出",
+   "model_score": 0.049,
+   "best_soul": "贝吹坊",
+   "best_soul_score": 0.15,
+   "win_rate": 0.424,
+   "avg_damage": 115592,
+   "avg_heal": 466,
+   "fire_gen": 0.6,
+   "fire_cost": 9.5,
    "control": 0.0,
-   "shield": 4.3,
+   "shield": 4.0,
    "tags": [
-    "副输出",
-    "主力供火",
-    "低耗火/无火",
-    "主力治疗",
+    "核心输出",
+    "高耗火",
     "护盾保护",
-    "高频增益",
     "拉条提速"
    ]
   },
-  "入内雀": {
+  "蜜桃芥子": {
    "rank": 110,
    "tier": "T2",
    "position": "保护",
-   "model_score": 0.028,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.05,
-   "win_rate": 0.413,
-   "avg_damage": 9320,
-   "avg_heal": 89,
-   "fire_gen": 1.7,
-   "fire_cost": 5.3,
+   "model_score": 0.048,
+   "best_soul": "珍珠",
+   "best_soul_score": 0.22,
+   "win_rate": 0.422,
+   "avg_damage": 935,
+   "avg_heal": 88634,
+   "fire_gen": 0.9,
+   "fire_cost": 4.9,
    "control": 0.0,
-   "shield": 0.0,
+   "shield": 4.4,
    "tags": [
-    "高频增益"
+    "主力治疗",
+    "护盾保护",
+    "拉条提速"
    ]
   },
-  "镜音铃连": {
+  "神酿星熊童子": {
    "rank": 111,
    "tier": "T2",
-   "position": "输出/保护",
-   "model_score": 0.023,
-   "best_soul": "木魅",
-   "best_soul_score": 0.29,
-   "win_rate": 0.429,
-   "avg_damage": 26340,
-   "avg_heal": 277,
-   "fire_gen": 0.6,
-   "fire_cost": 7.4,
-   "control": 0.0,
-   "shield": 3.6,
-   "tags": [
-    "高耗火",
-    "高频增益",
-    "拉条提速"
-   ]
-  },
-  "苍风一目连": {
-   "rank": 112,
-   "tier": "T2",
-   "position": "输出/保护",
-   "model_score": 0.022,
-   "best_soul": "破势",
-   "best_soul_score": 0.13,
-   "win_rate": 0.404,
-   "avg_damage": 19223,
-   "avg_heal": 178,
-   "fire_gen": 0.6,
-   "fire_cost": 7.2,
-   "control": 0.0,
-   "shield": 24.3,
-   "tags": [
-    "高耗火",
-    "护盾保护",
-    "高频增益",
-    "拉条提速"
-   ]
-  },
-  "姑获鸟": {
-   "rank": 113,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": 0.01,
-   "best_soul": "日女巳时",
+   "position": "控制",
+   "model_score": 0.046,
+   "best_soul": "涅槃之火",
    "best_soul_score": 0.09,
-   "win_rate": 0.5,
-   "avg_damage": 76511,
-   "avg_heal": 52,
-   "fire_gen": 0.6,
-   "fire_cost": 3.8,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "天照": {
-   "rank": 114,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": 0.01,
-   "best_soul": "网切",
-   "best_soul_score": 0.03,
-   "win_rate": 0.434,
-   "avg_damage": 109512,
-   "avg_heal": 129,
+   "win_rate": 0.426,
+   "avg_damage": 981,
+   "avg_heal": 1746,
    "fire_gen": 0.7,
-   "fire_cost": 5.9,
-   "control": 0.0,
+   "fire_cost": 7.1,
+   "control": 5.4,
    "shield": 0.0,
    "tags": [
-    "核心输出"
-   ]
-  },
-  "海忍": {
-   "rank": 115,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": 0.008,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.11,
-   "win_rate": 0.485,
-   "avg_damage": 64205,
-   "avg_heal": 568,
-   "fire_gen": 1.3,
-   "fire_cost": 0.4,
-   "control": 0.9,
-   "shield": 2.1,
-   "tags": [
-    "核心输出",
-    "低耗火/无火",
-    "拉条提速"
-   ]
-  },
-  "本真三尾狐": {
-   "rank": 116,
-   "tier": "T2",
-   "position": "输出",
-   "model_score": -0.004,
-   "best_soul": "网切",
-   "best_soul_score": 0.12,
-   "win_rate": 0.424,
-   "avg_damage": 78254,
-   "avg_heal": 41,
-   "fire_gen": 0.6,
-   "fire_cost": 6.1,
-   "control": 0.0,
-   "shield": 4.1,
-   "tags": [
-    "核心输出",
     "高耗火",
-    "护盾保护",
-    "拉条提速"
-   ]
-  },
-  "纸舞": {
-   "rank": 117,
-   "tier": "T2",
-   "position": "输出/控制",
-   "model_score": -0.01,
-   "best_soul": "火灵",
-   "best_soul_score": 0.07,
-   "win_rate": 0.454,
-   "avg_damage": 51485,
-   "avg_heal": 116,
-   "fire_gen": 2.8,
-   "fire_cost": 2.6,
-   "control": 3.8,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "主力供火",
     "主力控制",
     "高频增益"
    ]
   },
-  "灶门祢豆子": {
-   "rank": 118,
-   "tier": "T2",
-   "position": "输出/辅助",
-   "model_score": -0.011,
-   "best_soul": "魅妖",
-   "best_soul_score": 0.08,
-   "win_rate": 0.471,
-   "avg_damage": 45377,
-   "avg_heal": 0,
-   "fire_gen": 0.7,
-   "fire_cost": 2.3,
-   "control": 1.7,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "辅助控制"
-   ]
-  },
-  "白藏主": {
-   "rank": 119,
-   "tier": "T2",
-   "position": "保护",
-   "model_score": -0.011,
-   "best_soul": "被服",
-   "best_soul_score": 0.11,
-   "win_rate": 0.412,
-   "avg_damage": 4610,
-   "avg_heal": 247,
-   "fire_gen": 0.9,
-   "fire_cost": 4.5,
-   "control": 0.0,
-   "shield": 1.6,
-   "tags": [
-    "高频增益",
-    "反击/协战"
-   ]
-  },
-  "平将门": {
-   "rank": 120,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.012,
-   "best_soul": "网切",
-   "best_soul_score": 0.09,
-   "win_rate": 0.418,
-   "avg_damage": 82785,
-   "avg_heal": 258,
-   "fire_gen": 2.2,
-   "fire_cost": 3.5,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "主力供火"
-   ]
-  },
-  "空相面灵气": {
-   "rank": 121,
-   "tier": "T3",
-   "position": "输出/辅助",
-   "model_score": -0.012,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.1,
-   "win_rate": 0.405,
-   "avg_damage": 40146,
-   "avg_heal": 194,
-   "fire_gen": 2.2,
-   "fire_cost": 11.2,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "辅助供火",
-    "高耗火",
-    "拉条提速"
-   ]
-  },
-  "百目鬼": {
-   "rank": 122,
-   "tier": "T3",
-   "position": "控制",
-   "model_score": -0.013,
-   "best_soul": "雪幽魂",
-   "best_soul_score": 0.12,
-   "win_rate": 0.404,
-   "avg_damage": 17582,
-   "avg_heal": 119,
-   "fire_gen": 0.6,
-   "fire_cost": 4.4,
-   "control": 0.1,
-   "shield": 1.2,
-   "tags": [
-    "-"
-   ]
-  },
   "帝释天": {
-   "rank": 123,
-   "tier": "T3",
+   "rank": 112,
+   "tier": "T2",
    "position": "控制/辅助",
-   "model_score": -0.016,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.13,
-   "win_rate": 0.422,
-   "avg_damage": 39966,
-   "avg_heal": 44,
-   "fire_gen": 2.4,
-   "fire_cost": 7.7,
+   "model_score": 0.045,
+   "best_soul": "魅妖",
+   "best_soul_score": 0.23,
+   "win_rate": 0.463,
+   "avg_damage": 31123,
+   "avg_heal": 185,
+   "fire_gen": 2.1,
+   "fire_cost": 6.9,
    "control": 1.0,
    "shield": 0.0,
    "tags": [
@@ -2450,37 +2271,1061 @@
     "拉条提速"
    ]
   },
-  "小鹿男": {
-   "rank": 124,
-   "tier": "T3",
-   "position": "输出/控制/辅助",
-   "model_score": -0.02,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.03,
-   "win_rate": 0.432,
-   "avg_damage": 27769,
-   "avg_heal": 154,
-   "fire_gen": 4.9,
-   "fire_cost": 6.8,
-   "control": 1.1,
+  "稻荷神御馔津": {
+   "rank": 113,
+   "tier": "T2",
+   "position": "输出/辅助",
+   "model_score": 0.045,
+   "best_soul": "魅妖",
+   "best_soul_score": 0.26,
+   "win_rate": 0.512,
+   "avg_damage": 5636,
+   "avg_heal": 59,
+   "fire_gen": 2.5,
+   "fire_cost": 7.6,
+   "control": 0.9,
    "shield": 0.0,
    "tags": [
+    "辅助供火",
+    "高耗火",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "饭笥": {
+   "rank": 114,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.041,
+   "best_soul": "针女",
+   "best_soul_score": 0.09,
+   "win_rate": 0.451,
+   "avg_damage": 103747,
+   "avg_heal": 54,
+   "fire_gen": 0.6,
+   "fire_cost": 2.9,
+   "control": 0.8,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高频增益"
+   ]
+  },
+  "花鸟卷": {
+   "rank": 115,
+   "tier": "T2",
+   "position": "保护",
+   "model_score": 0.041,
+   "best_soul": "魅妖",
+   "best_soul_score": 0.23,
+   "win_rate": 0.446,
+   "avg_damage": 8280,
+   "avg_heal": 243207,
+   "fire_gen": 0.6,
+   "fire_cost": 5.2,
+   "control": 0.3,
+   "shield": 12.4,
+   "tags": [
+    "主力治疗",
+    "护盾保护",
+    "高频增益",
+    "拉条提速",
+    "推条压速"
+   ]
+  },
+  "纸舞": {
+   "rank": 116,
+   "tier": "T2",
+   "position": "输出/控制",
+   "model_score": 0.04,
+   "best_soul": "共潜",
+   "best_soul_score": 0.12,
+   "win_rate": 0.485,
+   "avg_damage": 49465,
+   "avg_heal": 567,
+   "fire_gen": 2.3,
+   "fire_cost": 2.9,
+   "control": 3.5,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "主力供火",
+    "主力控制",
+    "高频增益"
+   ]
+  },
+  "梦寻山兔": {
+   "rank": 117,
+   "tier": "T2",
+   "position": "控制/辅助",
+   "model_score": 0.037,
+   "best_soul": "魍魉之匣",
+   "best_soul_score": 0.13,
+   "win_rate": 0.416,
+   "avg_damage": 21544,
+   "avg_heal": 76,
+   "fire_gen": 1.7,
+   "fire_cost": 4.1,
+   "control": 0.6,
+   "shield": 0.0,
+   "tags": [
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "姑获鸟": {
+   "rank": 118,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.02,
+   "best_soul": "日女巳时",
+   "best_soul_score": 0.06,
+   "win_rate": 0.459,
+   "avg_damage": 79926,
+   "avg_heal": 206,
+   "fire_gen": 0.7,
+   "fire_cost": 4.0,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "拉条提速"
+   ]
+  },
+  "海忍": {
+   "rank": 119,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": 0.016,
+   "best_soul": "地藏像",
+   "best_soul_score": 0.2,
+   "win_rate": 0.43,
+   "avg_damage": 45381,
+   "avg_heal": 132,
+   "fire_gen": 1.5,
+   "fire_cost": 0.1,
+   "control": 0.8,
+   "shield": 1.7,
+   "tags": [
+    "副输出",
+    "低耗火/无火",
+    "拉条提速"
+   ]
+  },
+  "镜音铃连": {
+   "rank": 120,
+   "tier": "T2",
+   "position": "输出/保护",
+   "model_score": 0.01,
+   "best_soul": "木魅",
+   "best_soul_score": 0.11,
+   "win_rate": 0.475,
+   "avg_damage": 24296,
+   "avg_heal": 100,
+   "fire_gen": 0.7,
+   "fire_cost": 6.4,
+   "control": 0.0,
+   "shield": 3.2,
+   "tags": [
+    "高耗火",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "樱花妖": {
+   "rank": 121,
+   "tier": "T2",
+   "position": "保护",
+   "model_score": 0.009,
+   "best_soul": "树妖",
+   "best_soul_score": 0.18,
+   "win_rate": 0.461,
+   "avg_damage": 23773,
+   "avg_heal": 252205,
+   "fire_gen": 2.2,
+   "fire_cost": 6.3,
+   "control": 0.3,
+   "shield": 0.0,
+   "tags": [
+    "主力供火",
+    "高耗火",
+    "主力治疗"
+   ]
+  },
+  "座敷童子": {
+   "rank": 122,
+   "tier": "T2",
+   "position": "鬼火",
+   "model_score": -0.009,
+   "best_soul": "蚌精",
+   "best_soul_score": 0.14,
+   "win_rate": 0.457,
+   "avg_damage": 1793,
+   "avg_heal": 402,
+   "fire_gen": 12.8,
+   "fire_cost": 0.2,
+   "control": 0.0,
+   "shield": 1.6,
+   "tags": [
+    "主力供火",
+    "低耗火/无火"
+   ]
+  },
+  "猫掌柜": {
+   "rank": 123,
+   "tier": "T2",
+   "position": "输出",
+   "model_score": -0.01,
+   "best_soul": "针女",
+   "best_soul_score": 0.02,
+   "win_rate": 0.5,
+   "avg_damage": 67196,
+   "avg_heal": 51,
+   "fire_gen": 0.6,
+   "fire_cost": 5.4,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "拉条提速"
+   ]
+  },
+  "书翁": {
+   "rank": 124,
+   "tier": "T3",
+   "position": "输出/保护",
+   "model_score": -0.015,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.06,
+   "win_rate": 0.42,
+   "avg_damage": 21390,
+   "avg_heal": 29805,
+   "fire_gen": 2.3,
+   "fire_cost": 7.7,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "辅助供火",
+    "高耗火",
+    "主力治疗",
+    "拉条提速"
+   ]
+  },
+  "日和坊": {
+   "rank": 125,
+   "tier": "T3",
+   "position": "保护",
+   "model_score": -0.016,
+   "best_soul": "树妖",
+   "best_soul_score": 0.07,
+   "win_rate": 0.426,
+   "avg_damage": 4540,
+   "avg_heal": 123410,
+   "fire_gen": 1.5,
+   "fire_cost": 4.7,
+   "control": 0.1,
+   "shield": 0.0,
+   "tags": [
+    "主力治疗",
+    "推条压速"
+   ]
+  },
+  "慧明灯": {
+   "rank": 126,
+   "tier": "T3",
+   "position": "辅助",
+   "model_score": -0.019,
+   "best_soul": "钓瓶火",
+   "best_soul_score": 0.14,
+   "win_rate": 0.47,
+   "avg_damage": 1964,
+   "avg_heal": 50146,
+   "fire_gen": 4.4,
+   "fire_cost": 7.0,
+   "control": 1.2,
+   "shield": 0.0,
+   "tags": [
+    "主力供火",
+    "主力治疗",
+    "辅助控制",
+    "高频增益"
+   ]
+  },
+  "缚骨清姬": {
+   "rank": 127,
+   "tier": "T3",
+   "position": "输出/辅助",
+   "model_score": -0.02,
+   "best_soul": "针女",
+   "best_soul_score": 0.08,
+   "win_rate": 0.41,
+   "avg_damage": 33485,
+   "avg_heal": 0,
+   "fire_gen": 0.6,
+   "fire_cost": 3.9,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "拉条提速"
+   ]
+  },
+  "一目连": {
+   "rank": 128,
+   "tier": "T3",
+   "position": "保护",
+   "model_score": -0.027,
+   "best_soul": "地藏像",
+   "best_soul_score": 0.07,
+   "win_rate": 0.465,
+   "avg_damage": 2533,
+   "avg_heal": 192,
+   "fire_gen": 0.5,
+   "fire_cost": 6.0,
+   "control": 0.0,
+   "shield": 3.7,
+   "tags": [
+    "高频增益"
+   ]
+  },
+  "纺愿缘结神": {
+   "rank": 129,
+   "tier": "T3",
+   "position": "辅助",
+   "model_score": -0.031,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.13,
+   "win_rate": 0.407,
+   "avg_damage": 543,
+   "avg_heal": 46286,
+   "fire_gen": 2.6,
+   "fire_cost": 4.9,
+   "control": 0.0,
+   "shield": 3.2,
+   "tags": [
+    "主力供火",
+    "主力治疗",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "络新妇": {
+   "rank": 130,
+   "tier": "T3",
+   "position": "输出/控制",
+   "model_score": -0.031,
+   "best_soul": "飞缘魔",
+   "best_soul_score": 0.1,
+   "win_rate": 0.47,
+   "avg_damage": 58987,
+   "avg_heal": 431,
+   "fire_gen": 2.2,
+   "fire_cost": 7.4,
+   "control": 4.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "主力供火",
+    "高耗火",
+    "主力控制"
+   ]
+  },
+  "炼狱茨木童子": {
+   "rank": 131,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.032,
+   "best_soul": "网切",
+   "best_soul_score": 0.06,
+   "win_rate": 0.465,
+   "avg_damage": 97351,
+   "avg_heal": 87,
+   "fire_gen": 0.7,
+   "fire_cost": 3.4,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出"
+   ]
+  },
+  "瑶音紧那罗": {
+   "rank": 132,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.036,
+   "best_soul": "狰",
+   "best_soul_score": 0.01,
+   "win_rate": 0.446,
+   "avg_damage": 52006,
+   "avg_heal": 0,
+   "fire_gen": 0.6,
+   "fire_cost": 7.0,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "高耗火",
+    "高频增益",
+    "推条压速"
+   ]
+  },
+  "少羽大天狗": {
+   "rank": 133,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.037,
+   "best_soul": "针女",
+   "best_soul_score": 0.02,
+   "win_rate": 0.411,
+   "avg_damage": 96558,
+   "avg_heal": 24,
+   "fire_gen": 0.8,
+   "fire_cost": 3.9,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出"
+   ]
+  },
+  "蟹姬": {
+   "rank": 134,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.038,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": 0.07,
+   "win_rate": 0.439,
+   "avg_damage": 94919,
+   "avg_heal": 14216,
+   "fire_gen": 0.6,
+   "fire_cost": 4.1,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "辅助治疗",
+    "拉条提速"
+   ]
+  },
+  "苍风一目连": {
+   "rank": 135,
+   "tier": "T3",
+   "position": "输出/保护",
+   "model_score": -0.04,
+   "best_soul": "轮入道",
+   "best_soul_score": 0.03,
+   "win_rate": 0.421,
+   "avg_damage": 12220,
+   "avg_heal": 118,
+   "fire_gen": 0.6,
+   "fire_cost": 6.5,
+   "control": 0.0,
+   "shield": 25.1,
+   "tags": [
+    "高耗火",
+    "护盾保护",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "妖刀姬": {
+   "rank": 136,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.05,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": 0.01,
+   "win_rate": 0.5,
+   "avg_damage": 38711,
+   "avg_heal": 27298,
+   "fire_gen": 0.7,
+   "fire_cost": 3.6,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "主力治疗",
+    "拉条提速"
+   ]
+  },
+  "大天狗": {
+   "rank": 137,
+   "tier": "T3",
+   "position": "输出/控制",
+   "model_score": -0.057,
+   "best_soul": "日女巳时",
+   "best_soul_score": 0.01,
+   "win_rate": 0.442,
+   "avg_damage": 93280,
+   "avg_heal": 56,
+   "fire_gen": 0.9,
+   "fire_cost": 4.4,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "拉条提速"
+   ]
+  },
+  "毗沙门天": {
+   "rank": 138,
+   "tier": "T3",
+   "position": "保护",
+   "model_score": -0.059,
+   "best_soul": "镜姬",
+   "best_soul_score": 0.12,
+   "win_rate": 0.44,
+   "avg_damage": 25984,
+   "avg_heal": 209,
+   "fire_gen": 3.4,
+   "fire_cost": 7.4,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "辅助供火",
+    "高耗火",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "数珠": {
+   "rank": 139,
+   "tier": "T3",
+   "position": "辅助",
+   "model_score": -0.068,
+   "best_soul": "魅妖",
+   "best_soul_score": 0.08,
+   "win_rate": 0.43,
+   "avg_damage": 31003,
+   "avg_heal": 6831,
+   "fire_gen": 2.0,
+   "fire_cost": 3.5,
+   "control": 0.9,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "辅助供火",
+    "辅助治疗",
+    "高频增益"
+   ]
+  },
+  "鬼使黑": {
+   "rank": 140,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.071,
+   "best_soul": "网切",
+   "best_soul_score": 0.02,
+   "win_rate": 0.447,
+   "avg_damage": 99003,
+   "avg_heal": 71,
+   "fire_gen": 0.7,
+   "fire_cost": 4.1,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出"
+   ]
+  },
+  "鬼使白": {
+   "rank": 141,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.075,
+   "best_soul": "魅妖",
+   "best_soul_score": 0.1,
+   "win_rate": 0.481,
+   "avg_damage": 63433,
+   "avg_heal": 332,
+   "fire_gen": 0.7,
+   "fire_cost": 7.2,
+   "control": 3.8,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "主力控制",
+    "拉条提速"
+   ]
+  },
+  "夜叉": {
+   "rank": 142,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.077,
+   "best_soul": "针女",
+   "best_soul_score": -0.05,
+   "win_rate": 0.492,
+   "avg_damage": 72389,
+   "avg_heal": 170,
+   "fire_gen": 0.7,
+   "fire_cost": 5.1,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出"
+   ]
+  },
+  "白藏主": {
+   "rank": 143,
+   "tier": "T3",
+   "position": "保护",
+   "model_score": -0.087,
+   "best_soul": "蚌精",
+   "best_soul_score": 0.07,
+   "win_rate": 0.375,
+   "avg_damage": 5296,
+   "avg_heal": 33,
+   "fire_gen": 1.0,
+   "fire_cost": 4.5,
+   "control": 0.0,
+   "shield": 1.6,
+   "tags": [
+    "高频增益",
+    "反击/协战"
+   ]
+  },
+  "待宵姑获鸟": {
+   "rank": 144,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.088,
+   "best_soul": "网切",
+   "best_soul_score": 0.06,
+   "win_rate": 0.446,
+   "avg_damage": 116206,
+   "avg_heal": 64,
+   "fire_gen": 0.7,
+   "fire_cost": 4.0,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "拉条提速"
+   ]
+  },
+  "天逆每": {
+   "rank": 145,
+   "tier": "T3",
+   "position": "控制",
+   "model_score": -0.091,
+   "best_soul": "木魅",
+   "best_soul_score": -0.08,
+   "win_rate": 0.507,
+   "avg_damage": 742,
+   "avg_heal": 146,
+   "fire_gen": 0.5,
+   "fire_cost": 6.4,
+   "control": 4.7,
+   "shield": 0.0,
+   "tags": [
+    "高耗火",
+    "主力控制",
+    "拉条提速"
+   ]
+  },
+  "小袖之手": {
+   "rank": 146,
+   "tier": "T3",
+   "position": "辅助",
+   "model_score": -0.097,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.02,
+   "win_rate": 0.536,
+   "avg_damage": 41148,
+   "avg_heal": 0,
+   "fire_gen": 4.4,
+   "fire_cost": 6.6,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "主力供火"
+   ]
+  },
+  "雪女": {
+   "rank": 147,
+   "tier": "T3",
+   "position": "控制",
+   "model_score": -0.1,
+   "best_soul": "魅妖",
+   "best_soul_score": 0.07,
+   "win_rate": 0.45,
+   "avg_damage": 12496,
+   "avg_heal": 305,
+   "fire_gen": 0.7,
+   "fire_cost": 5.5,
+   "control": 5.0,
+   "shield": 11.0,
+   "tags": [
+    "护盾保护",
+    "主力控制",
+    "高频增益"
+   ]
+  },
+  "以津真天": {
+   "rank": 148,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.102,
+   "best_soul": "狰",
+   "best_soul_score": -0.04,
+   "win_rate": 0.491,
+   "avg_damage": 73793,
+   "avg_heal": 9049,
+   "fire_gen": 0.8,
+   "fire_cost": 3.6,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "辅助治疗"
+   ]
+  },
+  "白狼": {
+   "rank": 149,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.11,
+   "best_soul": "破势",
+   "best_soul_score": -0.03,
+   "win_rate": 0.5,
+   "avg_damage": 43344,
+   "avg_heal": 72,
+   "fire_gen": 0.8,
+   "fire_cost": 4.4,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出"
+   ]
+  },
+  "兔丸": {
+   "rank": 150,
+   "tier": "T3",
+   "position": "辅助",
+   "model_score": -0.111,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.06,
+   "win_rate": 0.42,
+   "avg_damage": 2843,
+   "avg_heal": 71,
+   "fire_gen": 2.5,
+   "fire_cost": 3.4,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "主力供火",
+    "高频增益"
+   ]
+  },
+  "跳跳妹妹": {
+   "rank": 151,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.115,
+   "best_soul": "网切",
+   "best_soul_score": -0.0,
+   "win_rate": 0.456,
+   "avg_damage": 32852,
+   "avg_heal": 27683,
+   "fire_gen": 0.9,
+   "fire_cost": 3.9,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "主力治疗"
+   ]
+  },
+  "平将门": {
+   "rank": 152,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.12,
+   "best_soul": "网切",
+   "best_soul_score": -0.08,
+   "win_rate": 0.452,
+   "avg_damage": 92442,
+   "avg_heal": 22,
+   "fire_gen": 2.1,
+   "fire_cost": 3.7,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "主力供火"
+   ]
+  },
+  "卖药郎": {
+   "rank": 153,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.12,
+   "best_soul": "地藏像",
+   "best_soul_score": -0.03,
+   "win_rate": 0.463,
+   "avg_damage": 64382,
+   "avg_heal": 17473,
+   "fire_gen": 0.6,
+   "fire_cost": 7.6,
+   "control": 0.0,
+   "shield": 5.2,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "辅助治疗",
+    "护盾保护",
+    "拉条提速"
+   ]
+  },
+  "白童子": {
+   "rank": 154,
+   "tier": "T3",
+   "position": "保护",
+   "model_score": -0.121,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.01,
+   "win_rate": 0.425,
+   "avg_damage": 62401,
+   "avg_heal": 141,
+   "fire_gen": 3.0,
+   "fire_cost": 6.4,
+   "control": 0.0,
+   "shield": 12.7,
+   "tags": [
+    "核心输出",
+    "主力供火",
+    "护盾保护",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "初翎山风": {
+   "rank": 155,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.124,
+   "best_soul": "网切",
+   "best_soul_score": -0.03,
+   "win_rate": 0.39,
+   "avg_damage": 49392,
+   "avg_heal": 36,
+   "fire_gen": 0.8,
+   "fire_cost": 6.8,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "高耗火",
+    "拉条提速"
+   ]
+  },
+  "杀生丸": {
+   "rank": 156,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.125,
+   "best_soul": "狂骨",
+   "best_soul_score": -0.0,
+   "win_rate": 0.457,
+   "avg_damage": 88245,
+   "avg_heal": 361,
+   "fire_gen": 0.6,
+   "fire_cost": 6.7,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火"
+   ]
+  },
+  "禅心云外镜": {
+   "rank": 157,
+   "tier": "T3",
+   "position": "辅助",
+   "model_score": -0.126,
+   "best_soul": "遗念火",
+   "best_soul_score": -0.09,
+   "win_rate": 0.373,
+   "avg_damage": 1149,
+   "avg_heal": 291,
+   "fire_gen": 0.6,
+   "fire_cost": 4.9,
+   "control": 0.0,
+   "shield": 8.4,
+   "tags": [
+    "护盾保护",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "人面树": {
+   "rank": 158,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.129,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": 0.01,
+   "win_rate": 0.451,
+   "avg_damage": 50471,
+   "avg_heal": 18715,
+   "fire_gen": 0.5,
+   "fire_cost": 4.6,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "辅助治疗"
+   ]
+  },
+  "云外镜": {
+   "rank": 159,
+   "tier": "T3",
+   "position": "输出/保护/辅助",
+   "model_score": -0.13,
+   "best_soul": "招财猫",
+   "best_soul_score": 0.04,
+   "win_rate": 0.405,
+   "avg_damage": 16091,
+   "avg_heal": 0,
+   "fire_gen": 2.5,
+   "fire_cost": 5.4,
+   "control": 0.0,
+   "shield": 5.7,
+   "tags": [
+    "主力供火",
+    "护盾保护",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "铁鼠": {
+   "rank": 160,
+   "tier": "T3",
+   "position": "输出/辅助",
+   "model_score": -0.131,
+   "best_soul": "兵主部",
+   "best_soul_score": -0.08,
+   "win_rate": 0.507,
+   "avg_damage": 50504,
+   "avg_heal": 23,
+   "fire_gen": 0.6,
+   "fire_cost": 3.5,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出"
+   ]
+  },
+  "小鹿男": {
+   "rank": 161,
+   "tier": "T3",
+   "position": "输出/控制/辅助",
+   "model_score": -0.132,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.09,
+   "win_rate": 0.401,
+   "avg_damage": 30884,
+   "avg_heal": 254,
+   "fire_gen": 5.4,
+   "fire_cost": 8.0,
+   "control": 1.2,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
     "主力供火",
     "拉条提速"
    ]
   },
-  "闻人翊悬": {
-   "rank": 125,
+  "蝴蝶精": {
+   "rank": 162,
+   "tier": "T3",
+   "position": "保护",
+   "model_score": -0.134,
+   "best_soul": "珍珠",
+   "best_soul_score": 0.05,
+   "win_rate": 0.38,
+   "avg_damage": 2833,
+   "avg_heal": 119078,
+   "fire_gen": 0.6,
+   "fire_cost": 3.6,
+   "control": 0.0,
+   "shield": 2.3,
+   "tags": [
+    "主力治疗",
+    "高频增益",
+    "推条压速"
+   ]
+  },
+  "般若": {
+   "rank": 163,
+   "tier": "T3",
+   "position": "控制/辅助",
+   "model_score": -0.136,
+   "best_soul": "魅妖",
+   "best_soul_score": 0.03,
+   "win_rate": 0.5,
+   "avg_damage": 22765,
+   "avg_heal": 107,
+   "fire_gen": 1.4,
+   "fire_cost": 4.0,
+   "control": 1.1,
+   "shield": 1.3,
+   "tags": [
+    "-"
+   ]
+  },
+  "灶门祢豆子": {
+   "rank": 164,
+   "tier": "T3",
+   "position": "输出/辅助",
+   "model_score": -0.136,
+   "best_soul": "魅妖",
+   "best_soul_score": 0.05,
+   "win_rate": 0.46,
+   "avg_damage": 49215,
+   "avg_heal": 71,
+   "fire_gen": 0.6,
+   "fire_cost": 2.6,
+   "control": 1.3,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "辅助控制"
+   ]
+  },
+  "鸩": {
+   "rank": 165,
    "tier": "T3",
    "position": "输出",
-   "model_score": -0.022,
+   "model_score": -0.139,
+   "best_soul": "狰",
+   "best_soul_score": -0.04,
+   "win_rate": 0.411,
+   "avg_damage": 45971,
+   "avg_heal": 321,
+   "fire_gen": 0.7,
+   "fire_cost": 4.4,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "反击/协战"
+   ]
+  },
+  "骨女": {
+   "rank": 166,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.144,
    "best_soul": "伤魂鸟",
-   "best_soul_score": 0.17,
-   "win_rate": 0.424,
-   "avg_damage": 103020,
-   "avg_heal": 15691,
-   "fire_gen": 0.6,
-   "fire_cost": 7.7,
+   "best_soul_score": -0.05,
+   "win_rate": 0.449,
+   "avg_damage": 55905,
+   "avg_heal": 17486,
+   "fire_gen": 1.6,
+   "fire_cost": 7.1,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
@@ -2490,19 +3335,394 @@
     "拉条提速"
    ]
   },
-  "朽木露琪亚": {
-   "rank": 126,
+  "镰鼬": {
+   "rank": 167,
+   "tier": "T3",
+   "position": "辅助",
+   "model_score": -0.144,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.01,
+   "win_rate": 0.418,
+   "avg_damage": 5326,
+   "avg_heal": 102,
+   "fire_gen": 4.6,
+   "fire_cost": 4.6,
+   "control": 0.3,
+   "shield": 0.0,
+   "tags": [
+    "主力供火",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "卑弥呼": {
+   "rank": 168,
+   "tier": "T3",
+   "position": "输出/辅助",
+   "model_score": -0.145,
+   "best_soul": "日女巳时",
+   "best_soul_score": -0.02,
+   "win_rate": 0.42,
+   "avg_damage": 37692,
+   "avg_heal": 153,
+   "fire_gen": 2.0,
+   "fire_cost": 5.7,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "辅助供火",
+    "高频增益"
+   ]
+  },
+  "犬神": {
+   "rank": 169,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.145,
+   "best_soul": "狰",
+   "best_soul_score": -0.02,
+   "win_rate": 0.454,
+   "avg_damage": 80484,
+   "avg_heal": 276,
+   "fire_gen": 0.6,
+   "fire_cost": 4.6,
+   "control": 0.0,
+   "shield": 0.9,
+   "tags": [
+    "核心输出",
+    "高频增益",
+    "反击/协战"
+   ]
+  },
+  "鸦天狗": {
+   "rank": 170,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.146,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": -0.07,
+   "win_rate": 0.42,
+   "avg_damage": 40967,
+   "avg_heal": 4430,
+   "fire_gen": 0.8,
+   "fire_cost": 5.0,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "拉条提速"
+   ]
+  },
+  "蝉冰雪女": {
+   "rank": 172,
    "tier": "T3",
    "position": "输出/控制",
-   "model_score": -0.029,
+   "model_score": -0.146,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": -0.08,
+   "win_rate": 0.4,
+   "avg_damage": 71911,
+   "avg_heal": 6857,
+   "fire_gen": 2.2,
+   "fire_cost": 8.1,
+   "control": 2.4,
+   "shield": 3.9,
+   "tags": [
+    "核心输出",
+    "辅助供火",
+    "高耗火",
+    "辅助治疗",
+    "辅助控制"
+   ]
+  },
+  "妖狐": {
+   "rank": 173,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.146,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": -0.07,
+   "win_rate": 0.466,
+   "avg_damage": 90359,
+   "avg_heal": 16554,
+   "fire_gen": 0.6,
+   "fire_cost": 7.2,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "辅助治疗",
+    "拉条提速"
+   ]
+  },
+  "饴细工": {
+   "rank": 174,
+   "tier": "T3",
+   "position": "保护/辅助",
+   "model_score": -0.149,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.03,
+   "win_rate": 0.413,
+   "avg_damage": 1472,
+   "avg_heal": 94947,
+   "fire_gen": 2.6,
+   "fire_cost": 6.0,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "主力供火",
+    "主力治疗"
+   ]
+  },
+  "烬天玉藻前": {
+   "rank": 175,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.15,
+   "best_soul": "网切",
+   "best_soul_score": -0.03,
+   "win_rate": 0.437,
+   "avg_damage": 103626,
+   "avg_heal": 295,
+   "fire_gen": 0.6,
+   "fire_cost": 4.3,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出"
+   ]
+  },
+  "吸血姬": {
+   "rank": 176,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.151,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": -0.08,
+   "win_rate": 0.419,
+   "avg_damage": 71180,
+   "avg_heal": 13905,
+   "fire_gen": 0.7,
+   "fire_cost": 1.9,
+   "control": 0.0,
+   "shield": 0.8,
+   "tags": [
+    "核心输出",
+    "低耗火/无火",
+    "辅助治疗"
+   ]
+  },
+  "入殓师": {
+   "rank": 177,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.152,
+   "best_soul": "狂骨",
+   "best_soul_score": -0.02,
+   "win_rate": 0.446,
+   "avg_damage": 55013,
+   "avg_heal": 55,
+   "fire_gen": 0.7,
+   "fire_cost": 3.2,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出"
+   ]
+  },
+  "清姬": {
+   "rank": 178,
+   "tier": "T3",
+   "position": "控制/辅助",
+   "model_score": -0.157,
    "best_soul": "雪幽魂",
-   "best_soul_score": 0.19,
-   "win_rate": 0.496,
-   "avg_damage": 41640,
-   "avg_heal": 103,
-   "fire_gen": 0.9,
+   "best_soul_score": 0.03,
+   "win_rate": 0.412,
+   "avg_damage": 28860,
+   "avg_heal": 52,
+   "fire_gen": 0.6,
    "fire_cost": 7.0,
+   "control": 3.8,
+   "shield": 0.0,
+   "tags": [
+    "高耗火",
+    "主力控制",
+    "拉条提速"
+   ]
+  },
+  "山童": {
+   "rank": 179,
+   "tier": "T3",
+   "position": "控制",
+   "model_score": -0.159,
+   "best_soul": "魅妖",
+   "best_soul_score": -0.01,
+   "win_rate": 0.487,
+   "avg_damage": 20398,
+   "avg_heal": 25,
+   "fire_gen": 0.7,
+   "fire_cost": 7.3,
    "control": 6.3,
+   "shield": 0.0,
+   "tags": [
+    "高耗火",
+    "主力控制"
+   ]
+  },
+  "两面佛": {
+   "rank": 180,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.159,
+   "best_soul": "日女巳时",
+   "best_soul_score": -0.06,
+   "win_rate": 0.386,
+   "avg_damage": 47991,
+   "avg_heal": 50,
+   "fire_gen": 1.7,
+   "fire_cost": 3.8,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "主力供火",
+    "拉条提速"
+   ]
+  },
+  "赤影妖刀姬": {
+   "rank": 181,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.161,
+   "best_soul": "网切",
+   "best_soul_score": -0.0,
+   "win_rate": 0.464,
+   "avg_damage": 80789,
+   "avg_heal": 430,
+   "fire_gen": 0.8,
+   "fire_cost": 4.7,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出"
+   ]
+  },
+  "影鳄": {
+   "rank": 182,
+   "tier": "T3",
+   "position": "控制",
+   "model_score": -0.174,
+   "best_soul": "魅妖",
+   "best_soul_score": -0.08,
+   "win_rate": 0.456,
+   "avg_damage": 26815,
+   "avg_heal": 8445,
+   "fire_gen": 0.6,
+   "fire_cost": 6.6,
+   "control": 5.4,
+   "shield": 0.0,
+   "tags": [
+    "高耗火",
+    "辅助治疗",
+    "主力控制",
+    "拉条提速"
+   ]
+  },
+  "食发鬼": {
+   "rank": 183,
+   "tier": "T3",
+   "position": "输出/控制",
+   "model_score": -0.176,
+   "best_soul": "魅妖",
+   "best_soul_score": -0.07,
+   "win_rate": 0.417,
+   "avg_damage": 32042,
+   "avg_heal": 130,
+   "fire_gen": 1.8,
+   "fire_cost": 7.3,
+   "control": 0.5,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "辅助供火",
+    "高耗火"
+   ]
+  },
+  "坂田银时": {
+   "rank": 184,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.199,
+   "best_soul": "隐念",
+   "best_soul_score": -0.15,
+   "win_rate": 0.358,
+   "avg_damage": 52654,
+   "avg_heal": 59,
+   "fire_gen": 0.7,
+   "fire_cost": 5.3,
+   "control": 3.7,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "主力控制",
+    "拉条提速"
+   ]
+  },
+  "青蛙瓷器": {
+   "rank": 185,
+   "tier": "T3",
+   "position": "输出",
+   "model_score": -0.201,
+   "best_soul": "镇墓兽",
+   "best_soul_score": -0.15,
+   "win_rate": 0.444,
+   "avg_damage": 79273,
+   "avg_heal": 149,
+   "fire_gen": 1.0,
+   "fire_cost": 3.3,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "拉条提速"
+   ]
+  },
+  "伊邪那美": {
+   "rank": 186,
+   "tier": "T4",
+   "position": "控制",
+   "model_score": -0.208,
+   "best_soul": "钓瓶火",
+   "best_soul_score": -0.1,
+   "win_rate": 0.462,
+   "avg_damage": 46832,
+   "avg_heal": 12845,
+   "fire_gen": 0.6,
+   "fire_cost": 5.2,
+   "control": 2.1,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "辅助治疗",
+    "辅助控制",
+    "高频增益"
+   ]
+  },
+  "朽木露琪亚": {
+   "rank": 187,
+   "tier": "T4",
+   "position": "输出/控制",
+   "model_score": -0.211,
+   "best_soul": "雪幽魂",
+   "best_soul_score": 0.02,
+   "win_rate": 0.403,
+   "avg_damage": 39668,
+   "avg_heal": 19,
+   "fire_gen": 0.8,
+   "fire_cost": 6.1,
+   "control": 4.7,
    "shield": 0.0,
    "tags": [
     "副输出",
@@ -2510,39 +3730,168 @@
     "主力控制"
    ]
   },
-  "络新妇": {
-   "rank": 127,
-   "tier": "T3",
-   "position": "输出/控制",
-   "model_score": -0.031,
-   "best_soul": "火灵",
-   "best_soul_score": 0.08,
-   "win_rate": 0.48,
-   "avg_damage": 63770,
-   "avg_heal": 259,
-   "fire_gen": 2.7,
-   "fire_cost": 7.2,
-   "control": 4.5,
+  "觉": {
+   "rank": 188,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.212,
+   "best_soul": "兵主部",
+   "best_soul_score": -0.12,
+   "win_rate": 0.478,
+   "avg_damage": 72010,
+   "avg_heal": 165,
+   "fire_gen": 0.6,
+   "fire_cost": 5.9,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出"
+   ]
+  },
+  "鬼女红叶": {
+   "rank": 189,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.212,
+   "best_soul": "网切",
+   "best_soul_score": -0.07,
+   "win_rate": 0.405,
+   "avg_damage": 84937,
+   "avg_heal": 70,
+   "fire_gen": 0.8,
+   "fire_cost": 3.9,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出"
+   ]
+  },
+  "铃鹿御前": {
+   "rank": 190,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.214,
+   "best_soul": "魍魉之匣",
+   "best_soul_score": -0.17,
+   "win_rate": 0.369,
+   "avg_damage": 74402,
+   "avg_heal": 0,
+   "fire_gen": 0.6,
+   "fire_cost": 5.9,
+   "control": 1.3,
+   "shield": 0.6,
+   "tags": [
+    "核心输出",
+    "辅助控制",
+    "拉条提速"
+   ]
+  },
+  "於菊虫": {
+   "rank": 191,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.217,
+   "best_soul": "针女",
+   "best_soul_score": -0.19,
+   "win_rate": 0.481,
+   "avg_damage": 52239,
+   "avg_heal": 93,
+   "fire_gen": 0.7,
+   "fire_cost": 4.4,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出"
+   ]
+  },
+  "奕": {
+   "rank": 192,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.219,
+   "best_soul": "针女",
+   "best_soul_score": -0.1,
+   "win_rate": 0.455,
+   "avg_damage": 59683,
+   "avg_heal": 70,
+   "fire_gen": 0.7,
+   "fire_cost": 4.9,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出"
+   ]
+  },
+  "黑崎一护": {
+   "rank": 193,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.22,
+   "best_soul": "网切",
+   "best_soul_score": -0.12,
+   "win_rate": 0.428,
+   "avg_damage": 81593,
+   "avg_heal": 36,
+   "fire_gen": 0.6,
+   "fire_cost": 5.0,
+   "control": 0.0,
    "shield": 0.0,
    "tags": [
     "核心输出",
+    "拉条提速",
+    "反击/协战"
+   ]
+  },
+  "古笼火": {
+   "rank": 194,
+   "tier": "T4",
+   "position": "鬼火/控制",
+   "model_score": -0.223,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.18,
+   "win_rate": 0.392,
+   "avg_damage": 2401,
+   "avg_heal": 69,
+   "fire_gen": 7.0,
+   "fire_cost": 6.8,
+   "control": 2.0,
+   "shield": 0.0,
+   "tags": [
     "主力供火",
-    "高耗火",
-    "主力控制"
+    "辅助控制"
+   ]
+  },
+  "风狸": {
+   "rank": 195,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.225,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": -0.19,
+   "win_rate": 0.46,
+   "avg_damage": 45833,
+   "avg_heal": 23791,
+   "fire_gen": 0.6,
+   "fire_cost": 5.8,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "主力治疗"
    ]
   },
   "山兔": {
-   "rank": 128,
-   "tier": "T3",
+   "rank": 196,
+   "tier": "T4",
    "position": "辅助",
-   "model_score": -0.035,
+   "model_score": -0.227,
    "best_soul": "木魅",
-   "best_soul_score": 0.01,
-   "win_rate": 0.443,
-   "avg_damage": 12405,
-   "avg_heal": 55,
+   "best_soul_score": -0.17,
+   "win_rate": 0.427,
+   "avg_damage": 13362,
+   "avg_heal": 28,
    "fire_gen": 2.0,
-   "fire_cost": 6.7,
+   "fire_cost": 7.0,
    "control": 0.2,
    "shield": 0.0,
    "tags": [
@@ -2552,898 +3901,114 @@
     "拉条提速"
    ]
   },
-  "酒吞童子": {
-   "rank": 129,
-   "tier": "T3",
+  "荒川之主": {
+   "rank": 197,
+   "tier": "T4",
    "position": "输出",
-   "model_score": -0.037,
-   "best_soul": "地藏像",
-   "best_soul_score": 0.09,
-   "win_rate": 0.414,
-   "avg_damage": 78413,
-   "avg_heal": 6938,
-   "fire_gen": 0.4,
-   "fire_cost": 0.3,
-   "control": 0.0,
-   "shield": 3.6,
-   "tags": [
-    "核心输出",
-    "低耗火/无火",
-    "辅助治疗",
-    "高频增益",
-    "拉条提速"
-   ]
-  },
-  "铃鹿御前": {
-   "rank": 130,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.04,
-   "best_soul": "针女",
-   "best_soul_score": 0.0,
-   "win_rate": 0.373,
-   "avg_damage": 52397,
-   "avg_heal": 58,
-   "fire_gen": 0.8,
-   "fire_cost": 4.8,
-   "control": 0.8,
-   "shield": 0.6,
-   "tags": [
-    "副输出",
-    "拉条提速"
-   ]
-  },
-  "待宵姑获鸟": {
-   "rank": 131,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.045,
-   "best_soul": "破势",
-   "best_soul_score": 0.05,
-   "win_rate": 0.464,
-   "avg_damage": 114799,
-   "avg_heal": 163,
-   "fire_gen": 0.7,
-   "fire_cost": 4.3,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "饴细工": {
-   "rank": 132,
-   "tier": "T3",
-   "position": "保护/辅助",
-   "model_score": -0.05,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.16,
-   "win_rate": 0.441,
-   "avg_damage": 1284,
-   "avg_heal": 90858,
-   "fire_gen": 2.7,
-   "fire_cost": 5.1,
-   "control": 0.0,
-   "shield": 0.1,
-   "tags": [
-    "主力供火",
-    "主力治疗"
-   ]
-  },
-  "犬神": {
-   "rank": 133,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.055,
-   "best_soul": "狰",
-   "best_soul_score": 0.21,
-   "win_rate": 0.438,
-   "avg_damage": 85630,
-   "avg_heal": 342,
-   "fire_gen": 0.8,
-   "fire_cost": 5.5,
-   "control": 0.0,
-   "shield": 1.0,
-   "tags": [
-    "核心输出",
-    "高频增益",
-    "反击/协战"
-   ]
-  },
-  "卑弥呼": {
-   "rank": 134,
-   "tier": "T3",
-   "position": "输出/辅助",
-   "model_score": -0.056,
-   "best_soul": "火灵",
-   "best_soul_score": -0.0,
-   "win_rate": 0.438,
-   "avg_damage": 49877,
-   "avg_heal": 202,
-   "fire_gen": 2.2,
-   "fire_cost": 6.8,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "辅助供火",
-    "高耗火",
-    "高频增益"
-   ]
-  },
-  "烟烟罗": {
-   "rank": 135,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.058,
-   "best_soul": "针女",
-   "best_soul_score": 0.03,
-   "win_rate": 0.485,
-   "avg_damage": 88203,
-   "avg_heal": 90,
-   "fire_gen": 0.6,
-   "fire_cost": 6.1,
-   "control": 1.1,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火"
-   ]
-  },
-  "食梦貘": {
-   "rank": 136,
-   "tier": "T3",
-   "position": "控制",
-   "model_score": -0.06,
-   "best_soul": "地藏像",
-   "best_soul_score": 0.09,
-   "win_rate": 0.487,
-   "avg_damage": 1673,
-   "avg_heal": 14611,
-   "fire_gen": 0.6,
-   "fire_cost": 8.7,
-   "control": 8.2,
-   "shield": 3.1,
-   "tags": [
-    "高耗火",
-    "辅助治疗",
-    "主力控制",
-    "拉条提速"
-   ]
-  },
-  "月读": {
-   "rank": 137,
-   "tier": "T3",
-   "position": "保护",
-   "model_score": -0.063,
-   "best_soul": "日女巳时",
-   "best_soul_score": 0.16,
-   "win_rate": 0.406,
-   "avg_damage": 69552,
-   "avg_heal": 81,
-   "fire_gen": 0.6,
-   "fire_cost": 8.4,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "拉条提速"
-   ]
-  },
-  "座敷童子": {
-   "rank": 138,
-   "tier": "T3",
-   "position": "鬼火",
-   "model_score": -0.064,
-   "best_soul": "蚌精",
-   "best_soul_score": 0.04,
-   "win_rate": 0.47,
-   "avg_damage": 2276,
-   "avg_heal": 256,
-   "fire_gen": 11.5,
-   "fire_cost": 0.3,
-   "control": 0.0,
-   "shield": 1.9,
-   "tags": [
-    "主力供火",
-    "低耗火/无火"
-   ]
-  },
-  "泷夜叉姬": {
-   "rank": 139,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.067,
-   "best_soul": "日女巳时",
-   "best_soul_score": 0.07,
-   "win_rate": 0.442,
-   "avg_damage": 83215,
-   "avg_heal": 91,
-   "fire_gen": 0.6,
-   "fire_cost": 4.8,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "吸血姬": {
-   "rank": 140,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.07,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.02,
-   "win_rate": 0.475,
-   "avg_damage": 60248,
-   "avg_heal": 20926,
-   "fire_gen": 0.6,
-   "fire_cost": 1.6,
-   "control": 0.0,
-   "shield": 0.6,
-   "tags": [
-    "核心输出",
-    "低耗火/无火",
-    "主力治疗"
-   ]
-  },
-  "彼岸花": {
-   "rank": 141,
-   "tier": "T3",
-   "position": "输出/控制",
-   "model_score": -0.073,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": 0.03,
-   "win_rate": 0.469,
-   "avg_damage": 86428,
-   "avg_heal": 14650,
-   "fire_gen": 0.6,
-   "fire_cost": 5.7,
-   "control": 0.9,
-   "shield": 3.9,
-   "tags": [
-    "核心输出",
-    "辅助治疗"
-   ]
-  },
-  "鬼使白": {
-   "rank": 142,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.085,
-   "best_soul": "魅妖",
-   "best_soul_score": -0.01,
-   "win_rate": 0.43,
-   "avg_damage": 61611,
-   "avg_heal": 107,
-   "fire_gen": 0.8,
-   "fire_cost": 7.0,
-   "control": 1.5,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "辅助控制",
-    "拉条提速"
-   ]
-  },
-  "雪女": {
-   "rank": 143,
-   "tier": "T3",
-   "position": "控制",
-   "model_score": -0.087,
-   "best_soul": "魅妖",
-   "best_soul_score": 0.06,
-   "win_rate": 0.442,
-   "avg_damage": 13653,
-   "avg_heal": 150,
-   "fire_gen": 0.7,
-   "fire_cost": 5.4,
-   "control": 6.4,
-   "shield": 10.3,
-   "tags": [
-    "护盾保护",
-    "主力控制",
-    "高频增益"
-   ]
-  },
-  "蝴蝶精": {
-   "rank": 144,
-   "tier": "T3",
-   "position": "保护",
-   "model_score": -0.093,
-   "best_soul": "珍珠",
-   "best_soul_score": 0.08,
-   "win_rate": 0.478,
-   "avg_damage": 2494,
-   "avg_heal": 101289,
-   "fire_gen": 0.6,
-   "fire_cost": 3.5,
-   "control": 0.0,
-   "shield": 2.7,
-   "tags": [
-    "主力治疗",
-    "高频增益"
-   ]
-  },
-  "雨女": {
-   "rank": 145,
-   "tier": "T3",
-   "position": "辅助",
-   "model_score": -0.095,
-   "best_soul": "木魅",
-   "best_soul_score": 0.03,
-   "win_rate": 0.507,
-   "avg_damage": 3381,
-   "avg_heal": 50,
-   "fire_gen": 2.5,
-   "fire_cost": 8.3,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "辅助供火",
-    "高耗火"
-   ]
-  },
-  "寻香行": {
-   "rank": 146,
-   "tier": "T3",
-   "position": "输出/辅助",
-   "model_score": -0.097,
-   "best_soul": "贝吹坊",
-   "best_soul_score": 0.02,
-   "win_rate": 0.463,
-   "avg_damage": 114312,
-   "avg_heal": 229,
-   "fire_gen": 0.7,
-   "fire_cost": 7.7,
-   "control": 0.0,
-   "shield": 2.0,
-   "tags": [
-    "核心输出",
-    "高耗火"
-   ]
-  },
-  "小袖之手": {
-   "rank": 147,
-   "tier": "T3",
-   "position": "辅助",
-   "model_score": -0.098,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.01,
-   "win_rate": 0.444,
-   "avg_damage": 39266,
-   "avg_heal": 550,
-   "fire_gen": 2.7,
-   "fire_cost": 6.1,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "主力供火"
-   ]
-  },
-  "御馔津": {
-   "rank": 148,
-   "tier": "T3",
-   "position": "输出/辅助",
-   "model_score": -0.1,
-   "best_soul": "破势",
-   "best_soul_score": -0.07,
-   "win_rate": 0.476,
-   "avg_damage": 25026,
-   "avg_heal": 22,
-   "fire_gen": 0.6,
-   "fire_cost": 3.9,
-   "control": 4.0,
-   "shield": 0.0,
-   "tags": [
-    "主力控制",
-    "高频增益"
-   ]
-  },
-  "赤影妖刀姬": {
-   "rank": 149,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.1,
+   "model_score": -0.228,
    "best_soul": "网切",
-   "best_soul_score": -0.0,
-   "win_rate": 0.495,
-   "avg_damage": 72056,
-   "avg_heal": 289,
-   "fire_gen": 0.8,
-   "fire_cost": 4.5,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "鬼女红叶": {
-   "rank": 150,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.103,
-   "best_soul": "心眼",
-   "best_soul_score": 0.04,
-   "win_rate": 0.413,
-   "avg_damage": 93010,
-   "avg_heal": 320,
+   "best_soul_score": -0.16,
+   "win_rate": 0.4,
+   "avg_damage": 65211,
+   "avg_heal": 133,
    "fire_gen": 0.7,
-   "fire_cost": 4.1,
+   "fire_cost": 4.7,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
     "核心输出"
-   ]
-  },
-  "数珠": {
-   "rank": 151,
-   "tier": "T3",
-   "position": "辅助",
-   "model_score": -0.104,
-   "best_soul": "遗念火",
-   "best_soul_score": 0.02,
-   "win_rate": 0.456,
-   "avg_damage": 25590,
-   "avg_heal": 7681,
-   "fire_gen": 1.0,
-   "fire_cost": 2.7,
-   "control": 0.6,
-   "shield": 0.0,
-   "tags": [
-    "辅助治疗",
-    "高频增益",
-    "拉条提速"
-   ]
-  },
-  "管狐": {
-   "rank": 152,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.108,
-   "best_soul": "网切",
-   "best_soul_score": -0.03,
-   "win_rate": 0.526,
-   "avg_damage": 39052,
-   "avg_heal": 285,
-   "fire_gen": 0.5,
-   "fire_cost": 3.5,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "拉条提速"
-   ]
-  },
-  "坂田银时": {
-   "rank": 153,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.11,
-   "best_soul": "青女房",
-   "best_soul_score": -0.05,
-   "win_rate": 0.418,
-   "avg_damage": 79384,
-   "avg_heal": 160,
-   "fire_gen": 0.7,
-   "fire_cost": 5.6,
-   "control": 4.4,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "主力控制",
-    "拉条提速",
-    "推条压速"
-   ]
-  },
-  "巫蛊师": {
-   "rank": 154,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.111,
-   "best_soul": "破势",
-   "best_soul_score": 0.02,
-   "win_rate": 0.534,
-   "avg_damage": 82343,
-   "avg_heal": 214,
-   "fire_gen": 0.6,
-   "fire_cost": 4.8,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "妙主九命猫": {
-   "rank": 155,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.112,
-   "best_soul": "木魅",
-   "best_soul_score": -0.06,
-   "win_rate": 0.403,
-   "avg_damage": 63697,
-   "avg_heal": 96,
-   "fire_gen": 0.5,
-   "fire_cost": 6.7,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "高频增益"
-   ]
-  },
-  "荒": {
-   "rank": 156,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.118,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.01,
-   "win_rate": 0.424,
-   "avg_damage": 72899,
-   "avg_heal": 22296,
-   "fire_gen": 1.4,
-   "fire_cost": 9.7,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "主力治疗"
-   ]
-  },
-  "伊邪那美": {
-   "rank": 157,
-   "tier": "T3",
-   "position": "控制",
-   "model_score": -0.123,
-   "best_soul": "钓瓶火",
-   "best_soul_score": -0.06,
-   "win_rate": 0.5,
-   "avg_damage": 52180,
-   "avg_heal": 9470,
-   "fire_gen": 0.6,
-   "fire_cost": 5.2,
-   "control": 2.2,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "辅助治疗",
-    "辅助控制",
-    "高频增益"
-   ]
-  },
-  "蝉冰雪女": {
-   "rank": 158,
-   "tier": "T3",
-   "position": "输出/控制",
-   "model_score": -0.125,
-   "best_soul": "招财猫",
-   "best_soul_score": 0.04,
-   "win_rate": 0.36,
-   "avg_damage": 86709,
-   "avg_heal": 5332,
-   "fire_gen": 2.5,
-   "fire_cost": 9.1,
-   "control": 2.7,
-   "shield": 4.1,
-   "tags": [
-    "核心输出",
-    "辅助供火",
-    "高耗火",
-    "护盾保护",
-    "辅助控制"
    ]
   },
   "独眼小僧": {
-   "rank": 159,
-   "tier": "T3",
+   "rank": 198,
+   "tier": "T4",
    "position": "辅助",
-   "model_score": -0.132,
-   "best_soul": "木魅",
-   "best_soul_score": 0.02,
-   "win_rate": 0.458,
-   "avg_damage": 17937,
-   "avg_heal": 89,
-   "fire_gen": 0.9,
-   "fire_cost": 6.5,
-   "control": 0.5,
-   "shield": 0.0,
-   "tags": [
-    "高耗火",
-    "高频增益",
-    "拉条提速"
-   ]
-  },
-  "我妻善逸": {
-   "rank": 160,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.135,
-   "best_soul": "贝吹坊",
-   "best_soul_score": 0.01,
-   "win_rate": 0.434,
-   "avg_damage": 128044,
-   "avg_heal": 681,
-   "fire_gen": 0.6,
-   "fire_cost": 11.3,
-   "control": 0.0,
-   "shield": 3.6,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "拉条提速"
-   ]
-  },
-  "影鳄": {
-   "rank": 161,
-   "tier": "T3",
-   "position": "控制",
-   "model_score": -0.137,
-   "best_soul": "木魅",
-   "best_soul_score": -0.06,
-   "win_rate": 0.465,
-   "avg_damage": 22128,
-   "avg_heal": 7261,
-   "fire_gen": 0.6,
-   "fire_cost": 6.0,
-   "control": 5.9,
-   "shield": 0.0,
-   "tags": [
-    "辅助治疗",
-    "主力控制"
-   ]
-  },
-  "两面佛": {
-   "rank": 162,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.138,
+   "model_score": -0.23,
    "best_soul": "招财猫",
-   "best_soul_score": -0.04,
-   "win_rate": 0.41,
-   "avg_damage": 54112,
-   "avg_heal": 49,
-   "fire_gen": 1.7,
-   "fire_cost": 4.2,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "主力供火",
-    "拉条提速"
-   ]
-  },
-  "禅心云外镜": {
-   "rank": 163,
-   "tier": "T3",
-   "position": "辅助",
-   "model_score": -0.14,
-   "best_soul": "遗念火",
-   "best_soul_score": -0.06,
-   "win_rate": 0.387,
-   "avg_damage": 1127,
-   "avg_heal": 74,
-   "fire_gen": 0.6,
-   "fire_cost": 4.3,
-   "control": 0.0,
-   "shield": 7.3,
-   "tags": [
-    "护盾保护",
-    "高频增益"
-   ]
-  },
-  "灶门炭治郎": {
-   "rank": 164,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.143,
-   "best_soul": "针女",
-   "best_soul_score": -0.07,
-   "win_rate": 0.424,
-   "avg_damage": 106355,
-   "avg_heal": 194,
-   "fire_gen": 0.7,
-   "fire_cost": 5.6,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "拉条提速",
-    "反击/协战"
-   ]
-  },
-  "星熊童子": {
-   "rank": 165,
-   "tier": "T3",
-   "position": "控制",
-   "model_score": -0.147,
-   "best_soul": "火灵",
-   "best_soul_score": 0.01,
-   "win_rate": 0.448,
-   "avg_damage": 2411,
-   "avg_heal": 123,
-   "fire_gen": 2.4,
-   "fire_cost": 6.2,
-   "control": 5.8,
+   "best_soul_score": -0.13,
+   "win_rate": 0.446,
+   "avg_damage": 18212,
+   "avg_heal": 0,
+   "fire_gen": 2.2,
+   "fire_cost": 6.4,
+   "control": 0.4,
    "shield": 0.0,
    "tags": [
     "辅助供火",
     "高耗火",
-    "主力控制",
-    "拉条提速"
-   ]
-  },
-  "鸦天狗": {
-   "rank": 166,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.153,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.04,
-   "win_rate": 0.375,
-   "avg_damage": 36787,
-   "avg_heal": 11486,
-   "fire_gen": 0.8,
-   "fire_cost": 5.7,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "辅助治疗",
-    "拉条提速"
-   ]
-  },
-  "古笼火": {
-   "rank": 167,
-   "tier": "T3",
-   "position": "鬼火/控制",
-   "model_score": -0.159,
-   "best_soul": "木魅",
-   "best_soul_score": -0.07,
-   "win_rate": 0.439,
-   "avg_damage": 2544,
-   "avg_heal": 193,
-   "fire_gen": 6.6,
-   "fire_cost": 7.0,
-   "control": 1.9,
-   "shield": 0.0,
-   "tags": [
-    "主力供火",
-    "辅助控制"
-   ]
-  },
-  "白童子": {
-   "rank": 168,
-   "tier": "T3",
-   "position": "保护",
-   "model_score": -0.16,
-   "best_soul": "招财猫",
-   "best_soul_score": -0.1,
-   "win_rate": 0.461,
-   "avg_damage": 44647,
-   "avg_heal": 0,
-   "fire_gen": 3.1,
-   "fire_cost": 4.6,
-   "control": 0.0,
-   "shield": 8.2,
-   "tags": [
-    "副输出",
-    "主力供火",
-    "护盾保护",
     "高频增益"
    ]
   },
-  "蟹姬": {
-   "rank": 169,
-   "tier": "T3",
+  "三尾狐": {
+   "rank": 199,
+   "tier": "T4",
    "position": "输出",
-   "model_score": -0.161,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": 0.01,
-   "win_rate": 0.438,
-   "avg_damage": 96818,
-   "avg_heal": 11734,
-   "fire_gen": 0.6,
-   "fire_cost": 3.6,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "辅助治疗"
-   ]
-  },
-  "迦楼罗": {
-   "rank": 170,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.162,
-   "best_soul": "雪幽魂",
-   "best_soul_score": -0.05,
-   "win_rate": 0.378,
-   "avg_damage": 74130,
-   "avg_heal": 3574,
-   "fire_gen": 0.8,
-   "fire_cost": 7.3,
-   "control": 3.3,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "主力控制",
-    "推条压速"
-   ]
-  },
-  "入殓师": {
-   "rank": 171,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.171,
+   "model_score": -0.236,
    "best_soul": "针女",
-   "best_soul_score": -0.1,
-   "win_rate": 0.513,
-   "avg_damage": 54754,
-   "avg_heal": 0,
-   "fire_gen": 0.6,
-   "fire_cost": 3.1,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出"
-   ]
-  },
-  "一反木绵": {
-   "rank": 172,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.172,
-   "best_soul": "针女",
-   "best_soul_score": -0.14,
-   "win_rate": 0.516,
-   "avg_damage": 49770,
-   "avg_heal": 117,
-   "fire_gen": 1.3,
-   "fire_cost": 4.9,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出"
-   ]
-  },
-  "杀生丸": {
-   "rank": 173,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.174,
-   "best_soul": "青女房",
-   "best_soul_score": -0.09,
-   "win_rate": 0.417,
-   "avg_damage": 90141,
-   "avg_heal": 0,
+   "best_soul_score": -0.17,
+   "win_rate": 0.466,
+   "avg_damage": 63763,
+   "avg_heal": 13099,
    "fire_gen": 0.6,
    "fire_cost": 6.3,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
     "核心输出",
+    "高耗火",
+    "辅助治疗"
+   ]
+  },
+  "妙主九命猫": {
+   "rank": 200,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.237,
+   "best_soul": "木魅",
+   "best_soul_score": -0.18,
+   "win_rate": 0.387,
+   "avg_damage": 60159,
+   "avg_heal": 311,
+   "fire_gen": 0.6,
+   "fire_cost": 6.5,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "高频增益",
+    "拉条提速"
+   ]
+  },
+  "寻香行": {
+   "rank": 201,
+   "tier": "T4",
+   "position": "输出/辅助",
+   "model_score": -0.238,
+   "best_soul": "贝吹坊",
+   "best_soul_score": -0.21,
+   "win_rate": 0.438,
+   "avg_damage": 91753,
+   "avg_heal": 271,
+   "fire_gen": 0.7,
+   "fire_cost": 6.6,
+   "control": 0.0,
+   "shield": 1.9,
+   "tags": [
+    "核心输出",
     "高耗火"
    ]
   },
   "童男": {
-   "rank": 174,
-   "tier": "T3",
+   "rank": 202,
+   "tier": "T4",
    "position": "保护",
-   "model_score": -0.174,
+   "model_score": -0.239,
    "best_soul": "镜姬",
-   "best_soul_score": -0.09,
-   "win_rate": 0.382,
-   "avg_damage": 2706,
-   "avg_heal": 11101,
+   "best_soul_score": -0.16,
+   "win_rate": 0.319,
+   "avg_damage": 2363,
+   "avg_heal": 11845,
    "fire_gen": 0.8,
    "fire_cost": 1.2,
    "control": 0.0,
@@ -3453,865 +4018,391 @@
     "辅助治疗"
    ]
   },
-  "跳跳妹妹": {
-   "rank": 175,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.174,
-   "best_soul": "针女",
-   "best_soul_score": -0.11,
-   "win_rate": 0.475,
-   "avg_damage": 32717,
-   "avg_heal": 26948,
-   "fire_gen": 0.8,
-   "fire_cost": 4.3,
-   "control": 0.0,
+  "海坊主": {
+   "rank": 203,
+   "tier": "T4",
+   "position": "输出/保护",
+   "model_score": -0.241,
+   "best_soul": "雪幽魂",
+   "best_soul_score": -0.16,
+   "win_rate": 0.384,
+   "avg_damage": 31332,
+   "avg_heal": 33664,
+   "fire_gen": 0.7,
+   "fire_cost": 4.6,
+   "control": 1.6,
    "shield": 0.0,
    "tags": [
     "副输出",
-    "主力治疗"
+    "主力治疗",
+    "辅助控制"
    ]
   },
-  "山童": {
-   "rank": 176,
-   "tier": "T3",
-   "position": "控制",
-   "model_score": -0.175,
-   "best_soul": "魅妖",
-   "best_soul_score": -0.01,
-   "win_rate": 0.426,
-   "avg_damage": 21365,
-   "avg_heal": 153,
-   "fire_gen": 0.7,
-   "fire_cost": 7.3,
-   "control": 7.2,
-   "shield": 0.0,
-   "tags": [
-    "高耗火",
-    "主力控制"
-   ]
-  },
-  "丑时之女": {
-   "rank": 177,
-   "tier": "T3",
-   "position": "辅助",
-   "model_score": -0.187,
-   "best_soul": "木魅",
-   "best_soul_score": -0.07,
-   "win_rate": 0.469,
-   "avg_damage": 43425,
-   "avg_heal": 40,
-   "fire_gen": 2.3,
-   "fire_cost": 3.9,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "辅助供火"
-   ]
-  },
-  "粉婆婆": {
-   "rank": 178,
-   "tier": "T3",
-   "position": "输出",
-   "model_score": -0.19,
-   "best_soul": "兵主部",
-   "best_soul_score": -0.13,
-   "win_rate": 0.395,
-   "avg_damage": 103994,
-   "avg_heal": 139,
-   "fire_gen": 0.7,
-   "fire_cost": 6.0,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "推条压速"
-   ]
-  },
-  "稻荷神御馔津": {
-   "rank": 179,
+  "彼岸花": {
+   "rank": 204,
    "tier": "T4",
-   "position": "输出/辅助",
-   "model_score": -0.19,
+   "position": "输出/控制",
+   "model_score": -0.245,
    "best_soul": "魅妖",
-   "best_soul_score": -0.02,
-   "win_rate": 0.452,
-   "avg_damage": 5760,
-   "avg_heal": 111,
-   "fire_gen": 1.2,
-   "fire_cost": 6.7,
-   "control": 1.0,
-   "shield": 0.0,
-   "tags": [
-    "高耗火",
-    "高频增益",
-    "拉条提速"
-   ]
-  },
-  "青坊主": {
-   "rank": 180,
-   "tier": "T4",
-   "position": "输出/保护/辅助",
-   "model_score": -0.2,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.04,
-   "win_rate": 0.498,
-   "avg_damage": 82755,
-   "avg_heal": 15538,
+   "best_soul_score": -0.09,
+   "win_rate": 0.423,
+   "avg_damage": 84321,
+   "avg_heal": 7371,
    "fire_gen": 0.6,
-   "fire_cost": 6.4,
-   "control": 0.0,
-   "shield": 0.0,
+   "fire_cost": 6.5,
+   "control": 1.2,
+   "shield": 4.3,
    "tags": [
     "核心输出",
     "高耗火",
     "辅助治疗",
-    "高频增益"
+    "护盾保护",
+    "拉条提速"
    ]
   },
-  "卖药郎": {
-   "rank": 181,
+  "万年竹": {
+   "rank": 205,
    "tier": "T4",
-   "position": "输出",
-   "model_score": -0.203,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.15,
-   "win_rate": 0.462,
-   "avg_damage": 46088,
-   "avg_heal": 21220,
-   "fire_gen": 0.6,
-   "fire_cost": 4.8,
+   "position": "输出/辅助",
+   "model_score": -0.252,
+   "best_soul": "狂骨",
+   "best_soul_score": -0.1,
+   "win_rate": 0.449,
+   "avg_damage": 42186,
+   "avg_heal": 0,
+   "fire_gen": 1.7,
+   "fire_cost": 4.9,
    "control": 0.0,
-   "shield": 3.9,
+   "shield": 0.0,
    "tags": [
     "副输出",
+    "高频增益",
+    "反击/协战"
+   ]
+  },
+  "雨女": {
+   "rank": 206,
+   "tier": "T4",
+   "position": "辅助",
+   "model_score": -0.26,
+   "best_soul": "木魅",
+   "best_soul_score": -0.2,
+   "win_rate": 0.407,
+   "avg_damage": 2054,
+   "avg_heal": 88,
+   "fire_gen": 3.5,
+   "fire_cost": 7.3,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "主力供火",
+    "高耗火"
+   ]
+  },
+  "申屠子夜": {
+   "rank": 207,
+   "tier": "T4",
+   "position": "输出/控制",
+   "model_score": -0.263,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": -0.09,
+   "win_rate": 0.43,
+   "avg_damage": 73620,
+   "avg_heal": 22215,
+   "fire_gen": 0.7,
+   "fire_cost": 5.3,
+   "control": 0.8,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
     "主力治疗"
    ]
   },
-  "孟婆": {
-   "rank": 182,
+  "烟烟罗": {
+   "rank": 208,
    "tier": "T4",
-   "position": "输出/控制",
-   "model_score": -0.207,
-   "best_soul": "火灵",
-   "best_soul_score": -0.08,
-   "win_rate": 0.403,
-   "avg_damage": 24372,
-   "avg_heal": 141,
-   "fire_gen": 1.7,
-   "fire_cost": 6.3,
-   "control": 6.4,
+   "position": "输出",
+   "model_score": -0.263,
+   "best_soul": "针女",
+   "best_soul_score": -0.24,
+   "win_rate": 0.46,
+   "avg_damage": 72627,
+   "avg_heal": 202,
+   "fire_gen": 0.6,
+   "fire_cost": 4.9,
+   "control": 0.9,
    "shield": 0.0,
    "tags": [
+    "核心输出"
+   ]
+  },
+  "星熊童子": {
+   "rank": 209,
+   "tier": "T4",
+   "position": "控制",
+   "model_score": -0.271,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.17,
+   "win_rate": 0.398,
+   "avg_damage": 3130,
+   "avg_heal": 75,
+   "fire_gen": 3.4,
+   "fire_cost": 8.0,
+   "control": 7.2,
+   "shield": 0.0,
+   "tags": [
+    "辅助供火",
     "高耗火",
     "主力控制",
     "拉条提速"
    ]
   },
-  "川猿": {
-   "rank": 183,
-   "tier": "T4",
-   "position": "辅助",
-   "model_score": -0.209,
-   "best_soul": "火灵",
-   "best_soul_score": -0.1,
-   "win_rate": 0.402,
-   "avg_damage": 24694,
-   "avg_heal": 7419,
-   "fire_gen": 1.6,
-   "fire_cost": 7.6,
-   "control": 1.1,
-   "shield": 8.5,
-   "tags": [
-    "高耗火",
-    "辅助治疗",
-    "护盾保护",
-    "高频增益"
-   ]
-  },
-  "青蛙瓷器": {
-   "rank": 184,
+  "面灵气": {
+   "rank": 210,
    "tier": "T4",
    "position": "输出",
-   "model_score": -0.21,
-   "best_soul": "镇墓兽",
-   "best_soul_score": -0.15,
-   "win_rate": 0.475,
-   "avg_damage": 76662,
-   "avg_heal": 225,
-   "fire_gen": 0.6,
-   "fire_cost": 2.8,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "瑶音紧那罗": {
-   "rank": 185,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.215,
-   "best_soul": "狰",
-   "best_soul_score": -0.08,
-   "win_rate": 0.403,
-   "avg_damage": 48651,
-   "avg_heal": 44,
-   "fire_gen": 0.7,
-   "fire_cost": 6.1,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "高耗火",
-    "高频增益"
-   ]
-  },
-  "盗人神": {
-   "rank": 186,
-   "tier": "T4",
-   "position": "控制",
-   "model_score": -0.222,
-   "best_soul": "火之车",
-   "best_soul_score": -0.19,
-   "win_rate": 0.42,
-   "avg_damage": 20152,
-   "avg_heal": 288,
-   "fire_gen": 6.9,
-   "fire_cost": 8.0,
-   "control": 1.0,
-   "shield": 0.0,
-   "tags": [
-    "主力供火"
-   ]
-  },
-  "首无": {
-   "rank": 187,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.223,
+   "model_score": -0.275,
    "best_soul": "伤魂鸟",
-   "best_soul_score": -0.11,
-   "win_rate": 0.468,
-   "avg_damage": 47240,
-   "avg_heal": 11218,
-   "fire_gen": 0.7,
-   "fire_cost": 4.4,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "辅助治疗"
-   ]
-  },
-  "判官": {
-   "rank": 188,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.228,
-   "best_soul": "网切",
-   "best_soul_score": -0.15,
-   "win_rate": 0.461,
-   "avg_damage": 67220,
-   "avg_heal": 613,
-   "fire_gen": 0.7,
-   "fire_cost": 3.6,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "云外镜": {
-   "rank": 189,
-   "tier": "T4",
-   "position": "输出/保护/辅助",
-   "model_score": -0.228,
-   "best_soul": "招财猫",
-   "best_soul_score": -0.09,
-   "win_rate": 0.384,
-   "avg_damage": 12969,
-   "avg_heal": 0,
-   "fire_gen": 1.8,
-   "fire_cost": 5.0,
-   "control": 0.0,
-   "shield": 5.5,
-   "tags": [
-    "护盾保护",
-    "高频增益",
-    "驱散/解控",
-    "拉条提速"
-   ]
-  },
-  "烬天玉藻前": {
-   "rank": 190,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.232,
-   "best_soul": "网切",
-   "best_soul_score": -0.11,
-   "win_rate": 0.441,
-   "avg_damage": 81678,
-   "avg_heal": 0,
-   "fire_gen": 0.7,
-   "fire_cost": 3.2,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "傀儡师": {
-   "rank": 191,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.233,
-   "best_soul": "破势",
-   "best_soul_score": -0.14,
-   "win_rate": 0.569,
-   "avg_damage": 50493,
-   "avg_heal": 61,
-   "fire_gen": 0.5,
-   "fire_cost": 5.9,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出"
-   ]
-  },
-  "武士之灵": {
-   "rank": 192,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.239,
-   "best_soul": "破势",
-   "best_soul_score": -0.13,
-   "win_rate": 0.471,
-   "avg_damage": 65043,
-   "avg_heal": 230,
-   "fire_gen": 0.7,
-   "fire_cost": 4.9,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "荒川之主": {
-   "rank": 193,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.239,
-   "best_soul": "网切",
-   "best_soul_score": -0.18,
-   "win_rate": 0.359,
-   "avg_damage": 63541,
-   "avg_heal": 78,
-   "fire_gen": 0.8,
-   "fire_cost": 4.1,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "拉条提速"
-   ]
-  },
-  "小松丸": {
-   "rank": 194,
-   "tier": "T4",
-   "position": "控制",
-   "model_score": -0.242,
-   "best_soul": "火灵",
-   "best_soul_score": -0.04,
-   "win_rate": 0.484,
-   "avg_damage": 30042,
-   "avg_heal": 161,
-   "fire_gen": 1.7,
-   "fire_cost": 7.1,
-   "control": 4.7,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "主力供火",
-    "高耗火",
-    "主力控制"
-   ]
-  },
-  "须佐之男": {
-   "rank": 195,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.251,
-   "best_soul": "狰",
-   "best_soul_score": -0.15,
-   "win_rate": 0.454,
-   "avg_damage": 72330,
-   "avg_heal": 28,
-   "fire_gen": 0.7,
-   "fire_cost": 6.3,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火"
-   ]
-  },
-  "海坊主": {
-   "rank": 196,
-   "tier": "T4",
-   "position": "输出/保护",
-   "model_score": -0.264,
-   "best_soul": "雪幽魂",
-   "best_soul_score": -0.12,
-   "win_rate": 0.421,
-   "avg_damage": 29594,
-   "avg_heal": 25580,
-   "fire_gen": 0.7,
-   "fire_cost": 3.9,
-   "control": 0.8,
-   "shield": 0.0,
-   "tags": [
-    "主力治疗"
-   ]
-  },
-  "三尾狐": {
-   "rank": 197,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.27,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.11,
-   "win_rate": 0.447,
-   "avg_damage": 75428,
-   "avg_heal": 25731,
-   "fire_gen": 0.6,
+   "best_soul_score": 0.03,
+   "win_rate": 0.387,
+   "avg_damage": 57540,
+   "avg_heal": 6326,
+   "fire_gen": 0.9,
    "fire_cost": 7.7,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
     "核心输出",
     "高耗火",
-    "主力治疗"
+    "辅助治疗"
    ]
   },
-  "鬼使黑": {
-   "rank": 198,
+  "跳跳哥哥": {
+   "rank": 211,
    "tier": "T4",
-   "position": "输出",
+   "position": "辅助",
    "model_score": -0.278,
-   "best_soul": "破势",
-   "best_soul_score": -0.17,
-   "win_rate": 0.411,
-   "avg_damage": 80222,
-   "avg_heal": 278,
-   "fire_gen": 0.7,
-   "fire_cost": 3.0,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "天逆每": {
-   "rank": 199,
-   "tier": "T4",
-   "position": "控制",
-   "model_score": -0.294,
    "best_soul": "木魅",
-   "best_soul_score": -0.12,
-   "win_rate": 0.447,
-   "avg_damage": 962,
-   "avg_heal": 67,
+   "best_soul_score": -0.11,
+   "win_rate": 0.504,
+   "avg_damage": 10270,
+   "avg_heal": 63,
    "fire_gen": 0.6,
-   "fire_cost": 6.9,
-   "control": 5.5,
-   "shield": 0.0,
+   "fire_cost": 6.4,
+   "control": 3.0,
+   "shield": 2.1,
    "tags": [
     "高耗火",
     "主力控制",
+    "反击/协战"
+   ]
+  },
+  "傀儡师": {
+   "rank": 212,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.279,
+   "best_soul": "兵主部",
+   "best_soul_score": -0.21,
+   "win_rate": 0.443,
+   "avg_damage": 59716,
+   "avg_heal": 172,
+   "fire_gen": 0.7,
+   "fire_cost": 6.6,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高耗火",
     "拉条提速"
    ]
   },
-  "妖琴师": {
-   "rank": 200,
-   "tier": "T4",
-   "position": "辅助",
-   "model_score": -0.3,
-   "best_soul": "招财猫",
-   "best_soul_score": -0.12,
-   "win_rate": 0.393,
-   "avg_damage": 27120,
-   "avg_heal": 152,
-   "fire_gen": 2.1,
-   "fire_cost": 8.4,
-   "control": 3.4,
-   "shield": 0.0,
-   "tags": [
-    "辅助供火",
-    "高耗火",
-    "主力控制"
-   ]
-  },
-  "犬夜叉": {
-   "rank": 201,
+  "泷夜叉姬": {
+   "rank": 213,
    "tier": "T4",
    "position": "输出",
-   "model_score": -0.302,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.16,
-   "win_rate": 0.406,
-   "avg_damage": 59981,
-   "avg_heal": 9484,
+   "model_score": -0.282,
+   "best_soul": "日女巳时",
+   "best_soul_score": -0.14,
+   "win_rate": 0.408,
+   "avg_damage": 86441,
+   "avg_heal": 248,
    "fire_gen": 0.7,
    "fire_cost": 4.7,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
-    "核心输出",
-    "辅助治疗"
-   ]
-  },
-  "风狸": {
-   "rank": 202,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.302,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.15,
-   "win_rate": 0.452,
-   "avg_damage": 71819,
-   "avg_heal": 28055,
-   "fire_gen": 0.6,
-   "fire_cost": 7.4,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "主力治疗"
-   ]
-  },
-  "书翁": {
-   "rank": 203,
-   "tier": "T4",
-   "position": "输出/保护",
-   "model_score": -0.303,
-   "best_soul": "招财猫",
-   "best_soul_score": -0.16,
-   "win_rate": 0.284,
-   "avg_damage": 20605,
-   "avg_heal": 33813,
-   "fire_gen": 2.8,
-   "fire_cost": 7.3,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "辅助供火",
-    "高耗火",
-    "主力治疗"
-   ]
-  },
-  "跳跳哥哥": {
-   "rank": 204,
-   "tier": "T4",
-   "position": "辅助",
-   "model_score": -0.313,
-   "best_soul": "木魅",
-   "best_soul_score": -0.19,
-   "win_rate": 0.369,
-   "avg_damage": 12282,
-   "avg_heal": 122,
-   "fire_gen": 0.7,
-   "fire_cost": 6.2,
-   "control": 3.0,
-   "shield": 1.8,
-   "tags": [
-    "高耗火",
-    "主力控制",
-    "推条压速",
-    "反击/协战"
-   ]
-  },
-  "九命猫": {
-   "rank": 205,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.317,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.19,
-   "win_rate": 0.483,
-   "avg_damage": 50525,
-   "avg_heal": 21446,
-   "fire_gen": 0.5,
-   "fire_cost": 5.1,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "主力治疗"
-   ]
-  },
-  "阎魔": {
-   "rank": 206,
-   "tier": "T4",
-   "position": "输出/控制",
-   "model_score": -0.319,
-   "best_soul": "招财猫",
-   "best_soul_score": -0.24,
-   "win_rate": 0.435,
-   "avg_damage": 30828,
-   "avg_heal": 0,
-   "fire_gen": 3.1,
-   "fire_cost": 9.5,
-   "control": 3.3,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "辅助供火",
-    "高耗火",
-    "主力控制"
-   ]
-  },
-  "河童": {
-   "rank": 207,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.319,
-   "best_soul": "破势",
-   "best_soul_score": -0.21,
-   "win_rate": 0.472,
-   "avg_damage": 71614,
-   "avg_heal": 103,
-   "fire_gen": 0.7,
-   "fire_cost": 5.6,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
     "核心输出"
    ]
   },
-  "黑崎一护": {
-   "rank": 208,
+  "桔梗": {
+   "rank": 214,
    "tier": "T4",
    "position": "输出",
-   "model_score": -0.33,
-   "best_soul": "破势",
-   "best_soul_score": -0.25,
-   "win_rate": 0.396,
-   "avg_damage": 84916,
-   "avg_heal": 373,
-   "fire_gen": 0.7,
-   "fire_cost": 4.5,
+   "model_score": -0.294,
+   "best_soul": "网切",
+   "best_soul_score": -0.13,
+   "win_rate": 0.461,
+   "avg_damage": 58375,
+   "avg_heal": 162,
+   "fire_gen": 0.6,
+   "fire_cost": 6.7,
+   "control": 0.0,
+   "shield": 4.4,
+   "tags": [
+    "核心输出",
+    "高耗火",
+    "护盾保护"
+   ]
+  },
+  "灶门炭治郎": {
+   "rank": 215,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.3,
+   "best_soul": "针女",
+   "best_soul_score": -0.2,
+   "win_rate": 0.407,
+   "avg_damage": 106832,
+   "avg_heal": 152,
+   "fire_gen": 0.8,
+   "fire_cost": 6.5,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
     "核心输出",
+    "高耗火",
     "拉条提速",
     "反击/协战"
    ]
   },
-  "觉": {
-   "rank": 209,
+  "荒": {
+   "rank": 216,
    "tier": "T4",
    "position": "输出",
-   "model_score": -0.33,
-   "best_soul": "破势",
-   "best_soul_score": -0.25,
-   "win_rate": 0.469,
-   "avg_damage": 70899,
-   "avg_heal": 83,
-   "fire_gen": 0.7,
-   "fire_cost": 5.7,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "铁鼠": {
-   "rank": 210,
-   "tier": "T4",
-   "position": "输出/辅助",
-   "model_score": -0.332,
-   "best_soul": "破势",
-   "best_soul_score": -0.21,
-   "win_rate": 0.447,
-   "avg_damage": 47881,
-   "avg_heal": 78,
-   "fire_gen": 0.7,
-   "fire_cost": 2.9,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出"
-   ]
-  },
-  "阿香": {
-   "rank": 211,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.341,
-   "best_soul": "木魅",
-   "best_soul_score": -0.28,
-   "win_rate": 0.44,
-   "avg_damage": 26832,
-   "avg_heal": 149,
-   "fire_gen": 2.0,
-   "fire_cost": 5.4,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "辅助供火",
-    "反击/协战"
-   ]
-  },
-  "鸩": {
-   "rank": 212,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.355,
-   "best_soul": "狰",
-   "best_soul_score": -0.23,
-   "win_rate": 0.356,
-   "avg_damage": 67808,
-   "avg_heal": 153,
-   "fire_gen": 0.7,
-   "fire_cost": 5.5,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出"
-   ]
-  },
-  "垢尝": {
-   "rank": 213,
-   "tier": "T4",
-   "position": "辅助",
-   "model_score": -0.357,
-   "best_soul": "三味",
-   "best_soul_score": -0.19,
-   "win_rate": 0.36,
-   "avg_damage": 7836,
-   "avg_heal": 92,
-   "fire_gen": 0.6,
-   "fire_cost": 0.2,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "低耗火/无火"
-   ]
-  },
-  "面灵气": {
-   "rank": 214,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.358,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.04,
-   "win_rate": 0.345,
-   "avg_damage": 47472,
-   "avg_heal": 6715,
-   "fire_gen": 0.7,
-   "fire_cost": 6.3,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "高耗火",
-    "辅助治疗"
-   ]
-  },
-  "夜叉": {
-   "rank": 215,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.359,
-   "best_soul": "网切",
+   "model_score": -0.303,
+   "best_soul": "针女",
    "best_soul_score": -0.27,
-   "win_rate": 0.418,
-   "avg_damage": 77527,
-   "avg_heal": 36,
-   "fire_gen": 0.7,
-   "fire_cost": 6.1,
+   "win_rate": 0.358,
+   "avg_damage": 74277,
+   "avg_heal": 12696,
+   "fire_gen": 1.3,
+   "fire_cost": 7.3,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
     "核心输出",
-    "高耗火"
-   ]
-  },
-  "狸猫": {
-   "rank": 216,
-   "tier": "T4",
-   "position": "控制",
-   "model_score": -0.361,
-   "best_soul": "木魅",
-   "best_soul_score": -0.21,
-   "win_rate": 0.379,
-   "avg_damage": 23462,
-   "avg_heal": 8250,
-   "fire_gen": 0.7,
-   "fire_cost": 2.6,
-   "control": 2.0,
-   "shield": 0.0,
-   "tags": [
-    "辅助治疗",
-    "辅助控制",
-    "拉条提速"
-   ]
-  },
-  "以津真天": {
-   "rank": 217,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.362,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.29,
-   "win_rate": 0.44,
-   "avg_damage": 52440,
-   "avg_heal": 9206,
-   "fire_gen": 0.8,
-   "fire_cost": 3.2,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
+    "高耗火",
     "辅助治疗"
    ]
   },
-  "万年竹": {
-   "rank": 218,
+  "阎魔": {
+   "rank": 217,
    "tier": "T4",
-   "position": "输出/辅助",
-   "model_score": -0.365,
+   "position": "输出/控制",
+   "model_score": -0.311,
    "best_soul": "招财猫",
-   "best_soul_score": -0.15,
-   "win_rate": 0.394,
-   "avg_damage": 40406,
-   "avg_heal": 433,
-   "fire_gen": 2.2,
-   "fire_cost": 4.9,
-   "control": 0.0,
+   "best_soul_score": -0.26,
+   "win_rate": 0.435,
+   "avg_damage": 27836,
+   "avg_heal": 0,
+   "fire_gen": 2.9,
+   "fire_cost": 8.1,
+   "control": 2.8,
    "shield": 0.0,
    "tags": [
-    "副输出",
-    "辅助供火",
-    "高频增益",
-    "反击/协战"
+    "主力供火",
+    "高耗火",
+    "辅助控制"
    ]
   },
-  "少羽大天狗": {
+  "小松丸": {
+   "rank": 218,
+   "tier": "T4",
+   "position": "控制",
+   "model_score": -0.313,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.18,
+   "win_rate": 0.459,
+   "avg_damage": 22580,
+   "avg_heal": 49,
+   "fire_gen": 2.6,
+   "fire_cost": 6.6,
+   "control": 4.8,
+   "shield": 0.0,
+   "tags": [
+    "主力供火",
+    "高耗火",
+    "主力控制"
+   ]
+  },
+  "武士之灵": {
    "rank": 219,
    "tier": "T4",
    "position": "输出",
-   "model_score": -0.369,
-   "best_soul": "针女",
-   "best_soul_score": -0.32,
-   "win_rate": 0.382,
-   "avg_damage": 99505,
-   "avg_heal": 120,
+   "model_score": -0.316,
+   "best_soul": "兵主部",
+   "best_soul_score": -0.25,
+   "win_rate": 0.415,
+   "avg_damage": 58840,
+   "avg_heal": 43,
    "fire_gen": 0.8,
+   "fire_cost": 4.1,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出"
+   ]
+  },
+  "河童": {
+   "rank": 220,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.322,
+   "best_soul": "轮入道",
+   "best_soul_score": -0.28,
+   "win_rate": 0.452,
+   "avg_damage": 90749,
+   "avg_heal": 161,
+   "fire_gen": 0.6,
+   "fire_cost": 5.9,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "拉条提速"
+   ]
+  },
+  "咲耶": {
+   "rank": 221,
+   "tier": "T4",
+   "position": "保护",
+   "model_score": -0.322,
+   "best_soul": "地藏像",
+   "best_soul_score": -0.29,
+   "win_rate": 0.311,
+   "avg_damage": 1521,
+   "avg_heal": 107,
+   "fire_gen": 0.8,
+   "fire_cost": 9.4,
+   "control": 0.0,
+   "shield": 2.6,
+   "tags": [
+    "高耗火",
+    "拉条提速"
+   ]
+  },
+  "巫蛊师": {
+   "rank": 222,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.327,
+   "best_soul": "兵主部",
+   "best_soul_score": -0.27,
+   "win_rate": 0.412,
+   "avg_damage": 67484,
+   "avg_heal": 52,
+   "fire_gen": 0.7,
    "fire_cost": 4.3,
    "control": 0.0,
    "shield": 0.0,
@@ -4319,323 +4410,427 @@
     "核心输出"
    ]
   },
-  "奕": {
-   "rank": 220,
+  "川猿": {
+   "rank": 223,
    "tier": "T4",
-   "position": "输出",
-   "model_score": -0.373,
-   "best_soul": "针女",
-   "best_soul_score": -0.29,
-   "win_rate": 0.443,
-   "avg_damage": 49010,
-   "avg_heal": 33,
-   "fire_gen": 0.8,
-   "fire_cost": 4.2,
-   "control": 0.0,
-   "shield": 0.0,
+   "position": "辅助",
+   "model_score": -0.331,
+   "best_soul": "蚌精",
+   "best_soul_score": -0.24,
+   "win_rate": 0.37,
+   "avg_damage": 22919,
+   "avg_heal": 7839,
+   "fire_gen": 1.6,
+   "fire_cost": 7.6,
+   "control": 1.0,
+   "shield": 9.1,
    "tags": [
-    "副输出"
-   ]
-  },
-  "二口女": {
-   "rank": 221,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.38,
-   "best_soul": "针女",
-   "best_soul_score": -0.26,
-   "win_rate": 0.399,
-   "avg_damage": 59777,
-   "avg_heal": 10,
-   "fire_gen": 0.7,
-   "fire_cost": 5.9,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "核心输出",
+    "高耗火",
+    "辅助治疗",
+    "护盾保护",
     "高频增益"
    ]
   },
-  "骨女": {
-   "rank": 222,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.401,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.27,
-   "win_rate": 0.44,
-   "avg_damage": 52082,
-   "avg_heal": 22653,
-   "fire_gen": 2.0,
-   "fire_cost": 7.0,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "辅助供火",
-    "高耗火",
-    "主力治疗",
-    "拉条提速"
-   ]
-  },
-  "人面树": {
-   "rank": 223,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.419,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.34,
-   "win_rate": 0.446,
-   "avg_damage": 47152,
-   "avg_heal": 13840,
-   "fire_gen": 0.6,
-   "fire_cost": 3.7,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出",
-    "辅助治疗"
-   ]
-  },
-  "桔梗": {
+  "蝎女": {
    "rank": 224,
    "tier": "T4",
-   "position": "输出",
-   "model_score": -0.424,
-   "best_soul": "青女房",
-   "best_soul_score": -0.32,
-   "win_rate": 0.419,
-   "avg_damage": 61625,
-   "avg_heal": 191,
-   "fire_gen": 0.8,
-   "fire_cost": 8.2,
-   "control": 0.0,
-   "shield": 4.6,
-   "tags": [
-    "核心输出",
-    "高耗火",
-    "护盾保护",
-    "拉条提速"
-   ]
-  },
-  "金鱼姬": {
-   "rank": 225,
-   "tier": "T4",
-   "position": "输出/保护",
-   "model_score": -0.428,
-   "best_soul": "涂佛",
-   "best_soul_score": -0.34,
-   "win_rate": 0.337,
-   "avg_damage": 6364,
-   "avg_heal": 14172,
-   "fire_gen": 0.7,
-   "fire_cost": 3.1,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "辅助治疗"
-   ]
-  },
-  "妖狐": {
-   "rank": 226,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.46,
+   "position": "辅助",
+   "model_score": -0.348,
    "best_soul": "伤魂鸟",
-   "best_soul_score": -0.37,
-   "win_rate": 0.423,
-   "avg_damage": 76627,
-   "avg_heal": 13605,
-   "fire_gen": 0.7,
+   "best_soul_score": -0.27,
+   "win_rate": 0.413,
+   "avg_damage": 25364,
+   "avg_heal": 14865,
+   "fire_gen": 1.6,
    "fire_cost": 5.3,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
-    "核心输出",
-    "辅助治疗"
+    "辅助治疗",
+    "高频增益"
    ]
   },
-  "跳跳弟弟": {
+  "丑时之女": {
+   "rank": 225,
+   "tier": "T4",
+   "position": "辅助",
+   "model_score": -0.348,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.26,
+   "win_rate": 0.411,
+   "avg_damage": 38349,
+   "avg_heal": 1,
+   "fire_gen": 1.3,
+   "fire_cost": 3.2,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "高频增益"
+   ]
+  },
+  "雪童子": {
+   "rank": 226,
+   "tier": "T4",
+   "position": "输出/控制",
+   "model_score": -0.349,
+   "best_soul": "雪幽魂",
+   "best_soul_score": -0.05,
+   "win_rate": 0.477,
+   "avg_damage": 56393,
+   "avg_heal": 191,
+   "fire_gen": 1.8,
+   "fire_cost": 5.2,
+   "control": 3.3,
+   "shield": 1.6,
+   "tags": [
+    "核心输出",
+    "主力控制"
+   ]
+  },
+  "食梦貘": {
    "rank": 227,
    "tier": "T4",
-   "position": "输出/保护",
-   "model_score": -0.462,
-   "best_soul": "薙魂",
-   "best_soul_score": -0.38,
-   "win_rate": 0.347,
-   "avg_damage": 64978,
-   "avg_heal": 15,
+   "position": "控制",
+   "model_score": -0.349,
+   "best_soul": "地藏像",
+   "best_soul_score": -0.23,
+   "win_rate": 0.4,
+   "avg_damage": 2136,
+   "avg_heal": 16470,
    "fire_gen": 0.8,
-   "fire_cost": 3.7,
+   "fire_cost": 9.3,
+   "control": 8.8,
+   "shield": 4.2,
+   "tags": [
+    "高耗火",
+    "辅助治疗",
+    "护盾保护",
+    "主力控制",
+    "拉条提速"
+   ]
+  },
+  "御馔津": {
+   "rank": 228,
+   "tier": "T4",
+   "position": "输出/辅助",
+   "model_score": -0.351,
+   "best_soul": "网切",
+   "best_soul_score": -0.24,
+   "win_rate": 0.48,
+   "avg_damage": 25484,
+   "avg_heal": 56,
+   "fire_gen": 0.7,
+   "fire_cost": 4.0,
+   "control": 3.9,
+   "shield": 0.0,
+   "tags": [
+    "主力控制",
+    "高频增益"
+   ]
+  },
+  "判官": {
+   "rank": 229,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.356,
+   "best_soul": "网切",
+   "best_soul_score": -0.27,
+   "win_rate": 0.393,
+   "avg_damage": 68306,
+   "avg_heal": 111,
+   "fire_gen": 0.7,
+   "fire_cost": 3.6,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
     "核心输出"
    ]
   },
-  "鬼灯": {
-   "rank": 228,
-   "tier": "T4",
-   "position": "辅助",
-   "model_score": -0.465,
-   "best_soul": "招财猫",
-   "best_soul_score": -0.38,
-   "win_rate": 0.393,
-   "avg_damage": 26912,
-   "avg_heal": 216,
-   "fire_gen": 1.4,
-   "fire_cost": 6.5,
-   "control": 2.8,
-   "shield": 0.0,
-   "tags": [
-    "高耗火",
-    "辅助控制"
-   ]
-  },
-  "猫掌柜": {
-   "rank": 229,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.47,
-   "best_soul": "针女",
-   "best_soul_score": -0.4,
-   "win_rate": 0.351,
-   "avg_damage": 49097,
-   "avg_heal": 137,
-   "fire_gen": 0.8,
-   "fire_cost": 5.3,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出"
-   ]
-  },
-  "妖刀姬": {
+  "盗人神": {
    "rank": 230,
    "tier": "T4",
+   "position": "控制",
+   "model_score": -0.356,
+   "best_soul": "魍魉之匣",
+   "best_soul_score": -0.26,
+   "win_rate": 0.422,
+   "avg_damage": 18910,
+   "avg_heal": 227,
+   "fire_gen": 5.9,
+   "fire_cost": 7.5,
+   "control": 1.0,
+   "shield": 0.1,
+   "tags": [
+    "主力供火"
+   ]
+  },
+  "九命猫": {
+   "rank": 231,
+   "tier": "T4",
    "position": "输出",
-   "model_score": -0.479,
+   "model_score": -0.36,
    "best_soul": "伤魂鸟",
-   "best_soul_score": -0.39,
-   "win_rate": 0.306,
-   "avg_damage": 34337,
-   "avg_heal": 22569,
-   "fire_gen": 0.9,
-   "fire_cost": 3.7,
+   "best_soul_score": -0.29,
+   "win_rate": 0.464,
+   "avg_damage": 52286,
+   "avg_heal": 16382,
+   "fire_gen": 0.7,
+   "fire_cost": 5.1,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
     "副输出",
-    "主力治疗"
+    "辅助治疗"
    ]
   },
-  "白狼": {
-   "rank": 231,
-   "tier": "T4",
-   "position": "输出",
-   "model_score": -0.496,
-   "best_soul": "破势",
-   "best_soul_score": -0.43,
-   "win_rate": 0.431,
-   "avg_damage": 44485,
-   "avg_heal": 36,
-   "fire_gen": 0.8,
-   "fire_cost": 3.8,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "副输出"
-   ]
-  },
-  "兔丸": {
+  "首无": {
    "rank": 232,
    "tier": "T4",
-   "position": "辅助",
-   "model_score": -0.505,
-   "best_soul": "招财猫",
-   "best_soul_score": -0.4,
-   "win_rate": 0.341,
-   "avg_damage": 3232,
-   "avg_heal": 25,
-   "fire_gen": 1.8,
-   "fire_cost": 3.6,
-   "control": 0.0,
-   "shield": 0.0,
-   "tags": [
-    "辅助供火",
-    "高频增益"
-   ]
-  },
-  "申屠子夜": {
-   "rank": 233,
-   "tier": "T4",
-   "position": "输出/控制",
-   "model_score": -0.54,
-   "best_soul": "伤魂鸟",
-   "best_soul_score": -0.41,
-   "win_rate": 0.345,
-   "avg_damage": 66430,
-   "avg_heal": 22674,
+   "position": "输出",
+   "model_score": -0.374,
+   "best_soul": "网切",
+   "best_soul_score": -0.29,
+   "win_rate": 0.463,
+   "avg_damage": 61889,
+   "avg_heal": 21207,
    "fire_gen": 0.7,
-   "fire_cost": 4.7,
-   "control": 0.6,
+   "fire_cost": 5.9,
+   "control": 0.0,
    "shield": 0.0,
    "tags": [
     "核心输出",
-    "主力治疗"
+    "主力治疗",
+    "拉条提速"
    ]
   },
-  "於菊虫": {
+  "狸猫": {
+   "rank": 233,
+   "tier": "T4",
+   "position": "控制",
+   "model_score": -0.38,
+   "best_soul": "木魅",
+   "best_soul_score": -0.3,
+   "win_rate": 0.418,
+   "avg_damage": 31733,
+   "avg_heal": 12485,
+   "fire_gen": 0.8,
+   "fire_cost": 3.8,
+   "control": 2.2,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "辅助治疗",
+    "辅助控制",
+    "拉条提速"
+   ]
+  },
+  "须佐之男": {
    "rank": 234,
    "tier": "T4",
    "position": "输出",
-   "model_score": -0.555,
-   "best_soul": "针女",
-   "best_soul_score": -0.52,
-   "win_rate": 0.368,
-   "avg_damage": 48260,
-   "avg_heal": 94,
+   "model_score": -0.382,
+   "best_soul": "狰",
+   "best_soul_score": -0.32,
+   "win_rate": 0.399,
+   "avg_damage": 71733,
+   "avg_heal": 128,
    "fire_gen": 0.7,
-   "fire_cost": 3.7,
+   "fire_cost": 6.5,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
-    "副输出"
+    "核心输出",
+    "高耗火"
    ]
   },
-  "蝎女": {
+  "青坊主": {
    "rank": 235,
    "tier": "T4",
-   "position": "辅助",
-   "model_score": -0.586,
+   "position": "输出/保护/辅助",
+   "model_score": -0.39,
    "best_soul": "伤魂鸟",
-   "best_soul_score": -0.42,
-   "win_rate": 0.379,
-   "avg_damage": 26221,
-   "avg_heal": 14177,
-   "fire_gen": 1.9,
-   "fire_cost": 6.0,
+   "best_soul_score": -0.32,
+   "win_rate": 0.388,
+   "avg_damage": 81306,
+   "avg_heal": 18812,
+   "fire_gen": 0.7,
+   "fire_cost": 5.6,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
-    "辅助供火",
-    "高耗火",
+    "核心输出",
     "辅助治疗",
     "高频增益"
    ]
   },
-  "奴良陆生": {
+  "阿香": {
    "rank": 236,
    "tier": "T4",
    "position": "输出",
-   "model_score": -0.59,
+   "model_score": -0.403,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.34,
+   "win_rate": 0.382,
+   "avg_damage": 27411,
+   "avg_heal": 54,
+   "fire_gen": 2.2,
+   "fire_cost": 6.1,
+   "control": 0.1,
+   "shield": 0.0,
+   "tags": [
+    "辅助供火",
+    "高耗火",
+    "反击/协战"
+   ]
+  },
+  "鬼灯": {
+   "rank": 237,
+   "tier": "T4",
+   "position": "辅助",
+   "model_score": -0.405,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.27,
+   "win_rate": 0.469,
+   "avg_damage": 25408,
+   "avg_heal": 331,
+   "fire_gen": 2.2,
+   "fire_cost": 7.2,
+   "control": 2.4,
+   "shield": 0.0,
+   "tags": [
+    "辅助供火",
+    "高耗火",
+    "辅助控制"
+   ]
+  },
+  "妖琴师": {
+   "rank": 238,
+   "tier": "T4",
+   "position": "辅助",
+   "model_score": -0.406,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.3,
+   "win_rate": 0.4,
+   "avg_damage": 23975,
+   "avg_heal": 166,
+   "fire_gen": 2.4,
+   "fire_cost": 8.4,
+   "control": 3.1,
+   "shield": 0.0,
+   "tags": [
+    "主力供火",
+    "高耗火",
+    "主力控制"
+   ]
+  },
+  "一反木绵": {
+   "rank": 239,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.411,
+   "best_soul": "针女",
+   "best_soul_score": -0.35,
+   "win_rate": 0.449,
+   "avg_damage": 46065,
+   "avg_heal": 385,
+   "fire_gen": 1.2,
+   "fire_cost": 4.1,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出"
+   ]
+  },
+  "管狐": {
+   "rank": 240,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.414,
+   "best_soul": "网切",
+   "best_soul_score": -0.35,
+   "win_rate": 0.449,
+   "avg_damage": 42015,
+   "avg_heal": 304,
+   "fire_gen": 0.6,
+   "fire_cost": 3.8,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "拉条提速"
+   ]
+  },
+  "凤凰火": {
+   "rank": 241,
+   "tier": "T4",
+   "position": "控制",
+   "model_score": -0.421,
+   "best_soul": "招财猫",
+   "best_soul_score": -0.33,
+   "win_rate": 0.46,
+   "avg_damage": 38773,
+   "avg_heal": 155,
+   "fire_gen": 1.9,
+   "fire_cost": 5.0,
+   "control": 2.8,
+   "shield": 0.0,
+   "tags": [
+    "副输出",
+    "主力供火",
+    "辅助控制"
+   ]
+  },
+  "二口女": {
+   "rank": 242,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.436,
+   "best_soul": "针女",
+   "best_soul_score": -0.34,
+   "win_rate": 0.388,
+   "avg_damage": 59728,
+   "avg_heal": 156,
+   "fire_gen": 0.8,
+   "fire_cost": 5.5,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "高频增益"
+   ]
+  },
+  "犬夜叉": {
+   "rank": 243,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.461,
+   "best_soul": "伤魂鸟",
+   "best_soul_score": -0.34,
+   "win_rate": 0.366,
+   "avg_damage": 58927,
+   "avg_heal": 11868,
+   "fire_gen": 0.7,
+   "fire_cost": 5.1,
+   "control": 0.0,
+   "shield": 0.0,
+   "tags": [
+    "核心输出",
+    "辅助治疗"
+   ]
+  },
+  "奴良陆生": {
+   "rank": 244,
+   "tier": "T4",
+   "position": "输出",
+   "model_score": -0.475,
    "best_soul": "狰",
-   "best_soul_score": -0.5,
-   "win_rate": 0.371,
-   "avg_damage": 47515,
-   "avg_heal": 372,
-   "fire_gen": 0.9,
-   "fire_cost": 4.2,
+   "best_soul_score": -0.41,
+   "win_rate": 0.456,
+   "avg_damage": 50353,
+   "avg_heal": 32,
+   "fire_gen": 0.7,
+   "fire_cost": 4.1,
    "control": 0.0,
    "shield": 0.0,
    "tags": [
@@ -4644,41 +4839,80 @@
    ]
   },
   "饿鬼": {
-   "rank": 237,
+   "rank": 245,
    "tier": "T4",
    "position": "输出/控制",
-   "model_score": -0.657,
-   "best_soul": "针女",
-   "best_soul_score": -0.59,
-   "win_rate": 0.381,
-   "avg_damage": 36901,
+   "model_score": -0.535,
+   "best_soul": "网切",
+   "best_soul_score": -0.48,
+   "win_rate": 0.409,
+   "avg_damage": 31482,
    "avg_heal": 0,
-   "fire_gen": 0.6,
-   "fire_cost": 4.2,
-   "control": 0.4,
-   "shield": 0.0,
+   "fire_gen": 0.7,
+   "fire_cost": 4.9,
+   "control": 0.6,
+   "shield": 0.1,
    "tags": [
     "副输出"
    ]
   },
-  "凤凰火": {
-   "rank": 238,
+  "跳跳弟弟": {
+   "rank": 246,
    "tier": "T4",
-   "position": "控制",
-   "model_score": -0.72,
-   "best_soul": "招财猫",
-   "best_soul_score": -0.55,
-   "win_rate": 0.352,
-   "avg_damage": 34862,
-   "avg_heal": 26,
-   "fire_gen": 2.5,
-   "fire_cost": 5.0,
-   "control": 2.7,
+   "position": "输出/保护",
+   "model_score": -0.548,
+   "best_soul": "蝠翼",
+   "best_soul_score": -0.44,
+   "win_rate": 0.387,
+   "avg_damage": 66183,
+   "avg_heal": 286,
+   "fire_gen": 0.7,
+   "fire_cost": 3.3,
+   "control": 0.0,
    "shield": 0.0,
    "tags": [
-    "副输出",
-    "主力供火",
-    "辅助控制"
+    "核心输出",
+    "推条压速"
+   ]
+  },
+  "垢尝": {
+   "rank": 247,
+   "tier": "T4",
+   "position": "辅助",
+   "model_score": -0.556,
+   "best_soul": "三味",
+   "best_soul_score": -0.46,
+   "win_rate": 0.331,
+   "avg_damage": 6842,
+   "avg_heal": 19,
+   "fire_gen": 0.6,
+   "fire_cost": 0.1,
+   "control": 0.1,
+   "shield": 0.0,
+   "tags": [
+    "低耗火/无火"
+   ]
+  },
+  "晴思日和坊": {
+   "rank": 171,
+   "tier": "T3",
+   "position": "保护",
+   "model_score": -0.146,
+   "best_soul": "珍珠",
+   "best_soul_score": -0.06,
+   "win_rate": 0.439,
+   "avg_damage": 3007,
+   "avg_heal": 123964,
+   "fire_gen": 0.5,
+   "fire_cost": 6.5,
+   "control": 0.0,
+   "shield": 18.5,
+   "tags": [
+    "高耗火",
+    "主力治疗",
+    "护盾保护",
+    "高频增益",
+    "拉条提速"
    ]
   }
  },
@@ -4701,20 +4935,9 @@
    "鬼金羊",
    "云间不见岳",
    "神无月",
-   "思金神"
-  ],
-  "pure_fire": [
-   "座敷童子",
-   "辉夜姬",
-   "追月神",
-   "薰",
-   "天井下",
-   "千姬",
-   "因幡辉夜姬",
-   "流光追月神",
-   "福悦座敷童子",
-   "神无月",
-   "思金神"
+   "思金神",
+   "毗沙门天",
+   "百羽凤凰火"
   ],
   "realm_conflict": [
    "辉夜姬",
@@ -4724,19 +4947,6 @@
    "月读",
    "鲸汐千姬",
    "祸津神"
-  ],
-  "fire_realm_clash": [
-   "辉夜姬",
-   "因幡辉夜姬",
-   "鲸汐千姬"
-  ],
-  "summon": [
-   "跳跳妹妹",
-   "丑时之女",
-   "惠比寿",
-   "千姬",
-   "猫川",
-   "雪御前"
   ],
   "tempo": [
    "孟婆",
@@ -4767,7 +4977,12 @@
    "福悦座敷童子",
    "晨辉惠比寿",
    "卑弥呼",
-   "灼华桃花妖"
+   "灼华桃花妖",
+   "毗沙门天",
+   "不相狐禅",
+   "洛天依",
+   "咲耶",
+   "大天狗·高天铁羽"
   ],
   "protection": [
    "桃花妖",
@@ -4803,215 +5018,244 @@
    "晨辉惠比寿",
    "祸津神",
    "夏目猫老师",
-   "情思日和坊",
+   "晴思日和坊",
    "云间不见岳",
    "梦引蝴蝶精",
    "梦山白藏主",
-   "灼华桃花妖"
+   "灼华桃花妖",
+   "不相狐禅",
+   "洛天依",
+   "言和"
+  ],
+  "pure_fire": [
+   "座敷童子",
+   "辉夜姬",
+   "追月神",
+   "薰",
+   "天井下",
+   "千姬",
+   "因幡辉夜姬",
+   "流光追月神",
+   "福悦座敷童子",
+   "神无月",
+   "思金神"
+  ],
+  "summon": [
+   "跳跳妹妹",
+   "丑时之女",
+   "惠比寿",
+   "千姬",
+   "猫川",
+   "雪御前"
+  ],
+  "fire_realm_clash": [
+   "辉夜姬",
+   "因幡辉夜姬",
+   "鲸汐千姬"
   ]
  },
  "synergy_pairs": [
   [
    "福悦座敷童子",
    "云间不见岳",
-   0.3639
+   0.3234
   ],
   [
-   "椒图",
-   "歌留多",
-   0.3505
-  ],
-  [
-   "化鲸",
-   "不见岳",
-   0.3018
-  ],
-  [
-   "骁浪荒川之主",
    "蚀月吸血姬",
-   0.2745
+   "百羽凤凰火",
+   0.2931
   ],
   [
-   "龙吟铃鹿御前",
-   "思金神",
-   0.2728
+   "神启荒",
+   "福悦座敷童子",
+   0.2649
   ],
   [
-   "茨木童子",
+   "洛天依",
+   "大天狗·高天铁羽",
+   0.2525
+  ],
+  [
+   "云间不见岳",
+   "百羽凤凰火",
+   0.2517
+  ],
+  [
+   "惠比寿",
+   "大岳丸",
+   0.2508
+  ],
+  [
    "神无月",
-   0.2541
-  ],
-  [
-   "心狩鬼女红叶",
-   "歌留多",
-   0.252
-  ],
-  [
-   "浮世青行灯",
-   "思金神",
-   0.2262
-  ],
-  [
-   "骁浪荒川之主",
-   "慧明灯",
-   0.222
-  ],
-  [
-   "炼狱茨木童子",
-   "思金神",
-   0.2166
-  ],
-  [
-   "青行灯",
-   "龙珏",
-   0.2162
-  ],
-  [
-   "饭笥",
-   "灼华桃花妖",
-   0.2159
+   "蚀月吸血姬",
+   0.2426
   ],
   [
    "追月神",
-   "天火命铃彦姬",
-   0.2154
+   "龙吟铃鹿御前",
+   0.239
   ],
   [
-   "流光追月神",
-   "天火命铃彦姬",
-   0.2152
+   "惠比寿",
+   "不相狐禅",
+   0.235
   ],
   [
-   "辉夜姬",
-   "夏目猫老师",
-   0.2146
+   "天井下",
+   "蚀月吸血姬",
+   0.2315
   ],
   [
-   "梦引蝴蝶精",
-   "思金神",
-   0.2131
+   "葛叶",
+   "言和",
+   0.2258
+  ],
+  [
+   "天井下",
+   "大天狗·高天铁羽",
+   0.2255
+  ],
+  [
+   "大岳丸",
+   "灼华桃花妖",
+   0.2241
+  ],
+  [
+   "神无月",
+   "洛天依",
+   0.2215
   ],
   [
    "茨木童子",
-   "薰",
-   0.2131
+   "因幡辉夜姬",
+   0.2193
   ],
   [
-   "晨辉惠比寿",
+   "大岳丸",
+   "流光追月神",
+   0.2172
+  ],
+  [
+   "不见岳",
+   "龙吟铃鹿御前",
+   0.2164
+  ],
+  [
    "时曜泷夜叉姬",
-   0.2128
-  ],
-  [
-   "薰",
-   "时曜泷夜叉姬",
-   0.2091
-  ],
-  [
-   "座敷童子",
-   "歌留多",
-   0.2087
-  ],
-  [
-   "化鲸",
-   "修罗鬼童丸",
-   0.2065
-  ],
-  [
-   "聆海金鱼姬",
-   "鬼金羊",
-   0.2053
-  ],
-  [
-   "山风",
-   "神无月",
-   0.2045
-  ],
-  [
-   "夜溟彼岸花",
-   "思金神",
-   0.2006
+   "百羽凤凰火",
+   0.2146
   ],
   [
    "匣中少女",
-   "天火命铃彦姬",
-   0.1988
+   "鬼童丸",
+   0.2138
+  ],
+  [
+   "心友犬神",
+   "洛天依",
+   0.212
+  ],
+  [
+   "大岳丸",
+   "言和",
+   0.2106
+  ],
+  [
+   "鬼切",
+   "鲸汐千姬",
+   0.2101
+  ],
+  [
+   "鲤鱼精",
+   "流光追月神",
+   0.2063
+  ],
+  [
+   "薰",
+   "蚀月吸血姬",
+   0.2041
+  ],
+  [
+   "龙吟铃鹿御前",
+   "蚀月吸血姬",
+   0.1968
   ]
  ],
  "conflict_pairs": [
   [
-   "流光追月神",
-   "鲸汐千姬",
-   -0.276
-  ],
-  [
-   "骁浪荒川之主",
+   "辉夜姬",
    "神无月",
-   -0.2432
-  ],
-  [
-   "因幡辉夜姬",
-   "鬼金羊",
-   -0.2373
-  ],
-  [
-   "追月神",
-   "薰",
-   -0.2339
-  ],
-  [
-   "追月神",
-   "因幡辉夜姬",
-   -0.2222
+   -0.3794
   ],
   [
    "辉夜姬",
-   "薰",
-   -0.217
+   "因幡辉夜姬",
+   -0.3718
   ],
   [
    "薰",
-   "铃彦姬",
-   -0.2096
+   "百羽凤凰火",
+   -0.365
   ],
   [
-   "莹草",
-   "匣中少女",
-   -0.2042
+   "因幡辉夜姬",
+   "不相狐禅",
+   -0.2631
   ],
   [
-   "不见岳",
-   "流光追月神",
-   -0.2026
+   "追月神",
+   "因幡辉夜姬",
+   -0.2561
   ],
   [
-   "茨木童子",
-   "葛叶",
-   -0.2006
+   "惠比寿",
+   "千姬",
+   -0.2477
   ],
   [
    "千姬",
    "猫川",
-   -0.1996
+   -0.238
   ],
   [
-   "龙吟铃鹿御前",
-   "灼华桃花妖",
-   -0.1951
-  ],
-  [
-   "不见岳",
-   "妖刀姬·绯夜猎刃",
-   -0.1951
-  ],
-  [
-   "匣中少女",
-   "灼华桃花妖",
-   -0.1949
+   "追月神",
+   "神无月",
+   -0.237
   ],
   [
    "辉夜姬",
-   "神无月",
-   -0.1923
+   "夏目猫老师",
+   -0.23
+  ],
+  [
+   "辉夜姬",
+   "追月神",
+   -0.2269
+  ],
+  [
+   "洛天依",
+   "言和",
+   -0.2249
+  ],
+  [
+   "不相狐禅",
+   "言和",
+   -0.2201
+  ],
+  [
+   "因幡辉夜姬",
+   "流光追月神",
+   -0.2122
+  ],
+  [
+   "匣中少女",
+   "蚀月吸血姬",
+   -0.2084
+  ],
+  [
+   "辉夜姬",
+   "天井下",
+   -0.2077
   ]
  ],
  "template_souls": {
@@ -7500,26 +7744,6 @@
    "best_template_score": 0.16,
    "worst_template_score": -0.05,
    "score_range": 0.21
-  },
-  "情思日和坊": {
-   "template_count": 4,
-   "soul_order": [
-    {
-     "soul": "珍珠",
-     "score": 0.13,
-     "win_rate": 0.42,
-     "samples": 606
-    },
-    {
-     "soul": "蚌精",
-     "score": -0.01,
-     "win_rate": 0.41,
-     "samples": 212
-    }
-   ],
-   "best_template_score": 0.22,
-   "worst_template_score": -0.07,
-   "score_range": 0.29
   },
   "般若": {
    "template_count": 12,
@@ -10956,6 +11180,26 @@
    "best_template_score": -0.55,
    "worst_template_score": -0.87,
    "score_range": 0.32
+  },
+  "晴思日和坊": {
+   "template_count": 4,
+   "soul_order": [
+    {
+     "soul": "珍珠",
+     "score": 0.13,
+     "win_rate": 0.42,
+     "samples": 606
+    },
+    {
+     "soul": "蚌精",
+     "score": -0.01,
+     "win_rate": 0.41,
+     "samples": 212
+    }
+   ],
+   "best_template_score": 0.22,
+   "worst_template_score": -0.07,
+   "score_range": 0.29
   }
  },
  "soul_taxonomy": {

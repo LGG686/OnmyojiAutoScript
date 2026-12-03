@@ -14,8 +14,12 @@ from tasks.DraftDuel.runtime.portrait_match import (
 
 class DraftDuelDeploymentMixin:
     DEPLOYMENT_DRAG_LIMIT = 3
+    # 黄十字贴在式神头像上，比手牌中段裁图（y=554）高约 30px，横向偏移约 ±8px。
+    CROSS_HEAD_MARGIN = 8
+    CROSS_HEAD_HEIGHT = 100
     C_DEPLOYMENT_CLEAR_DRAG = RuleClick(roi_front=(555, 145, 55, 30),
                                        roi_back=(555, 145, 55, 30), name='draft_clear_floating_card')
+
 
     def _locate_deployment_portrait(self, head, *, scale=HAND_PORTRAIT_SCALE):
         """先以0.8阈值定位手牌，未命中时以0.7补测。"""
@@ -264,20 +268,14 @@ class DraftDuelDeploymentMixin:
         self._draft_deployment_state = None
         self._save_draft_checkpoint('battle')
 
-    def _selected_deployment_card(self, areas):
-        """The yellow cross selects the nearest anchored hand rectangle."""
-        if len(areas) != 5 or not self.appear(self.I_HAND_SELECTED_CROSS):
-            return None
+    def _cross_on_card(self, area):
+        """黄十字画在式神头像上（手牌中段上方约 30px），按横向归属判断是哪张牌。"""
+        if not self.appear(self.I_HAND_SELECTED_CROSS):
+            return False
         x, y = self.I_HAND_SELECTED_CROSS.front_center()
-        def distance(area):
-            ax, ay, w, h = area
-            dx = max(ax-x, 0, x-(ax+w))
-            dy = max(ay-y, 0, y-(ay+h))
-            return dx*dx + dy*dy
-        order = sorted(range(5), key=lambda i: distance(areas[i]))
-        if distance(areas[order[0]]) == distance(areas[order[1]]):
-            return None
-        return order[0]
+        ax, ay, w, h = area
+        return (ax - self.CROSS_HEAD_MARGIN <= x <= ax + w + self.CROSS_HEAD_MARGIN
+                and ay - self.CROSS_HEAD_HEIGHT <= y <= ay + h)
 
     def _set_theoretical_deployment(self, lineup, slots):
         self._draft_theoretical_lineup = tuple(lineup)
@@ -320,7 +318,15 @@ class DraftDuelDeploymentMixin:
             if not self._sync_draft_state(require_small_game=True):
                 time.sleep(.3)
                 continue
-            self._update_deployment_clock()
+            countdown = self._update_deployment_clock()
+            if not self._capture_deployment_hand_templates(countdown=countdown):
+                state['template_waits'] = state.get('template_waits', 0) + 1
+                if state['template_waits'] < 15:
+                    self._log_deployment_wait('等待上阵倒计时减少至少1秒后采集五张手牌中段')
+                    time.sleep(.3)
+                    continue
+                if state['template_waits'] == 15:
+                    logger.warning('DraftDuel hand templates unavailable; fall back to anchored hand slots')
             pending = state['pending']
             if pending and pending['clicked']:
                 if (self.appear(self.I_SELECT_ENSURE_READY) or
@@ -371,52 +377,71 @@ class DraftDuelDeploymentMixin:
                     return False
             index = state['completed']
             name = state['lineup'][index]
-            target = self.draft_selected.index(name)
+            slot = state['slots'][index]
             if pending is None:
                 pending = state['pending'] = dict(index=index, name=name, epoch=self._draft_deploy_epoch,
                     clicked=False, locked=False, preview=name, preview_stable=2, stable=0,
                     last_drag=None, drag_attempts=0, cleared_after_drag=False)
-            cards = self.runframe(self.F_HAND_CARD)
-            areas = self.F_HAND_CARD.matched_ranges if cards and len(cards) == 5 else ()
-            selected = self._selected_deployment_card(areas) if areas else None
+            head = next((image for card_name, image in self.draft_hand_templates if card_name == name), None)
+            located = self._locate_deployment_portrait(head, scale=1.0) if head is not None else None
+            if located is None and not self.draft_hand_templates:
+                cards = self.runframe(self.F_HAND_CARD)
+                areas = self.F_HAND_CARD.matched_ranges if cards and len(cards) == 5 else ()
+                if areas and name in self.draft_selected:
+                    located = (areas[self.draft_selected.index(name)], 0.0)
             last_drag = pending.get('last_drag')
             attempts = pending.get('drag_attempts', int(last_drag is not None))
-            if selected == target:
+            # 黄十字挂在被选中的那张手牌的头像上，牌移位时十字一起移位，
+            # 所以每轮都用刚定位到的真实位置比对，不用拖拽时的旧坐标。
+            cross_selects = located is not None and self._cross_on_card(located[0])
+            if cross_selects:
                 if self.appear(self.I_SELECT_ENSURE):
                     pending['clicked'] = bool(self.appear_then_click(self.I_SELECT_ENSURE, interval=1))
-                    logger.info(f'DraftDuel yellow cross selects hand {target+1} ({name}); confirm={pending["clicked"]}')
+                    logger.info(f'DraftDuel yellow cross on {name}: '
+                                f'hand={located[0]}, attempt={attempts}; '
+                                f'confirm={pending["clicked"]}')
                     self._save_draft_checkpoint('fight')
             elif last_drag is not None and not pending.get('cleared_after_drag'):
-                if time.time() - last_drag >= 2 and self.appear(self.I_SELECT_ENSURE):
+                if (time.time() - last_drag >= 2 and self.appear(self.I_SELECT_ENSURE)
+                        and self.appear(self.I_HAND_SELECTED_CROSS)):
                     self.click(self.C_DEPLOYMENT_CLEAR_DRAG)
                     pending['cleared_after_drag'] = True
                     logger.info(f'DraftDuel drag {attempts}/{self.DEPLOYMENT_DRAG_LIMIT} for {name}: '
-                                f'cross={selected}; clear floating card and refresh hand')
+                                f'hand={located[0] if located else None}; '
+                                'clear floating card and refresh hand')
                     self._save_draft_checkpoint('fight')
             elif attempts >= self.DEPLOYMENT_DRAG_LIMIT:
                 if self.appear(self.I_SELECT_ENSURE):
-                    fallback = self.draft_selected[selected] if selected is not None else name
-                    if selected is not None:
+                    portraits = self.runframe(self.F_FIGHT_SHIKIGAMI)
+                    actual = None
+                    if portraits and len(portraits) == 6:
+                        actual, _ = self._recognize_deployment_portrait(portraits[slot])
+                    fallback = actual or name
+                    if actual and actual != name:
                         if not hasattr(self, '_draft_deployment_overrides'):
                             self._draft_deployment_overrides = {}
                         self._draft_deployment_overrides[str(index)] = fallback
                     pending['fallback_name'] = fallback
                     pending['clicked'] = bool(self.appear_then_click(self.I_SELECT_ENSURE, interval=1))
                     logger.warning(f'DraftDuel drag limit reached for {name}; '
-                                   f'cross={selected}, fielded record={fallback}, '
+                                   f'preview={actual}, fielded record={fallback}, '
                                    f'confirmed={pending["clicked"]}')
                     self._save_draft_checkpoint('fight')
-            elif areas and attempts < self.DEPLOYMENT_DRAG_LIMIT and self.appear(self.I_SELECT_ENSURE):
+            elif located is not None and attempts < self.DEPLOYMENT_DRAG_LIMIT and self.appear(self.I_SELECT_ENSURE):
                 destinations = self.runframe(self.F_FIGHT_SHIKIGAMI_SET)
                 if destinations and len(destinations) == 6:
                     center = lambda a: (int(a[0]+a[2]/2), int(a[1]+a[3]/2))
-                    self.device.press_and_drag(center(areas[target]),
-                        center(destinations[state['slots'][index]]), hold_duration=.28 if attempts else .2,
+                    self.device.press_and_drag(center(located[0]),
+                        center(destinations[slot]), hold_duration=.28 if attempts else .2,
                         swipe_duration=.65 if attempts else .45, name=f'DraftDuel_deploy_{name}', curve='hook')
+                    logger.info(f'DraftDuel hand card located for {name}: hand={located[0]}, '
+                                f'score={located[1]:.3f}, attempt={attempts + 1}')
                     pending['last_drag'] = time.time()
                     pending['drag_attempts'] = attempts + 1
                     pending['cleared_after_drag'] = False
                     self._save_draft_checkpoint('fight')
+            else:
+                self._log_deployment_wait(f'目标={name}，手牌区未定位到该卡')
             time.sleep(.3)
         logger.warning('DraftDuel yellow-cross deployment timed out')
         return False
