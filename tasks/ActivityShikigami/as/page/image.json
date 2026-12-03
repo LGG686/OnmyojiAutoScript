@@ -22,8 +22,8 @@
   {
     "itemName": "check_battle_main",
     "imageName": "as_check_battle_main.png",
-    "roiFront": "151,18,141,41",
-    "roiBack": "141,0,192,69",
+    "roiFront": "296,283,33,78",
+    "roiBack": "196,126,261,391",
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",

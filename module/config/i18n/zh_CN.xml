@@ -433,7 +433,10 @@ window_background >>> DroidCast_raw >  ADB_nc >> DroidCast > uiautomator2 ~= ADB
 建议执行时间设置成一个小时足够长，此时基于次数来判定设置为100次</translation></message>
 	<message><source>GeneralClimb</source><translation>通用爬塔</translation></message>
 	<message><source>GeneralConfig</source><translation>通用设置</translation></message>
-	<message><source>Activity Task Sequence</source><translation>任务启用顺序</translation></message>
+	<message><source>Activity Task Sequence</source><translation>活动启用</translation></message>
+	<message><source>activity_task_sequence_help</source><translation>勾选要执行的活动，按勾选先后执行；次数为0的活动会自动跳过。</translation></message>
+	<message><source>Climb Task Sequence</source><translation>爬塔启用</translation></message>
+	<message><source>climb_task_sequence_help</source><translation>勾选爬塔要跑的分支，按勾选先后执行；对应次数为0的分支会自动跳过。</translation></message>
 	<message><source>Run Config</source><translation>运行设置</translation></message>
 	<message><source>Throw Limit</source><translation>骰子投掷次数限制</translation></message>
 	<message><source>Active Souls Clean</source><translation>运行结束后清理御魂</translation></message>

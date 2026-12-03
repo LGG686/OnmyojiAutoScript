@@ -49,6 +49,9 @@ class NormalClimbAct:
             page_pass,
             ActivityShikigamiAssets.I_TO_BATTLE_CLIMB,
             key='climb_main->climb_pass',
+            # 从爬塔主页回门票页时，入口可能先被「获得奖励」全屏层挡住；
+            # 点入口失败后先清掉该弹层，下一轮重试再点入口。
+            on_enter_failure=(pages.handle_activity_reward,),
         )
         # 本期停用边与钩子统一收在文件末尾的「Climb disabled transitions」区块。
 
@@ -60,13 +63,36 @@ class NormalClimbAct:
     def run_climb(self):
         logger.hr('Start activity: Climb', 1)
         self.setup_climb_pages()
+        pass_ran = False
         for action_type in self.conf.general_config.climb_sequence_v:
             if self.time_limit_reached():
                 return
             if action_type in ('pass_easy', 'pass_hard'):
-                self._run_climb_type('pass', pass_mode=action_type[5:])
+                # 本期门票爬塔只有一档，简单/困难统一按简单执行，只跑一次。
+                if pass_ran:
+                    continue
+                pass_ran = True
+                self._run_pass_single_mode()
             else:
                 self._run_climb_type(action_type)
+
+    def _run_pass_single_mode(self):
+        """本期门票爬塔不区分普通/困难，统一按简单档执行。
+
+        说明（本期活动布局）：
+        - 门票页没有简单/困难切换，不再执行难度点击与难度确认；
+        - 单场只消耗 1 张门票，御魂沿用 pass 预设；
+        - 次数取 pass_limit 的第一个数字（简单次数）；只填了困难次数时提示改填简单次数。
+        """
+        limit = self.conf.general_config.pass_limit_for('easy')
+        if limit <= 0:
+            logger.info(
+                'Skip pass: this activity has no difficulty switch, so pass runs '
+                'as easy only; fill the first number of pass_limit (easy limit)'
+            )
+            return
+        self.pass_single_mode = True
+        self._run_climb_type('pass', pass_mode='easy')
 
     def _run_climb_type(self, action_type: str, pass_mode: str = None):
         if action_type == 'pass':
@@ -113,7 +139,7 @@ class NormalClimbAct:
         self.current_pass_mode = pass_mode
         destination = getattr(pages, f'page_climb_{action_type}')
         self.goto_page(destination)
-        if pass_mode is not None:
+        if pass_mode is not None and not self.pass_single_mode:
             self._sync_pass_difficulty(pass_mode)
         self._sync_climb_team_lock(action_type)
 
@@ -233,7 +259,8 @@ class NormalClimbAct:
             return_page=destination,
             exit_records=True,
         )
-        if action_type == 'pass' and self.current_pass_mode is not None:
+        if action_type == 'pass' and self.current_pass_mode is not None \
+                and not self.pass_single_mode:
             # 首次切换御魂返回后重新确认难度，避免页面往返重置选择。
             self._sync_pass_difficulty(self.current_pass_mode)
         entered = self._enter_climb_battle(action_type)
@@ -355,7 +382,11 @@ class NormalClimbAct:
         self.penta_pass_active = self.appear(enabled_rule)
 
     def _sync_pass_difficulty(self, mode: str) -> None:
-        """点击并确认门票简单/困难分支，失败三次后报错。"""
+        """点击并确认门票简单/困难分支，失败三次后报错。
+
+        注意：本期活动门票页没有难度切换，单档模式下不会调用本方法；
+        仅当活动恢复简单/困难双档时才使用，调用方需先确认 pass_single_mode 为 False。
+        """
         if mode == 'hard':
             target_rule = self.I_CHECK_CLIMB_HARD
             click_rule = self.C_CL_SELECT_HARD
@@ -481,12 +512,14 @@ class NormalClimbAct:
             if click_times >= max_times:
                 logger.warning(f'{action_type} cannot enter battle, click reach max times')
                 raise ActivityResourceNotEnough
-            if self.appear_then_click(self.I_UI_BACK_RED, interval=2):
+            if action_type == 'boss' and self.appear_then_click(self.I_UI_BACK_RED, interval=2):
                 # boss 打出超过历史最高伤害时会弹出提示浮层，关掉继续挑战；
-                # 连续 3 轮仍未进入战斗才按资源耗尽处理
+                # 连续 3 轮仍未进入战斗才按资源耗尽处理。
+                # 其它分支不点这个按钮：门票/体力/百体页面上同样有红色关闭按钮，
+                # 误点会把当前页面直接关掉（日志里点完就回不到挑战按钮）。
                 self.device.click_record_clear()
                 miss_times += 1
-                logger.info(f'Close unexpected dialog, retry {action_type} fire')
+                logger.info(f'Close unexpected boss dialog, retry {action_type} fire')
                 if miss_times >= self.MAX_FIRE_MISS:
                     logger.warning(f'{action_type} dialog keeps appearing, treat as resource exhausted')
                     raise ActivityResourceNotEnough

@@ -4,6 +4,7 @@
 from datetime import time, timedelta
 from enum import Enum
 import re
+from typing import ClassVar
 
 from pydantic import BaseModel, Field, model_validator, validator
 
@@ -12,6 +13,7 @@ from module.config.multi_select import normalize_multi_select
 from tasks.Component.GeneralBattle.config_general_battle import GeneralBattleConfig
 from tasks.Component.config_base import ConfigBase, Time
 from tasks.Component.config_scheduler import Scheduler
+from tasks.Component.config_settings_layout import SettingsLayoutConfig, settings_section
 
 
 class ActivityTask(str, Enum):
@@ -58,6 +60,37 @@ ACTIVITY_NAME_ALIASES = {
 CLIMB_TYPES = ('pass', 'ap', 'ap100')
 BATTLE_TYPES = ('rich_man', *CLIMB_TYPES, 'pass_hard', 'boss', 'fakegod')
 
+# 战斗配置与切换御魂共用一套变体顺序：先按活动玩法排，再把爬塔的四个分支拆开。
+BATTLE_PANEL_VARIANTS = (
+    ('exp_encounter', '探索遭遇'),
+    ('rich_man', '大富翁'),
+    ('pass', '爬塔·简单'),
+    ('pass_hard', '爬塔·困难'),
+    ('ap', '爬塔·体力'),
+    ('ap100', '百体'),
+    ('boss', '首领boss'),
+    ('fakegod', '伪神'),
+)
+
+
+def switch_soul_variant(key: str, label: str) -> dict:
+    """切换御魂的单个变体：只暴露该玩法的启用、分组与 OCR 预设名。"""
+    fields = [f'enable_switch_{key}', f'{key}_group_team', f'enable_switch_{key}_by_name', f'{key}_group_team_name']
+    return {
+        'id': key,
+        'label': label,
+        'groups': [{
+            'name': 'switch_soul_config',
+            'fields': fields,
+            'labels': {
+                f'enable_switch_{key}': '启用',
+                f'{key}_group_team': '御魂装配分组设置',
+                f'enable_switch_{key}_by_name': '通过OCR来切换御魂预设',
+                f'{key}_group_team_name': '分组名、预设名',
+            },
+        }],
+    }
+
 
 class GeneralConfig(ConfigBase):
     task_sequence: list[ActivityTask] = Field(
@@ -78,6 +111,7 @@ class GeneralConfig(ConfigBase):
             ClimbTask.AP100,
         ],
         title='Climb Task Sequence',
+        description='climb_task_sequence_help',
     )
     throw_limit: int = Field(default=0, title='Throw Limit', ge=0)
     ap_limit: int = Field(default=0, title='Ap Limit', ge=0)
@@ -354,7 +388,24 @@ class SwitchSoulConfig(BaseModel):
 
 
 class ActivityShikigami(ConfigBase):
-    # OASX 按字段顺序排版：任务调度、通用设置、切换御魂、六种战斗配置。
+    # 配置面板由后端下发：任务调度、通用设置、切换御魂、战斗配置，后两块按玩法切变体。
+    settings_layout_config: SettingsLayoutConfig = Field(default_factory=SettingsLayoutConfig)
+    settings_layout: ClassVar[list[dict]] = [
+        settings_section('scheduler', '任务调度', groups=[{'name': 'scheduler'}]),
+        settings_section('general_config', '通用设置', groups=[{'name': 'general_config'}]),
+        settings_section(
+            'switch_soul_config', '执行任务前切换御魂',
+            variants=[switch_soul_variant(key, label) for key, label in BATTLE_PANEL_VARIANTS],
+        ),
+        settings_section(
+            'battle_config', '战斗配置',
+            variants=[
+                {'id': key, 'label': label, 'groups': [{'name': f'{key}_battle_conf'}]}
+                for key, label in BATTLE_PANEL_VARIANTS
+            ],
+        ),
+    ]
+
     scheduler: Scheduler = Field(default_factory=Scheduler)
     general_config: GeneralConfig = Field(default_factory=GeneralConfig)
     switch_soul_config: SwitchSoulConfig = Field(default_factory=SwitchSoulConfig)

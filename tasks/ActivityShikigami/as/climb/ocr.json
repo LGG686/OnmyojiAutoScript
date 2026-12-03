@@ -1,8 +1,8 @@
 [
   {
     "itemName": "remain_pass",
-    "roiFront": "1124,24,88,31",
-    "roiBack": "1124,24,88,31",
+    "roiFront": "1141,13,85,38",
+    "roiBack": "1141,13,85,38",
     "mode": "Digit",
     "method": "Default",
     "keyword": "",
@@ -37,8 +37,8 @@
   },
   {
     "itemName": "remain_ap_pass",
-    "roiFront": "1133,13,93,34",
-    "roiBack": "1133,13,93,34",
+    "roiFront": "759,13,93,34",
+    "roiBack": "759,13,93,34",
     "mode": "Digit",
     "method": "Default",
     "keyword": "",

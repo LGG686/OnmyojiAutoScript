@@ -54,6 +54,8 @@ class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigami
         self.penta_pass_active = False
         self.pass_action_count = {'easy': 0, 'hard': 0}
         self.current_pass_mode = None
+        # 门票页是否只有一档难度（本期活动为单档，简单/困难统一按简单处理）。
+        self.pass_single_mode = False
         self.switched_soul = {name: False for name in BATTLE_TYPES}
         self.current_action_type = ''
         self.activity_time_reached = False
@@ -70,6 +72,10 @@ class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigami
 
     def before_run(self):
         self.C_SAFE_RANDOM_CLICK_AREA_ACT.reset_click_focuses()
+        # 活动页偶发「点击任意处」类奖励浮层（如回门票页前弹出的获得奖励提示），
+        # 不在全局关闭动作清单里，补一个只针对该类浮层的兜底关闭动作。
+        if self._click_unknown_overlay not in self.navigator.local_unknown_closers:
+            self.navigator.add_unknown_closer(self._click_unknown_overlay)
         pages.page_battle_result = self.navigator.resolve_page(pages.page_battle_result)
         pages.page_battle_result.recognizer = pages.any_of(
             pages.all_of(
@@ -79,6 +85,22 @@ class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigami
             ),
             pages.page_battle_result.recognizer,
         )
+
+    def _click_unknown_overlay(self) -> bool:
+        """未知页兜底：只在明确是「点击任意处」奖励类浮层时才动手。
+
+        不做无条件的「点安全区」：导航的未知页关闭只要动作返回 True 就会重置
+        进度计时，无条件点击会把卡住的页面变成无限重试，永远轮不到确认/返回动作。
+        """
+        if self.appear(self.I_UI_REWARD):
+            logger.info('Clear reward overlay on unknown activity page')
+            self.click(self.C_UI_REWARD, interval=1.5)
+            return True
+        if self.appear(self.I_ACTIVITY_SIGNIN_CLOSE):
+            logger.info('Close sign-in overlay on unknown activity page')
+            self.appear_then_click(self.I_ACTIVITY_SIGNIN_CLOSE, interval=1.5)
+            return True
+        return False
 
     def _fire_template(self, action_type: str):
         """返回爬塔挑战按钮规则。
