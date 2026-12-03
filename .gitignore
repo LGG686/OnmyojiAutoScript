@@ -275,3 +275,5 @@ oas.bat
 
 # Per-instance FrogBoss prediction and result history
 data/frog_oas/
+
+.workbuddy
