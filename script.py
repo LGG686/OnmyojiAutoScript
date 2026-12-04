@@ -32,7 +32,7 @@ from module.config.config_model import ConfigModel
 from module.config.instance_guard import InstanceGuard
 from module.config.anti_ban import AntiBanGuard
 from module.device.device import Device
-from module.device.env import IS_WINDOWS
+from module.device.env import IS_MACINTOSH, IS_WINDOWS
 from module.base.utils import load_module
 from module.base.decorator import del_cached_property
 from module.logger import logger
@@ -511,6 +511,10 @@ class Script:
             self.run("Restart")
             return True
 
+        if IS_MACINTOSH and not self.device.app_is_running():
+            logger.info("Game is not running before goto_main wait, run `Restart` first")
+            self.run("Restart")
+
         logger.info("Goto main page during wait")
         self.run("GotoMain")
         self.device.release_during_wait()
@@ -696,9 +700,9 @@ class Script:
             # 注意：不能只靠 task_call('Restart') 排队，因为 get_next_task 按 next_run 取最早
             # 到期的任务，Exploration 等的 next_run 是 2023 永远更优先，Restart 永远排不上去，
             # 所以这里直接把 task 改写成 Restart 并落进下方 Run 分支执行。
-            if task != 'Restart' and getattr(self.device, 'is_desktop', False) \
+            if task != 'Restart' and (getattr(self.device, 'is_desktop', False) or IS_MACINTOSH) \
                     and not self.device.app_is_running():
-                logger.info('Desktop client not logged in, run `Restart` to login first')
+                logger.info('Game client not running, run `Restart` to launch and login first')
                 task = 'Restart'
                 self.is_first_task = False
 

@@ -112,6 +112,9 @@ class EmulatorInstanceBase:
         res = re.search(r'YXArkNights-12.0-(\d+)', self.name)
         if res:
             return int(res.group(1))
+        res = re.search(r'MuMuPlayerMac-(\d+)', self.name)
+        if res:
+            return int(res.group(1))
 
         return None
 
@@ -150,7 +153,8 @@ class EmulatorBase:
     MuMuPlayer = 'MuMuPlayer'
     MuMuPlayerX = 'MuMuPlayerX'
     MuMuPlayer12 = 'MuMuPlayer12'
-    MuMuPlayerFamily = [MuMuPlayer, MuMuPlayerX, MuMuPlayer12]
+    MuMuPlayerMac = 'MuMuPlayerMac'
+    MuMuPlayerFamily = [MuMuPlayer, MuMuPlayerX, MuMuPlayer12, MuMuPlayerMac]
     MEmuPlayer = 'MEmuPlayer'
 
     @classmethod

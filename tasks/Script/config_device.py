@@ -10,6 +10,7 @@ from module.logger import logger
 class PackageName(str, Enum):
     AUTO = 'auto'
     NETEASE_ONMYOJI = 'com.netease.onmyoji.wyzymnqsd_cps'  # 网易自家的阴阳师
+    NETEASE_MUMU_MAC = 'com.netease.onmyoji.mumumnqmacos_cps'  # MuMu模拟器macOS版阴阳师
     NETEASE_MI = 'com.netease.onmyoji.mi'  # 小米
     NETEASE = 'com.netease.onmyoji'
     NETEASE_HUAWEI = 'com.netease.onmyoji.huawei'
@@ -47,6 +48,7 @@ class EmulatorInfoType(str, Enum):
     MuMuPlayer = 'MuMuPlayer'
     MuMuPlayerX = 'MuMuPlayerX'
     MuMuPlayer12 = 'MuMuPlayer12'
+    MuMuPlayerMac = 'MuMuPlayerMac'
     MEmuPlayer = 'MEmuPlayer'
 
 class Device(BaseModel):

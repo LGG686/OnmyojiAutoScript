@@ -1,6 +1,7 @@
 # This Python file uses the following encoding: utf-8
 # copy from alas https://github.com/LmeSzinc/AzurLaneAutoScript
 import copy
+import sys
 from typing import Optional, Union
 
 from deploy.logger import logger
@@ -141,7 +142,7 @@ class DeployConfig(ConfigModel):
         """
         command = command.replace(r"\\", "/").replace("\\", "/").replace('"', '"')
         if not output:
-            command = command + ' >nul 2>nul'
+            command = command + (' >nul 2>nul' if sys.platform == 'win32' else ' >/dev/null 2>&1')
         logger.info(command)
         error_code = os.system(command)
         if error_code:

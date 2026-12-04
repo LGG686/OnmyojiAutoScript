@@ -450,6 +450,9 @@ class ScriptTask(BaseTask):
         frida_exe = os.path.join(python_dir, 'Scripts', 'frida.exe')
         if os.path.exists(frida_exe):
             return frida_exe
+        frida_bin = os.path.join(python_dir, 'frida')
+        if os.path.exists(frida_bin):
+            return frida_bin
         # 回退：依赖 PATH
         return 'frida'
 

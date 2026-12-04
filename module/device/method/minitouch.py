@@ -16,6 +16,7 @@ from module.base.decorator import Config, cached_property, del_cached_property
 from module.base.timer import Timer
 from module.base.utils import random_rectangle_point
 from module.device.connection import Connection
+from module.device.env import IS_MACINTOSH
 from module.device.method.utils import RETRY_TRIES, retry_sleep, handle_adb_error
 from module.exception import RequestHumanTakeover, ScriptError
 from module.logger import logger
@@ -360,6 +361,22 @@ def retry(func):
             # MinitouchNotInstalledError: Received empty data from minitouch
             except MinitouchNotInstalledError as e:
                 logger.error(e)
+                if IS_MACINTOSH and _ >= 1 and getattr(self, 'sdk_ver', 0) >= 29:
+                    fallback_map = {
+                        'click_minitouch': 'click_uiautomator2',
+                        'long_click_minitouch': 'long_click_uiautomator2',
+                        'swipe_minitouch': 'swipe_uiautomator2',
+                        'drag_minitouch': 'drag_uiautomator2',
+                    }
+                    fallback_name = fallback_map.get(func.__name__)
+                    if fallback_name and hasattr(self, fallback_name):
+                        logger.warning(
+                            'minitouch is unavailable on macOS Android 10+ emulator, '
+                            'falling back control_method to uiautomator2'
+                        )
+                        if hasattr(self, 'config'):
+                            self.config.script.device.control_method = 'uiautomator2'
+                        return getattr(self, fallback_name)(*args, **kwargs)
 
                 def init():
                     self.install_uiautomator2()
