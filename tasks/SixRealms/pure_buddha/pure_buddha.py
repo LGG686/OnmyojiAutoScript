@@ -37,12 +37,27 @@ class PureBuddha(BasePureBuddha):
             pages.page_sr_open_store: lambda: self.goto_page(pages.page_pb_main),
         }
 
+    def _detect_pb_page(self, in_realm: bool):
+        """局内仅检测净佛刹及战斗结算页，避免切图动画误认庭院或探索。"""
+        if not in_realm:
+            return self.get_current_page()
+        return self.detect_page_in(
+            "pure_buddha",
+            pages.page_battle_prepare,
+            pages.page_battle,
+            pages.page_battle_result,
+            pages.page_reward,
+            pages.page_sr_open_store,
+            include_global=False,
+        )
+
     def run(self):
         self.before_run()
         logger.hr('Pure Buddha', 1)
+        in_realm = False
         while True:
             self.screenshot()
-            current_page = self.get_current_page()
+            current_page = self._detect_pb_page(in_realm)
             if current_page is None:
                 time.sleep(0.5)
                 continue
@@ -50,6 +65,8 @@ class PureBuddha(BasePureBuddha):
             if handle is None:
                 self.goto_page(pages.page_pure_buddha_realm)
                 continue
+            if current_page != pages.page_pure_buddha_realm:
+                in_realm = True
             try:
                 handle()
             except TaskEnd:
