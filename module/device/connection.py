@@ -784,9 +784,17 @@ class Connection(ConnectionAttr):
         # if self.config.Emulator_Serial == 'auto':
             if IS_MACINTOSH:
                 mac_instances = getattr(self, 'all_emulator_instances', [])
-                if available.count == 0 and len(mac_instances) == 1:
-                    self.serial = mac_instances[0].serial
-                    logger.info(f'Auto device detection selected single macOS emulator instance: {self.serial}')
+                saved_name = (getattr(self.config.script.device, 'emulatorinfo_name', '') or '').strip()
+                matched_inst = (
+                    next((inst for inst in mac_instances if inst.name == saved_name), None)
+                    if saved_name else None
+                )
+                if matched_inst is not None:
+                    self.serial = matched_inst.serial
+                    logger.info(
+                        f'Auto device detection selected configured macOS emulator '
+                        f'{matched_inst.name}: {self.serial}'
+                    )
                     del_cached_property(self, 'adb')
                 elif available.count == 1:
                     logger.info('Auto device detection found only one device, using it')
@@ -801,12 +809,38 @@ class Connection(ConnectionAttr):
                         del_cached_property(self, 'adb')
                     else:
                         logger.critical('Multiple devices found, auto device detection cannot decide which to choose, '
-                                        'please copy one of the available devices listed above to Alas.Emulator.Serial')
+                                        'please set EmulatorInfoName (e.g. MuMuPlayerMac-0) or an exact Serial')
                         raise RequestHumanTakeover
                 else:
-                    logger.critical('No available device found, auto device detection cannot work, '
-                                    'please set an exact serial in Alas.Emulator.Serial instead of using "auto"')
-                    raise RequestHumanTakeover
+                    is_vm_running = getattr(self, '_is_emulator_vm_running', None)
+                    running_insts = [
+                        inst for inst in mac_instances
+                        if callable(is_vm_running)
+                        and inst.MuMuPlayer12_id is not None
+                        and is_vm_running(inst.MuMuPlayer12_id)
+                    ]
+                    if len(running_insts) == 1:
+                        self.serial = running_insts[0].serial
+                        logger.info(
+                            f'Auto device detection selected running macOS emulator '
+                            f'{running_insts[0].name}: {self.serial}'
+                        )
+                        del_cached_property(self, 'adb')
+                    elif len(running_insts) == 0 and len(mac_instances) >= 1:
+                        default_inst = next(
+                            (inst for inst in mac_instances if inst.MuMuPlayer12_id == 0),
+                            mac_instances[0],
+                        )
+                        self.serial = default_inst.serial
+                        logger.info(
+                            f'Auto device detection selected default macOS emulator '
+                            f'{default_inst.name}: {self.serial}'
+                        )
+                        del_cached_property(self, 'adb')
+                    else:
+                        logger.critical('No available device found, auto device detection cannot work, '
+                                        'please set EmulatorInfoName (e.g. MuMuPlayerMac-0) or an exact Serial')
+                        raise RequestHumanTakeover
             elif available.count == 0:
                 logger.critical('No available device found, auto device detection cannot work, '
                                 'please set an exact serial in Alas.Emulator.Serial instead of using "auto"')

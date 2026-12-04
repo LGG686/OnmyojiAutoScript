@@ -38,6 +38,13 @@ class PlatformMac(PlatformBase, EmulatorManager):
                         logger.hr('Emulator instance', level=2)
                         logger.info(f'Found macOS emulator instance by saved name for auto serial: {inst}')
                         return inst
+            resolved_serial = getattr(self, 'serial', '')
+            if resolved_serial and resolved_serial != 'auto':
+                for inst in instances:
+                    if inst.serial == resolved_serial:
+                        logger.hr('Emulator instance', level=2)
+                        logger.info(f'Found macOS emulator instance by resolved serial for auto serial: {inst}')
+                        return inst
             instance = next((inst for inst in instances if inst.MuMuPlayer12_id == 0), instances[0])
             logger.hr('Emulator instance', level=2)
             logger.info(f'Found default macOS emulator instance for auto serial: {instance}')

@@ -244,3 +244,36 @@ def test_platform_mac_auto_serial_with_saved_name_and_42004_fallback(tmp_path, m
     assert fallback_calls == [(str(app_bundle), 0)]
 
 
+def test_macos_multi_instance_auto_serial_selection(monkeypatch):
+    import module.device.connection as conn_mod
+    from module.map.map_grids import SelectedGrids
+
+    monkeypatch.setattr(conn_mod, 'IS_MACINTOSH', True)
+    inst0 = EmulatorInstance(serial='127.0.0.1:16384', name='MuMuPlayerMac-0', path='/Applications/MuMuPlayer.app')
+    inst1 = EmulatorInstance(serial='127.0.0.1:16385', name='MuMuPlayerMac-1', path='/Applications/MuMuPlayer.app')
+
+    # 1) Multiple instances configured, adb not connected yet, saved emulatorinfo_name binds exact instance
+    conn = object.__new__(Connection)
+    conn.serial = 'auto'
+    conn.config = SimpleNamespace(
+        script=SimpleNamespace(device=SimpleNamespace(serial='auto', emulatorinfo_name='MuMuPlayerMac-0'))
+    )
+    conn.all_emulator_instances = [inst0, inst1]
+    conn.list_device = lambda: SelectedGrids([])
+    Connection.detect_device(conn)
+    assert conn.serial == '127.0.0.1:16384'
+
+    # 2) New config without saved name picks the single currently running MuMu VM
+    conn2 = object.__new__(Connection)
+    conn2.serial = 'auto'
+    conn2.config = SimpleNamespace(
+        script=SimpleNamespace(device=SimpleNamespace(serial='auto', emulatorinfo_name=''))
+    )
+    conn2.all_emulator_instances = [inst0, inst1]
+    conn2._is_emulator_vm_running = lambda idx: idx == 1
+    conn2.list_device = lambda: SelectedGrids([])
+    Connection.detect_device(conn2)
+    assert conn2.serial == '127.0.0.1:16385'
+
+
+
