@@ -2,51 +2,71 @@
   {
     "itemName": "de_to_other_world",
     "imageName": "owt_de_to_other_world.png",
-    "profile": "High",
     "roiFront": "485,130,84,94",
     "roiBack": "416,82,228,225",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "逢魔之时前往彼世逢魔标志"
   },
   {
     "itemName": "owt_fire",
     "imageName": "owt_owt_fire.png",
-    "profile": "High",
     "roiFront": "1142,603,82,74",
     "roiBack": "1088,561,181,159",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "挑战标志"
   },
   {
     "itemName": "owt_team",
     "imageName": "owt_owt_team.png",
-    "profile": "High",
     "roiFront": "959,605,82,74",
     "roiBack": "905,561,181,159",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "组队标志"
   },
   {
     "itemName": "owt_lock",
     "imageName": "owt_owt_lock.png",
-    "profile": "High",
     "roiFront": "679,650,20,30",
     "roiBack": "593,633,228,87",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "锁定阵容标志"
   },
   {
     "itemName": "owt_unlock",
     "imageName": "owt_owt_unlock.png",
-    "profile": "High",
     "roiFront": "679,650,20,30",
     "roiBack": "593,633,228,87",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "解锁阵容标志"
+  },
+  {
+    "itemName": "owt_soul_exchange",
+    "imageName": "owt_soul_exchange.png",
+    "roiFront": "1160,395,36,41",
+    "roiBack": "997,292,283,255",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "御魂兑换按钮"
+  },
+  {
+    "itemName": "owt_exchange_not_enough",
+    "imageName": "owt_exchange_not_enough.png",
+    "roiFront": "120,301,140,33",
+    "roiBack": "67,187,1149,335",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "兑换条件不满足弹窗"
   }
 ]

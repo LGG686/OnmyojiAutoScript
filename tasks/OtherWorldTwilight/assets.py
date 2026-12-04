@@ -1,5 +1,7 @@
 from module.atom.image import RuleImage
+from module.atom.frame import RuleFrame, Image, Ocr, Click
 from module.atom.click import RuleClick
+from module.atom.scatter import RuleScatter
 from module.atom.long_click import RuleLongClick
 from module.atom.swipe import RuleSwipe
 from module.atom.ocr import RuleOcr
@@ -12,14 +14,18 @@ class OtherWorldTwilightAssets:
 
 	# Image Rule Assets
 	# 逢魔之时前往彼世逢魔标志 
-	I_DE_TO_OTHER_WORLD = RuleImage(profile="High", roi_front=(485,130,84,94), roi_back=(416,82,228,225), threshold=0.8, method="Template matching", file="./tasks/OtherWorldTwilight/owt/owt_de_to_other_world.png")
+	I_DE_TO_OTHER_WORLD = RuleImage(roi_front=(485,130,84,94), roi_back=(416,82,228,225), threshold=0.8, method="Template matching", profile="High", file="./tasks/OtherWorldTwilight/owt/owt_de_to_other_world.png")
 	# 挑战标志 
-	I_OWT_FIRE = RuleImage(profile="High", roi_front=(1142,603,82,74), roi_back=(1088,561,181,159), threshold=0.8, method="Template matching", file="./tasks/OtherWorldTwilight/owt/owt_owt_fire.png")
+	I_OWT_FIRE = RuleImage(roi_front=(1142,603,82,74), roi_back=(1088,561,181,159), threshold=0.8, method="Template matching", profile="High", file="./tasks/OtherWorldTwilight/owt/owt_owt_fire.png")
 	# 组队标志 
-	I_OWT_TEAM = RuleImage(profile="High", roi_front=(959,605,82,74), roi_back=(905,561,181,159), threshold=0.8, method="Template matching", file="./tasks/OtherWorldTwilight/owt/owt_owt_team.png")
+	I_OWT_TEAM = RuleImage(roi_front=(959,605,82,74), roi_back=(905,561,181,159), threshold=0.8, method="Template matching", profile="High", file="./tasks/OtherWorldTwilight/owt/owt_owt_team.png")
 	# 锁定阵容标志 
-	I_OWT_LOCK = RuleImage(profile="High", roi_front=(679,650,20,30), roi_back=(593,633,228,87), threshold=0.8, method="Template matching", file="./tasks/OtherWorldTwilight/owt/owt_owt_lock.png")
+	I_OWT_LOCK = RuleImage(roi_front=(679,650,20,30), roi_back=(593,633,228,87), threshold=0.8, method="Template matching", profile="High", file="./tasks/OtherWorldTwilight/owt/owt_owt_lock.png")
 	# 解锁阵容标志 
-	I_OWT_UNLOCK = RuleImage(profile="High", roi_front=(679,650,20,30), roi_back=(593,633,228,87), threshold=0.8, method="Template matching", file="./tasks/OtherWorldTwilight/owt/owt_owt_unlock.png")
+	I_OWT_UNLOCK = RuleImage(roi_front=(679,650,20,30), roi_back=(593,633,228,87), threshold=0.8, method="Template matching", profile="High", file="./tasks/OtherWorldTwilight/owt/owt_owt_unlock.png")
+	# 御魂兑换按钮 
+	I_OWT_SOUL_EXCHANGE = RuleImage(roi_front=(1160,395,36,41), roi_back=(997,292,283,255), threshold=0.8, method="Template matching", profile="High", file="./tasks/OtherWorldTwilight/owt/owt_soul_exchange.png")
+	# 兑换条件不满足弹窗 
+	I_OWT_EXCHANGE_NOT_ENOUGH = RuleImage(roi_front=(120,301,140,33), roi_back=(67,187,1149,335), threshold=0.8, method="Template matching", profile="High", file="./tasks/OtherWorldTwilight/owt/owt_exchange_not_enough.png")
 
 
