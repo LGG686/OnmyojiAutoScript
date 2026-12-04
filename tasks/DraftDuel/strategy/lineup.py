@@ -426,6 +426,19 @@ def is_fire_supplier(name: str, catalog: Mapping[str, Entry] = CATALOG) -> bool:
     return entry is not None and 'fire' in role_tags(entry)
 
 
+def gen3_winrate(name: str) -> float | None:
+    """gen3 遥测的实战胜率；百科没有样本时作为替代胜率信号。"""
+    value = GEN3_PACK.get('heroes', {}).get(name, {}).get('win_rate')
+    if type(value) in (int, float):
+        return float(value)
+    return None
+
+
+def winrate_points(winrate: float) -> float:
+    """胜率折算评分，百科与 gen3 遥测共用同一口径。"""
+    return max(-14, min(14, (winrate - 0.5) * 56))
+
+
 def encyclopedia_points(name: str, *, team: Iterable[str] = (),
                         defense: int | None = None) -> float:
     """百科评级和胜率是辅助信号；小样本胜率向 50% 收缩。"""
@@ -435,7 +448,10 @@ def encyclopedia_points(name: str, *, team: Iterable[str] = (),
         row = next((item for item in ENCYCLOPEDIA_VARIANTS.get(name, ())
                     if item['name'] == variant), row)
     if not row:
-        return 0.0
+        # 百科没收录的新卡（如百羽凤凰火）用 gen3 遥测胜率顶替，
+        # 否则新卡在这一项永远是 0 分，会被有百科样本的老卡挤出上阵位。
+        rate = gen3_winrate(name)
+        return winrate_points(rate) if rate is not None else 0.0
     samples = (row['wins'] or 0) + (row['losses'] or 0)
     rating = row['rating']
     if name in USER_RATINGS:
@@ -446,9 +462,9 @@ def encyclopedia_points(name: str, *, team: Iterable[str] = (),
     user_rating = name in USER_RATINGS or name == '茨木童子'
     grade_weight = 1.0 if user_rating else min(1.0, max(0.5, samples / 300)) if samples else 0.5
     shrunk_winrate = ((row['wins'] or 0) + 50) / (samples + 100)
-    # 百科胜率是唯一的大样本实战信号（单卡 100-1000 场），权重需能压过稀有度直觉。
-    winrate_points = max(-14, min(14, (shrunk_winrate - 0.5) * 56)) if samples else 0
-    return grade * grade_weight + winrate_points
+    # 百科胜率是大样本实战信号（单卡 100-1000 场），权重需能压过稀有度直觉。
+    rate_points = winrate_points(shrunk_winrate) if samples else 0
+    return grade * grade_weight + rate_points
 
 
 def tier_points(entry: Entry, team: Iterable[str] = (), *, speed: int | None = None,
@@ -563,10 +579,11 @@ def suggested_souls(entry: Entry) -> tuple[str, ...]:
 
 
 def _winrate_ok(name: str, floor: float = 0.5) -> bool:
-    """弱输出(百科胜率明显低于 50%)不算进"2 输出"公式, 免得为凑数上 34% 胜率的输出。"""
+    """弱输出(胜率明显低于 50%)不算进"2 输出"公式, 免得为凑数上 34% 胜率的输出。"""
     row = ENCYCLOPEDIA.get(name)
     if not row:
-        return True
+        rate = gen3_winrate(name)
+        return rate is None or rate >= floor
     samples = (row['wins'] or 0) + (row['losses'] or 0)
     if samples < 50:
         return True
@@ -581,6 +598,9 @@ def _strong_support(name: str) -> bool:
     samples = (row.get('wins') or 0) + (row.get('losses') or 0)
     if samples >= 200:
         return (row.get('winrate') or 0) >= 0.52
+    rate = gen3_winrate(name)
+    if rate is not None and rate >= 0.52:
+        return True
     entry = CATALOG.get(name)
     if entry is None:
         return False
@@ -761,10 +781,11 @@ def team_score(names: Iterable[str], catalog: Mapping[str, Entry] = CATALOG,
 
 
 def _strong_card(name: str) -> bool:
-    """百科大样本高胜率的卡：即使角色标签对不上公式也不应被硬过滤掉。"""
+    """大样本高胜率的卡：即使角色标签对不上公式也不应被硬过滤掉。"""
     row = ENCYCLOPEDIA.get(name)
     if not row:
-        return False
+        rate = gen3_winrate(name)
+        return rate is not None and rate >= 0.56
     samples = (row['wins'] or 0) + (row['losses'] or 0)
     return samples >= 200 and (row['winrate'] or 0) >= 0.56
 
@@ -779,6 +800,9 @@ def _premium_dps(name: str, catalog: Mapping[str, Entry] = CATALOG) -> bool:
     row = ENCYCLOPEDIA.get(name) or {}
     samples = (row.get('wins') or 0) + (row.get('losses') or 0)
     if samples >= 150 and (row.get('winrate') or 0) >= 0.50:
+        return True
+    rate = gen3_winrate(name)
+    if rate is not None and rate >= 0.50:
         return True
     strength = STRENGTH_SCORES.get(name, {}).get('strength')
     return entry.tier == '特等' and isinstance(strength, (int, float)) and strength >= 35
@@ -819,7 +843,7 @@ def choose_pick(offers: Iterable[str], team: Iterable[str] = (), *,
     def _shrunk(name):
         row = ENCYCLOPEDIA.get(name)
         if not row:
-            return None
+            return gen3_winrate(name)
         samples = (row['wins'] or 0) + (row['losses'] or 0)
         if samples < 50:
             return None

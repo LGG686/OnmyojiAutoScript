@@ -35,7 +35,7 @@ class DraftDuelDeploymentMixin:
         return None
 
     def _capture_deployment_hand_templates(self, countdown=None):
-        """大轮首次进入上阵，按手牌从左到右绑定此前五次选人名单。"""
+        """大轮首次进入上阵，连续两帧稳定后按手牌从左到右绑定此前五次选人名单。"""
         if len(getattr(self, 'draft_hand_templates', ())) == 5:
             return True
         names = tuple(getattr(self, 'draft_selected', ()))
@@ -53,7 +53,24 @@ class DraftDuelDeploymentMixin:
         result = self.runframe(self.F_HAND_CARD)
         if not result or len(result) != 5 or any(
                 getattr(crop, 'size', 0) == 0 for crop in result):
+            self._draft_hand_capture_prev = None
             return False
+        # 切图与上阵动画期间手牌仍在移动，单帧快照会截偏中段，需连续两帧一致才落模板。
+        prev = getattr(self, '_draft_hand_capture_prev', None)
+        stable = prev is not None and prev[0] == epoch and len(prev[1]) == 5
+        if stable:
+            for prev_crop, crop in zip(prev[1], result):
+                if prev_crop.shape != crop.shape:
+                    stable = False
+                    break
+                # 同尺寸直接全图相关；空图或常量图返回 -1.0，按不稳定处理。
+                if not portrait_score(prev_crop, crop, scale=1.0) >= 0.95:
+                    stable = False
+                    break
+        if not stable:
+            self._draft_hand_capture_prev = (epoch, tuple(crop.copy() for crop in result))
+            return False
+        self._draft_hand_capture_prev = None
         self._draft_hand_capture_clock = None
         templates = [(name, crop.copy()) for name, crop in zip(names, result)]
         self.draft_hand_templates = tuple(templates)
@@ -65,6 +82,7 @@ class DraftDuelDeploymentMixin:
     def _release_deployment_templates(self):
         """首局结束且确认自动上阵后，释放图片和预规划，保留实际上阵记录。"""
         self._draft_hand_capture_clock = None
+        self._draft_hand_capture_prev = None
         if not any(getattr(self, key, ()) for key in
                    ('draft_hand_templates', 'draft_heads', 'draft_named_heads', 'draft_planned_lineup')):
             return
@@ -299,6 +317,8 @@ class DraftDuelDeploymentMixin:
             self._draft_deploy_epoch = 0
             self._draft_deploy_time = None
             self._draft_deploy_clock_wall = None
+            self._draft_hand_capture_clock = None
+            self._draft_hand_capture_prev = None
             self.draft_fielded = ()
             self.draft_deployment_rounds = []
         self._draft_deployment_state = state
@@ -322,7 +342,7 @@ class DraftDuelDeploymentMixin:
             if not self._capture_deployment_hand_templates(countdown=countdown):
                 state['template_waits'] = state.get('template_waits', 0) + 1
                 if state['template_waits'] < 15:
-                    self._log_deployment_wait('等待上阵倒计时减少至少1秒后采集五张手牌中段')
+                    self._log_deployment_wait('等待上阵倒计时减少至少1秒且手牌连续两帧稳定后采集')
                     time.sleep(.3)
                     continue
                 if state['template_waits'] == 15:
@@ -512,7 +532,7 @@ class DraftDuelDeploymentMixin:
                 pending = None
                 recovering = False
             if not self._capture_deployment_hand_templates(countdown=countdown):
-                self._log_deployment_wait('等待上阵倒计时减少至少1秒后采集五张手牌中段')
+                self._log_deployment_wait('等待上阵倒计时减少至少1秒且手牌连续两帧稳定后采集')
                 time.sleep(0.3)
                 continue
             portraits = self.runframe(self.F_FIGHT_SHIKIGAMI)

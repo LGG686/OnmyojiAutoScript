@@ -30,6 +30,7 @@ class DraftDuelRoundStateMixin:
         self.draft_named_heads = ()
         self.draft_hand_templates = ()
         self._draft_hand_capture_clock = None
+        self._draft_hand_capture_prev = None
         self.draft_planned_lineup = ()
         self.draft_selected = []
         self._draft_transcript = {}

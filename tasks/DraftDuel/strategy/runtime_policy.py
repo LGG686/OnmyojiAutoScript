@@ -84,7 +84,7 @@ def choose_pick(owner, offers, team=(), *, template_keys=None, panel_stats=None)
         if candidates and all(row for _, row in candidates):
             def adjusted(item):
                 name, row = item
-                return row['draft'] + _gen3_hero(name).get('model_score', 0) * GEN3_DRAFT_ADJUST_SCALE
+                return (row.get('draft') or 0.) + _gen3_hero(name).get('model_score', 0) * GEN3_DRAFT_ADJUST_SCALE
             name, row = max(candidates, key=adjusted)
             return lineup.Pick(name, adjusted((name, row)),
                                ('模板选卡权重 + gen3 排名修正', row['key']), ())
@@ -100,10 +100,12 @@ def _rows(names, transcript):
 
 def _score(rows):
     data, _ = model()
-    vectors = [row['vector'] for row in rows]
+    # 新卡（如大天狗·高天铁羽/百羽凤凰火）只有识别模板、没有训练出的 16 维向量，
+    # 这类行只计 bias，组合项跳过，避免整条矩阵路径因为缺一列而失效。
+    vectors = [row['vector'] for row in rows if row.get('vector')]
     pair_scores = [sum(x * sum(m * y for m, y in zip(axis, b)) for x, axis in zip(a, data['matrix']))
                    for a, b in combinations(vectors, 2)]
-    base = (data['intercept'] + sum(row['bias'] for row in rows) / len(rows)
+    base = (data['intercept'] + sum(row.get('bias', 0.) or 0. for row in rows) / len(rows)
             + (sum(pair_scores) / len(pair_scores) if pair_scores else 0.))
     # gen3 修正：式神级模型分平均 + 02 手册 pair 权重平均，同口径 ×0.4。
     names = [row['name'] for row in rows]
