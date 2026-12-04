@@ -276,4 +276,25 @@ def test_macos_multi_instance_auto_serial_selection(monkeypatch):
     assert conn2.serial == '127.0.0.1:16385'
 
 
+def test_auto_checkin_biggod_adb_and_arm64_frida_resolution(tmp_path, monkeypatch):
+    import tasks.AutoCheckinBigGod.script_task as bg_mod
+
+    fake_adb = tmp_path / 'adb'
+    fake_adb.write_text('#!/bin/sh\n', encoding='utf-8')
+
+    monkeypatch.setattr(bg_mod.sys, 'platform', 'darwin')
+    task = object.__new__(bg_mod.ScriptTask)
+    task.device = SimpleNamespace(adb_binary=str(fake_adb), serial='127.0.0.1:16384')
+    task._adb_shell = lambda cmd, timeout=15: 'arm64-v8a' if 'ro.product.cpu.abi' in cmd else ''
+    task._get_frida_version = lambda: '17.6.2'
+
+    assert task._get_adb_exe() == str(fake_adb)
+    arch, ver, local_bin, local_xz = task._resolve_frida_local_paths()
+    assert arch == 'arm64'
+    assert ver == '17.6.2'
+    assert local_bin.endswith('frida-server-17.6.2-android-arm64')
+    assert local_xz.endswith('frida-server-17.6.2-android-arm64.xz')
+
+
+
 
