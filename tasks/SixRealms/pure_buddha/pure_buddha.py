@@ -133,7 +133,11 @@ class PureBuddha(BasePureBuddha):
             self.appear_then_click(self.I_PB_LAND_EXIT, interval=1)
             return
         self.ui_click(self.C_NPC_FIRE_CENTER, self.I_PB_BATTLE_FIRE, interval=0.8)
+        self._pb_chaos_pre_marked = False
         if self.enter_battle(self.I_PB_BATTLE_FIRE):
+            if self.get_current_page() == pages.page_battle:
+                self._click_chaos_mark()
+                self._pb_chaos_pre_marked = True
             self.run_general_battle(battle_key="elite", exit_matcher=pages.pb_battle_exit)
 
     def run_on_pb_battle(self):

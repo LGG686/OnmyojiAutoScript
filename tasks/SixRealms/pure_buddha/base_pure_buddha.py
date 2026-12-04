@@ -6,9 +6,19 @@ from tasks.SixRealms.moon_sea.base_moon_sea import BaseMoonSea
 class BasePureBuddha(BaseMoonSea):
     """直接复用月之海战斗与奖励流程，仅把技能选择固定为第四个万相之赐。"""
 
+    _pb_chaos_pre_marked: bool = False
+
+    def _click_chaos_mark(self):
+        """无额外延迟直接点击混沌精英战小怪红标。"""
+        x, y = self.C_PB_CHAOS_MARK.coord()
+        self.device.click(x=x, y=y, control_name=self.C_PB_CHAOS_MARK.name)
+
     def _handle_in_battle(self, context: BattleContext, config: GeneralBattleConfig) -> BattleAction:
         if context.battle_key == "elite" and not getattr(context, "_pb_chaos_mark_clicked", False):
-            self.click(self.C_PB_CHAOS_MARK)
+            if self._pb_chaos_pre_marked:
+                self._pb_chaos_pre_marked = False
+            else:
+                self._click_chaos_mark()
             context._pb_chaos_mark_clicked = True
         return super()._handle_in_battle(context, config)
 
