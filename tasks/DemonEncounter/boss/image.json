@@ -110,16 +110,6 @@
     "description": "集结"
   },
   {
-    "itemName": "boss_win",
-    "imageName": "boss_boss_win.png",
-    "profile": "High",
-    "roiFront": "380,43,100,100",
-    "roiBack": "380,43,100,100",
-    "method": "Template matching",
-    "threshold": 0.8,
-    "description": "战斗胜利"
-  },
-  {
     "itemName": "boss_back_white",
     "imageName": "boss_boss_back_white.png",
     "profile": "High",

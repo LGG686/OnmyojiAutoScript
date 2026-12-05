@@ -257,7 +257,7 @@ class ScriptTask(GameUi, GeneralBattle, DemonEncounterAssets, SwitchSoul):
         refresh_timer = Timer(280)
         while True:
             self.screenshot()
-            if self.appear(self.I_BOSS_DONE_CHECK):
+            if self.appear(self.I_BOSS_DONE_CHECK) or self.appear(self.I_DE_WIN):
                 break
             if self.appear(self.I_BOSS_GATHER):
                 if not refresh_timer.started() or refresh_timer.reached():
@@ -274,7 +274,7 @@ class ScriptTask(GameUi, GeneralBattle, DemonEncounterAssets, SwitchSoul):
                 refresh_timer.reset()
                 sleep(2)
                 continue
-            if self.appear(self.I_PREPARE_HIGHLIGHT):
+            if self.appear(self.I_PREPARE_HIGHLIGHT) or self.appear(self.I_BATTLE_INFO):
                 if self.best_demon_enable:
                     general_battle_config = convert_to_general_battle_config(self.boss_type,
                                                                              best_demon_battle_conf=self.conf.best_demon_battle_config)
@@ -289,7 +289,7 @@ class ScriptTask(GameUi, GeneralBattle, DemonEncounterAssets, SwitchSoul):
         self._finish_boss_result()
 
     def _boss_result_visible(self):
-        if not self.appear(self.I_BOSS_DONE_CHECK):
+        if not (self.appear(self.I_BOSS_DONE_CHECK) or self.appear(self.I_DE_WIN)):
             return False
         title = ''.join(str(self.O_BOSS_RESULT_TITLE.ocr(self.device.image)).split())
         return '通关评价' in title
