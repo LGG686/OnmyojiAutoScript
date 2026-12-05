@@ -296,7 +296,7 @@ class SixRealmsAssets:
 
 	# Click Rule Assets
 	# 混沌战斗红标中间小怪
-	C_PB_CHAOS_MARK = RuleClick(roi_front=(594,281,39,42), roi_back=(594,281,39,42), name="pb_chaos_mark")
+	C_PB_CHAOS_MARK = RuleClick(roi_front=(604,281,24,34), roi_back=(604,281,24,34), name="pb_chaos_mark")
 
 
 	# Image Rule Assets

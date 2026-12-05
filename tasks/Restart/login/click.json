@@ -15,10 +15,10 @@
   },
   {
     "itemName": "login_animation_center",
-    "roiFront": "580,300,120,120",
-    "roiBack": "580,300,120,120",
+    "roiFront": "350,60,80,40",
+    "roiBack": "350,60,80,40",
     "profile": "Default",
-    "description": "登录动画点击屏幕中央区域"
+    "description": "登录动画点击屏幕上方空白区域"
   },
   {
     "itemName": "login_enter_game",

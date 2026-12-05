@@ -126,6 +126,19 @@ class PureBuddha(BasePureBuddha):
                 max_imitate -= 1
         self.appear_then_click(self.I_UI_BACK_BLUE, interval=1)
 
+    def _enter_and_run_battle(self, battle_key: str, exit_matcher, *, boss_unlock=None, boss_lock=None) -> bool:
+        """进入战斗并在精英/普通战进战瞬间提前点击小怪红标。"""
+        self._pb_chaos_pre_marked = False
+        if not self.enter_battle(self.I_PB_BATTLE_FIRE, boss_unlock=boss_unlock, boss_lock=boss_lock):
+            return False
+        if (battle_key in ("elite", "normal")
+                and self.config.model.six_realms.six_realms_gate.pb_mistery_imitate_enable
+                and self.get_current_page() == pages.page_battle):
+            self._click_chaos_mark()
+            self._pb_chaos_pre_marked = True
+        self.run_general_battle(battle_key=battle_key, exit_matcher=exit_matcher)
+        return True
+
     def run_on_pb_chaos(self):
         """混沌：没有精英标志就是宝箱，点右下角离开"""
         logger.hr('chaos land')
@@ -133,27 +146,20 @@ class PureBuddha(BasePureBuddha):
             self.appear_then_click(self.I_PB_LAND_EXIT, interval=1)
             return
         self.ui_click(self.C_NPC_FIRE_CENTER, self.I_PB_BATTLE_FIRE, interval=0.8)
-        self._pb_chaos_pre_marked = False
-        if self.enter_battle(self.I_PB_BATTLE_FIRE):
-            if self.get_current_page() == pages.page_battle:
-                self._click_chaos_mark()
-                self._pb_chaos_pre_marked = True
-            self.run_general_battle(battle_key="elite", exit_matcher=pages.pb_battle_exit)
+        self._enter_and_run_battle("elite", pages.pb_battle_exit)
 
     def run_on_pb_battle(self):
         """鏖战普通怪"""
         logger.hr('fire land')
         self.ui_click(self.C_NPC_FIRE_RIGHT, self.I_PB_BATTLE_FIRE, interval=0.8)
-        if self.enter_battle(self.I_PB_BATTLE_FIRE):
-            self.run_general_battle(battle_key="normal", exit_matcher=pages.pb_battle_exit)
+        self._enter_and_run_battle("normal", pages.pb_battle_exit)
 
     def run_on_pb_challenge(self):
-        if self.enter_battle(self.I_PB_BATTLE_FIRE):
-            self.run_general_battle(battle_key="normal", exit_matcher=pages.pb_battle_exit)
+        self._enter_and_run_battle("normal", pages.pb_battle_exit)
 
     def run_on_pb_boss(self):
         logger.hr('boss')
-        if self.enter_battle(self.I_PB_BATTLE_FIRE, boss_unlock=self.I_BOSS_TEAM_UNLOCK,
-                             boss_lock=self.I_BOSS_TEAM_LOCK):
-            self.run_general_battle(battle_key="boss", exit_matcher=pages.page_pure_buddha_realm)
+        if self._enter_and_run_battle("boss", pages.page_pure_buddha_realm,
+                                      boss_unlock=self.I_BOSS_TEAM_UNLOCK,
+                                      boss_lock=self.I_BOSS_TEAM_LOCK):
             raise TaskEnd

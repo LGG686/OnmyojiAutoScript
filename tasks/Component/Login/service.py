@@ -177,7 +177,7 @@ class LoginService(
             if skip_login_animation:
                 if self.ocr_appear_click(self.O_LOGIN_ANIMATION_SKIP, interval=2.5):  # 点击跳过登录动画
                     continue
-                self.click(self.C_LOGIN_ANIMATION_CENTER, interval=5)  # 每5秒点击一次屏幕中央
+                self.click(self.C_LOGIN_ANIMATION_CENTER, interval=5)  # 点击上方空白区触发跳过显示，避免误触庭院中央装饰
 
             if self.ocr_appear_click(self.O_LOGIN_ENTER_GAME, interval=3) or self.ocr_appear_click(self.O_LOGIN_ENTER_GAME_OLD, interval=3):
                 skip_login_animation = False  # 进入登录页面后不再处理登录动画逻辑

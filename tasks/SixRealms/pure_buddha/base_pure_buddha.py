@@ -14,7 +14,9 @@ class BasePureBuddha(BaseMoonSea):
         self.device.click(x=x, y=y, control_name=self.C_PB_CHAOS_MARK.name)
 
     def _handle_in_battle(self, context: BattleContext, config: GeneralBattleConfig) -> BattleAction:
-        if context.battle_key == "elite" and not getattr(context, "_pb_chaos_mark_clicked", False):
+        if (context.battle_key in ("elite", "normal")
+                and not getattr(context, "_pb_chaos_mark_clicked", False)
+                and self.config.model.six_realms.six_realms_gate.pb_mistery_imitate_enable):
             if self._pb_chaos_pre_marked:
                 self._pb_chaos_pre_marked = False
             else:
