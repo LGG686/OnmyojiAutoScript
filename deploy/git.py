@@ -1,5 +1,8 @@
 # This Python file uses the following encoding: utf-8
 # copy from alas https://github.com/LmeSzinc/AzurLaneAutoScript
+import shutil
+import sys
+
 from deploy.config import DeployConfig
 from deploy.logger import logger
 from deploy.utils import *
@@ -8,7 +11,10 @@ from deploy.utils import *
 class GitManager(DeployConfig):
     @cached_property
     def git(self):
-        return self.filepath('GitExecutable')
+        exe = self.filepath('GitExecutable')
+        if sys.platform != 'win32' and not os.path.exists(exe):
+            return shutil.which('git') or 'git'
+        return exe
 
     @staticmethod
     def remove(file):

@@ -15,6 +15,7 @@ from adbutils.errors import AdbError
 from module.base.decorator import Config, cached_property, del_cached_property
 from module.base.utils import ensure_time
 from module.device.connection_attr import ConnectionAttr
+from module.device.env import IS_MACINTOSH
 from module.device.method.utils import (
     RETRY_TRIES, remove_shell_warning, retry_sleep,
     handle_adb_error, PackageNotInstalled,
@@ -280,10 +281,14 @@ class Connection(ConnectionAttr):
     def is_mumu_over_version_356(self) -> bool:
         """
         Returns:
-            bool: If MuMu12 version >= 3.5.6,
-                which has nemud.app_keep_alive and always be a vertical device
+            bool: If MuMu12 version >= 3.5.6 (or MuMuPlayer Mac nemux),
+                which is always a vertical framebuffer device (720x1280) rotated to landscape
         """
-        return self.nemud_app_keep_alive != ''
+        if self.nemud_app_keep_alive != '':
+            return True
+        if IS_MACINTOSH and self.adb_getprop('ro.build.version.nemux') == 'true':
+            return True
+        return False
 
     @cached_property
     def _nc_server_host_port(self):
@@ -292,10 +297,10 @@ class Connection(ConnectionAttr):
             str, int, str, int:
                 server_listen_host, server_listen_port, client_connect_host, client_connect_port
         """
-        # For BlueStacks hyper-v, use ADB reverse
-        if self.is_bluestacks_hyperv:
+        # For BlueStacks hyper-v or macOS VM NAT, use ADB reverse to avoid .local mDNS stall and NAT isolation
+        if self.is_bluestacks_hyperv or IS_MACINTOSH:
             host = '127.0.0.1'
-            logger.info(f'Connecting to BlueStacks hyper-v, using host {host}')
+            logger.info(f'Connecting via ADB reverse, using host {host}')
             port = self.adb_reverse(f'tcp:{self.config.REVERSE_SERVER_PORT}')
             return host, port, host, self.config.REVERSE_SERVER_PORT
         # For emulators, listen on current host
@@ -565,7 +570,7 @@ class Connection(ConnectionAttr):
                 logger.error(msg)
                 possible_reasons('Serial incorrect, might be a typo')
                 raise RequestHumanTakeover
-            elif '(10061)' in msg:
+            elif any(err in msg for err in ('(10061)', 'Connection refused', '(61)', '(111)')):
                 # cannot connect to 127.0.0.1:55555:
                 # No connection could be made because the target machine actively refused it. (10061)
                 logger.info(msg)
@@ -777,7 +782,66 @@ class Connection(ConnectionAttr):
         # Auto device detection
         if self.config.script.device.serial == 'auto':
         # if self.config.Emulator_Serial == 'auto':
-            if available.count == 0:
+            if IS_MACINTOSH:
+                mac_instances = getattr(self, 'all_emulator_instances', [])
+                saved_name = (getattr(self.config.script.device, 'emulatorinfo_name', '') or '').strip()
+                matched_inst = (
+                    next((inst for inst in mac_instances if inst.name == saved_name), None)
+                    if saved_name else None
+                )
+                if matched_inst is not None:
+                    self.serial = matched_inst.serial
+                    logger.info(
+                        f'Auto device detection selected configured macOS emulator '
+                        f'{matched_inst.name}: {self.serial}'
+                    )
+                    del_cached_property(self, 'adb')
+                elif available.count == 1:
+                    logger.info('Auto device detection found only one device, using it')
+                    self.serial = available[0].serial
+                    del_cached_property(self, 'adb')
+                elif available.count > 1:
+                    known_serials = {inst.serial for inst in mac_instances}
+                    matched = [d for d in available if d.serial in known_serials]
+                    if len(matched) == 1:
+                        self.serial = matched[0].serial
+                        logger.info(f'Auto device detection matched macOS emulator serial: {self.serial}')
+                        del_cached_property(self, 'adb')
+                    else:
+                        logger.critical('Multiple devices found, auto device detection cannot decide which to choose, '
+                                        'please set EmulatorInfoName (e.g. MuMuPlayerMac-0) or an exact Serial')
+                        raise RequestHumanTakeover
+                else:
+                    is_vm_running = getattr(self, '_is_emulator_vm_running', None)
+                    running_insts = [
+                        inst for inst in mac_instances
+                        if callable(is_vm_running)
+                        and inst.MuMuPlayer12_id is not None
+                        and is_vm_running(inst.MuMuPlayer12_id)
+                    ]
+                    if len(running_insts) == 1:
+                        self.serial = running_insts[0].serial
+                        logger.info(
+                            f'Auto device detection selected running macOS emulator '
+                            f'{running_insts[0].name}: {self.serial}'
+                        )
+                        del_cached_property(self, 'adb')
+                    elif len(running_insts) == 0 and len(mac_instances) >= 1:
+                        default_inst = next(
+                            (inst for inst in mac_instances if inst.MuMuPlayer12_id == 0),
+                            mac_instances[0],
+                        )
+                        self.serial = default_inst.serial
+                        logger.info(
+                            f'Auto device detection selected default macOS emulator '
+                            f'{default_inst.name}: {self.serial}'
+                        )
+                        del_cached_property(self, 'adb')
+                    else:
+                        logger.critical('No available device found, auto device detection cannot work, '
+                                        'please set EmulatorInfoName (e.g. MuMuPlayerMac-0) or an exact Serial')
+                        raise RequestHumanTakeover
+            elif available.count == 0:
                 logger.critical('No available device found, auto device detection cannot work, '
                                 'please set an exact serial in Alas.Emulator.Serial instead of using "auto"')
                 raise RequestHumanTakeover

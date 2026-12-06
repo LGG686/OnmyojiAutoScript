@@ -10,6 +10,7 @@ from module.base.utils import random_rectangle_point
 from module.daemon.daemon_base import DaemonBase
 from module.config.config import Config
 from module.device.device import Device
+from module.device.env import IS_WINDOWS
 from module.exception import RequestHumanTakeover
 from module.logger import logger
 
@@ -188,6 +189,9 @@ class Benchmark(DaemonBase):
         if device == 'android_phone_vmos':
             screenshot = ['ADB', 'aScreenCap', 'DroidCast', 'DroidCast_raw']
             click = ['ADB', 'Hermit', 'MaaTouch']
+        if not IS_WINDOWS:
+            screenshot = remove('window_background', 'nemu_ipc')
+            click = [l for l in click if l != 'window_message']
 
         # scene = self.config.Benchmark_TestScene
         # if 'screenshot' not in scene:
@@ -229,6 +233,8 @@ class Benchmark(DaemonBase):
             screenshot = remove('ADB_nc', 'aScreenCap_nc')
         if self.config.script.device.handle == '':
             screenshot = remove('window_background')
+        if not IS_WINDOWS:
+            screenshot = remove('window_background', 'nemu_ipc')
         screenshot = tuple(screenshot)
 
         self.TEST_TOTAL = 3

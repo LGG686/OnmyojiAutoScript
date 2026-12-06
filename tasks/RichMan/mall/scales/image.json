@@ -117,6 +117,15 @@
     "description": "获得的六星"
   },
   {
+    "itemName": "sca_six_star_big",
+    "imageName": "scales_sca_six_star_big.png",
+    "roiFront": "331,476,190,30",
+    "roiBack": "249,102,364,441",
+    "method": "Template matching",
+    "threshold": 0.7,
+    "description": "获得的单个六星"
+  },
+  {
     "itemName": "sca_reward",
     "imageName": "scales_sca_reward.png",
     "roiFront": "584,503,100,100",

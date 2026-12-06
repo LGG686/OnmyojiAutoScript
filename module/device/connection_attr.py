@@ -38,6 +38,27 @@ class ConnectionAttr:
         logger.attr('AdbBinary', self.adb_binary)
         # Monkey patch to custom adb
         adbutils.adb_path = lambda: self.adb_binary
+        # Use bundled offline uiautomator2cache when running outside ./toolkit
+        try:
+            import uiautomator2cache
+            cache_root = os.path.dirname(os.path.abspath(uiautomator2cache.__file__))
+            if os.path.isdir(os.path.join(cache_root, 'cache')):
+                u2.init.appdir = cache_root
+                u2.init.Initer.minicap_urls = property(lambda _: [])
+        except ImportError:
+            pass
+        # Apple Silicon / arm64-only Android kernels reject 32-bit armv7 ELF binaries
+        if not getattr(u2.init.Initer, '_oas_arm64_patched', False):
+            _orig_atx_url = u2.init.Initer.atx_agent_url.fget
+
+            def _patched_atx_agent_url(initer):
+                if 'arm64-v8a' in initer.abis and 'armeabi-v7a' not in initer.abis:
+                    ver = u2.init.__atx_agent_version__
+                    return f'{u2.init.GITHUB_BASEURL}/atx-agent/releases/download/{ver}/atx-agent_{ver}_linux_arm64.tar.gz'
+                return _orig_atx_url(initer)
+
+            u2.init.Initer.atx_agent_url = property(_patched_atx_agent_url)
+            u2.init.Initer._oas_arm64_patched = True
         # Remove global proxies, or uiautomator2 will go through it
         count = 0
         d = dict(**os.environ)
@@ -246,11 +267,28 @@ class ConnectionAttr:
         #         return os.path.abspath(file)
 
         # Try adb in python environment
+        import shutil
         import sys
         file = os.path.join(sys.executable, '../Lib/site-packages/adbutils/binaries/adb.exe')
         file = os.path.abspath(file).replace('\\', '/')
         if os.path.exists(file):
             return file
+
+        if sys.platform != 'win32':
+            system_adb = shutil.which('adb')
+            if system_adb:
+                return system_adb
+            for candidate in ('/opt/homebrew/bin/adb', '/usr/local/bin/adb'):
+                if os.path.isfile(candidate):
+                    return candidate
+            adb_bins = getattr(self, 'all_adb_binaries', None)
+            if adb_bins is None and sys.platform == 'darwin':
+                from module.device.platform2.emulator_mac import EmulatorManager
+                adb_bins = EmulatorManager().all_adb_binaries
+            if adb_bins:
+                for candidate in adb_bins:
+                    if os.path.isfile(candidate):
+                        return candidate
 
         # Use adb in system PATH
         file = 'adb'

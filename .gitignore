@@ -270,7 +270,7 @@ adb_port.ini
 *.zip
 console.bat
 .vscode/*
-tasks/AutoCheckinBigGod/frida-server-17.6.2-android-x86_64
+tasks/AutoCheckinBigGod/frida-server-*
 oas.bat
 
 # Per-instance FrogBoss prediction and result history

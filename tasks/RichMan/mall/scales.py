@@ -69,12 +69,12 @@ class Scales(Buy, MallNavbar):
         # 购买确认
         while 1:
             self.screenshot()
-            if self.appear(self.I_SCA_SIX_STAR) or self.appear(self.I_SCA_REWARD):
+            if self.appear(self.I_SCA_SIX_STAR) or self.appear(self.I_SCA_REWARD) or self.appear(self.I_SCA_SIX_STAR_BIG):
                 logger.info('Scales buy success')
                 time.sleep(1)
                 while 1:
                     self.screenshot()
-                    if not self.appear(self.I_SCA_SIX_STAR):
+                    if not self.appear(self.I_SCA_SIX_STAR) and not self.appear(self.I_SCA_SIX_STAR_BIG):
                         break
                     if self.click(self.C_SCA_SOULS_BACK, interval=1):
                         continue
