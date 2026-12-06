@@ -43,5 +43,23 @@
     "method": "Template matching",
     "threshold": 0.8,
     "description": "解锁阵容标志"
+  },
+  {
+    "itemName": "owt_soul_exchange",
+    "imageName": "owt_soul_exchange.png",
+    "roiFront": "1160,395,36,41",
+    "roiBack": "997,292,283,255",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "御魂兑换按钮"
+  },
+  {
+    "itemName": "owt_exchange_not_enough",
+    "imageName": "owt_exchange_not_enough.png",
+    "roiFront": "120,301,140,33",
+    "roiBack": "67,187,1149,335",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "兑换条件不满足弹窗"
   }
 ]

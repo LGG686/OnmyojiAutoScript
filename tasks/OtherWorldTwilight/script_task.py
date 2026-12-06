@@ -19,9 +19,11 @@ from tasks.OtherWorldTwilight.assets import OtherWorldTwilightAssets
 from tasks.OtherWorldTwilight.page import page_owt
 from tasks.OtherWorldTwilight.config import OtherWorldTwilight
 from tasks.Orochi.config import UserStatus
+from tasks.RichMan.assets import RichManAssets
 
 
-class ScriptTask(GeneralBattle, GeneralInvite, GeneralRoom, GameUi, SwitchSoul, OtherWorldTwilightAssets):
+class ScriptTask(GeneralBattle, GeneralInvite, GeneralRoom, GameUi, SwitchSoul, OtherWorldTwilightAssets,
+                 RichManAssets):
 
     conf: OtherWorldTwilight = None
 
@@ -39,6 +41,9 @@ class ScriptTask(GeneralBattle, GeneralInvite, GeneralRoom, GameUi, SwitchSoul, 
             case UserStatus.MEMBER: success = self.run_member()
             case UserStatus.ALONE: self.run_alone()
             case _: logger.error('Unknown user status')
+        if self.conf.other_world_twilight_config.exchange_soul and self.current_count > 0:
+            self.goto_page(page_owt)
+            self.exchange_soul_once()
         self.goto_page(page_main)
         if success:
             self.set_next_run('OtherWorldTwilight', finish=True, success=True)
@@ -177,6 +182,36 @@ class ScriptTask(GeneralBattle, GeneralInvite, GeneralRoom, GameUi, SwitchSoul, 
                     logger.warning(f'Unknown page: {current_page}, goto page_owt')
                     self.goto_page(page_owt)
                     unknown_page_timer.clear()
+
+    def exchange_soul_once(self) -> bool:
+        """彼世逢魔主页点御魂兑换，按御魂礼盒同款结果界面收取"""
+        if not self.appear(self.I_OWT_SOUL_EXCHANGE):
+            return False
+        self.click(self.I_OWT_SOUL_EXCHANGE, interval=1)
+
+        # 兑换结果
+        result_timer = Timer(10)
+        result_timer.start()
+        while 1:
+            self.screenshot()
+            if (self.appear(self.I_OWT_EXCHANGE_NOT_ENOUGH) or
+                    self.appear(self.I_UI_REWARD) or
+                    self.appear(self.I_SCA_SIX_STAR_BIG)):
+                logger.info('OWT exchange soul result appear')
+                # 收获兑换的东西
+                while 1:
+                    self.screenshot()
+                    if (not self.appear(self.I_SCA_SIX_STAR_BIG)
+                            and not self.appear(self.I_OWT_EXCHANGE_NOT_ENOUGH)
+                            and not self.appear(self.I_UI_REWARD)):
+                        break
+                    if self.click(self.C_SCA_SOULS_GET, interval=1):
+                        continue
+                logger.info('OWT exchange soul get success')
+                return True
+            if result_timer.reached():
+                logger.warning('OWT exchange soul result not appear')
+                return False
 
     def is_room_dead(self) -> bool:
         # 如果在探索界面或者是出现在组队界面，那就是可能房间死了

@@ -18,6 +18,8 @@ class OtherWorldTwilightConfig(ConfigBase):
     limit_time: Time = Field(default=Time(minute=30), description='limit_time_help')
     # 限制次数
     limit_count: int = Field(default=30, description='limit_count_help')
+    # 战斗结束后在彼世逢魔界面兑换御魂
+    exchange_soul: bool = Field(default=False, description='exchange_soul_help')
 
     @property
     def limit_time_v(self) -> timedelta:
