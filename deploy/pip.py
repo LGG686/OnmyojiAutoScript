@@ -1,5 +1,6 @@
 # This Python file uses the following encoding: utf-8
 # copy from alas https://github.com/LmeSzinc/AzurLaneAutoScript
+import sys
 from urllib.parse import urlparse
 
 from deploy.config import DeployConfig
@@ -10,7 +11,10 @@ from deploy.utils import *
 class PipManager(DeployConfig):
     @cached_property
     def python(self):
-        return self.filepath("PythonExecutable")
+        exe = self.filepath("PythonExecutable")
+        if sys.platform != 'win32' and not os.path.exists(exe):
+            return sys.executable
+        return exe
 
     @cached_property
     def requirements_file(self):

@@ -36,7 +36,8 @@ humanfriendly==10.0       # via coloredlogs
 idna==3.6                 # via anyio, requests
 inflection==0.5.1         # via -r requirements-in.txt
 logzero==1.7.0            # via uiautomator2
-lxml==5.0.0               # via uiautomator2
+lxml==5.0.0; sys_platform == 'win32'  # via uiautomator2
+lxml==5.3.0; sys_platform != 'win32'  # via uiautomator2
 markdown-it-py==2.2.0     # via rich
 mdurl==0.1.2              # via markdown-it-py
 mpmath==1.3.0             # via sympy
@@ -65,8 +66,8 @@ pydantic-core==2.27.0     # via pydantic
 pyelftools==0.30          # via apkutils2
 pygments==2.17.2          # via frida-tools, rich
 pyparsing==3.1.1          # via packaging
-pyreadline3==3.4.1        # via humanfriendly
-pywin32==306              # via -r requirements-in.txt
+pyreadline3==3.4.1; sys_platform == 'win32'  # via humanfriendly
+pywin32==306; sys_platform == 'win32'        # via -r requirements-in.txt
 pyyaml==6.0               # via -r requirements-in.txt
 pyzmq==25.1.2             # via zerorpc
 requests==2.31.0          # via adbutils, onepush, ppocr-onnx, uiautomator2
@@ -80,7 +81,8 @@ sympy==1.12               # via onnxruntime
 tqdm==4.65.0              # via -r requirements-in.txt
 typing-extensions==4.12.2  # via fastapi, frida, pydantic, pydantic-core, uvicorn
 uiautomator2==2.16.17     # via -r requirements-in.txt
-uiautomator2cache==0.3.0.1  # via -r requirements-in.txt
+uiautomator2cache==0.3.0.1; sys_platform == 'win32'  # via -r requirements-in.txt
+uiautomator2cache==0.3.1; sys_platform != 'win32'    # via -r requirements-in.txt
 urllib3==2.1.0            # via requests
 uvicorn==0.38.0           # via -r requirements-in.txt
 wcwidth==0.6.0            # via prompt-toolkit

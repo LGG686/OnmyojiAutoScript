@@ -4,6 +4,7 @@ import tempfile
 import threading
 import lzma
 import os
+import shutil
 import sys
 import time
 import json
@@ -187,9 +188,18 @@ class ScriptTask(BaseTask):
 
     # ======================== ADB 操作 ========================
 
+    def _get_adb_exe(self) -> str:
+        """获取当前平台可用的 adb 可执行文件路径（Windows 优先使用内置 ADB_PATH，macOS/Linux 复用 device.adb_binary）"""
+        if sys.platform == 'win32' and os.path.isfile(ADB_PATH):
+            return ADB_PATH
+        dev_adb = getattr(getattr(self, 'device', None), 'adb_binary', None)
+        if dev_adb and os.path.isfile(dev_adb):
+            return dev_adb
+        return shutil.which('adb') or dev_adb or ADB_PATH
+
     def _adb_cmd(self, args, timeout=10):
         # 如果有设备序列号且命令不是 connect/devices，则添加 -s 参数指定设备
-        cmd = [ADB_PATH]
+        cmd = [self._get_adb_exe()]
         if hasattr(self, '_adb_serial') and self._adb_serial and args[0] not in ['connect', 'devices']:
             cmd.extend(['-s', self._adb_serial])
         cmd.extend(args)
@@ -200,20 +210,31 @@ class ScriptTask(BaseTask):
     def _adb_shell(self, cmd, timeout=15):
         return self._adb_cmd(['shell'] + cmd, timeout=timeout)
 
+    def _is_shell_already_root(self) -> bool:
+        try:
+            return 'uid=0' in self._adb_shell(['id'], timeout=5)
+        except Exception:
+            return False
+
     def _shell_as_root(self, cmd, timeout=15):
         """以 root 身份执行 shell 命令。
-        有 su 的环境走 su -c；MuMu + KernelSU 等无 su 的环境直接执行
-        （调用方需先用 `adb root` 提权）。
+        若 adb shell 本身已是 uid=0（如 Mac 版 MuMu 或已执行 adb root），直接执行；
+        否则优先尝试 su -c，兼容 AOSP su 0 sh -c。
         """
+        if self._is_shell_already_root():
+            return self._adb_shell([cmd], timeout=timeout)
         if self._adb_shell(['command -v su']).strip():
-            return self._adb_shell([f'su -c "{cmd}"'], timeout=timeout)
+            if 'uid=0' in self._adb_shell(['su -c id'], timeout=5):
+                return self._adb_shell([f'su -c "{cmd}"'], timeout=timeout)
+            return self._adb_shell([f'su 0 sh -c "{cmd}"'], timeout=timeout)
         return self._adb_shell([cmd], timeout=timeout)
 
     def _root_prefix(self) -> str:
         """拼在 shell 命令前的 root 前缀。
-        有 su 的环境用 `su 0 `；MuMu + KernelSU 之类没有 su 命令的环境直接返回空串
-        （root 由 `adb root` 提供，adb shell 本身就是 uid=0）。
+        若 adb shell 本身已是 uid=0 则返回空串；否则有 su 的环境返回 `su 0 `。
         """
+        if self._is_shell_already_root():
+            return ''
         return 'su 0 ' if self._adb_shell(['command -v su']).strip() else ''
 
     def _get_app_pid(self):
@@ -238,7 +259,7 @@ class ScriptTask(BaseTask):
             logger.info('后台启动大神APP进程...')
             try:
                 subprocess.run(
-                    [ADB_PATH] + (['-s', self._adb_serial] if getattr(self, '_adb_serial', None) else []) +
+                    [self._get_adb_exe()] + (['-s', self._adb_serial] if getattr(self, '_adb_serial', None) else []) +
                     ['shell', f'{self._root_prefix()}content query --uri '
                               f'content://{GL_PACKAGE}.utilcode.provider/'],
                     capture_output=True, timeout=20, creationflags=_NO_WINDOW
@@ -279,6 +300,10 @@ class ScriptTask(BaseTask):
     def _check_adb_connection(self):
         try:
             serial = str(self.config.script.device.serial)
+            if (not serial or serial == 'auto') and getattr(getattr(self, 'device', None), 'serial', ''):
+                dev_serial = str(self.device.serial)
+                if dev_serial and dev_serial != 'auto':
+                    serial = dev_serial
             if serial and serial != 'auto':
                 logger.info(f'专用ADB连接到 {serial}...')
                 result = self._adb_cmd(['connect', serial], timeout=10)
@@ -323,7 +348,7 @@ class ScriptTask(BaseTask):
 
     def _is_frida_server_running(self):
         try:
-            output = self._adb_shell(['ps | grep frida-server'])
+            output = self._adb_shell(['(ps -A || ps) 2>/dev/null | grep frida-server'])
             if 'frida-server' not in output:
                 return False
             # 确保是以 root 身份运行，否则无法 attach 进程
@@ -341,23 +366,109 @@ class ScriptTask(BaseTask):
         except Exception:
             return False
 
+    def _get_frida_version(self) -> str:
+        try:
+            import frida
+            ver = getattr(frida, '__version__', '')
+            if ver:
+                return str(ver)
+        except Exception:
+            pass
+        return '17.6.2'
+
+    def _get_target_frida_arch(self) -> str:
+        abi = ''
+        try:
+            abi = self._adb_shell(['getprop', 'ro.product.cpu.abi']).strip().lower()
+        except Exception:
+            pass
+        if 'arm64' in abi or 'aarch64' in abi:
+            return 'arm64'
+        if 'armeabi' in abi or abi == 'arm':
+            return 'arm'
+        if abi == 'x86':
+            return 'x86'
+        return 'x86_64'
+
+    def _resolve_frida_local_paths(self) -> tuple[str, str, str, str]:
+        arch = self._get_target_frida_arch()
+        ver = self._get_frida_version()
+        if arch == 'x86_64' and ver == '17.6.2':
+            return arch, ver, FRIDA_SERVER_LOCAL, FRIDA_SERVER_XZ
+        local_bin = os.path.join(SCRIPT_DIR, f'frida-server-{ver}-android-{arch}')
+        local_xz = f'{local_bin}.xz'
+        return arch, ver, local_bin, local_xz
+
+    def _download_frida_xz(self, ver: str, arch: str, dest_xz: str) -> bool:
+        url = f'https://github.com/frida/frida/releases/download/{ver}/frida-server-{ver}-android-{arch}.xz'
+        proxies_candidates = [None]
+        gh_cfg = os.path.expanduser('~/.gitconfig-github')
+        if os.path.isfile(gh_cfg):
+            try:
+                res = subprocess.run(
+                    ['git', 'config', '-f', gh_cfg, '--get', 'https.proxy'],
+                    capture_output=True, text=True, timeout=3, creationflags=_NO_WINDOW
+                )
+                p = res.stdout.strip()
+                if p:
+                    proxies_candidates.insert(0, {'http': p, 'https': p})
+            except Exception:
+                pass
+
+        tmp_xz = f'{dest_xz}.part'
+        for proxies in proxies_candidates:
+            try:
+                logger.info(f'正在下载适配当前模拟器架构 ({arch}) 的 Frida Server ({ver})...')
+                with requests.get(url, stream=True, timeout=60, proxies=proxies) as r:
+                    r.raise_for_status()
+                    with open(tmp_xz, 'wb') as f:
+                        for chunk in r.iter_content(chunk_size=262144):
+                            if chunk:
+                                f.write(chunk)
+                os.replace(tmp_xz, dest_xz)
+                logger.info('Frida Server 压缩包下载完成')
+                return True
+            except Exception as e:
+                logger.warning(f'下载 Frida Server 尝试失败: {e}')
+                try:
+                    if os.path.exists(tmp_xz):
+                        os.unlink(tmp_xz)
+                except OSError:
+                    pass
+        return False
+
     def _is_frida_server_installed(self):
         try:
             output = self._adb_shell(['ls', '-l', FRIDA_SERVER_REMOTE])
-            return 'No such file' not in output and FRIDA_SERVER_REMOTE in output
+            if 'No such file' in output or FRIDA_SERVER_REMOTE not in output:
+                return False
+            # 校验二进制可在当前模拟器 CPU 架构上正常执行（防止 x86_64 与 arm64 混用）
+            ver_out = self._adb_shell([FRIDA_SERVER_REMOTE, '--version'], timeout=5).strip()
+            expected_ver = self._get_frida_version()
+            if expected_ver in ver_out:
+                return True
+            logger.warning(f'模拟器现有 frida-server 版本或架构不匹配 ({ver_out!r} != {expected_ver})，准备重新推送')
+            return False
         except Exception:
             return False
 
     def _ensure_frida_local(self):
-        if os.path.exists(FRIDA_SERVER_LOCAL):
+        arch, ver, local_bin, local_xz = self._resolve_frida_local_paths()
+        self._resolved_frida_local = local_bin
+        if os.path.exists(local_bin) and os.path.getsize(local_bin) > 0:
             return True
-        if not os.path.exists(FRIDA_SERVER_XZ):
-            logger.error(f'找不到Frida Server压缩文件: {FRIDA_SERVER_XZ}')
-            return False
-        logger.info('解压Frida Server...')
+        if not os.path.exists(local_xz):
+            if arch != 'x86_64' or ver != '17.6.2':
+                if not self._download_frida_xz(ver, arch, local_xz):
+                    logger.error(f'找不到且无法自动下载 Frida Server ({arch}): {local_xz}')
+                    return False
+            else:
+                logger.error(f'找不到Frida Server压缩文件: {local_xz}')
+                return False
+        logger.info(f'解压Frida Server ({arch})...')
         try:
-            with lzma.open(FRIDA_SERVER_XZ, 'rb') as f_in:
-                with open(FRIDA_SERVER_LOCAL, 'wb') as f_out:
+            with lzma.open(local_xz, 'rb') as f_in:
+                with open(local_bin, 'wb') as f_out:
                     f_out.write(f_in.read())
             logger.info('Frida Server解压完成')
             return True
@@ -368,6 +479,7 @@ class ScriptTask(BaseTask):
     def _push_frida_server(self):
         if not self._ensure_frida_local():
             return False
+        local_bin = getattr(self, '_resolved_frida_local', FRIDA_SERVER_LOCAL)
         logger.info('推送Frida Server到模拟器...')
         try:
             # 先删除旧文件（如果存在）
@@ -377,10 +489,10 @@ class ScriptTask(BaseTask):
                 pass
 
             # 推送文件
-            self._adb_cmd(['push', FRIDA_SERVER_LOCAL, FRIDA_SERVER_REMOTE], timeout=60)
+            self._adb_cmd(['push', local_bin, FRIDA_SERVER_REMOTE], timeout=60)
 
             # 验证推送是否成功（检查文件大小）
-            local_size = os.path.getsize(FRIDA_SERVER_LOCAL)
+            local_size = os.path.getsize(local_bin)
             remote_check = self._adb_shell(['ls', '-l', FRIDA_SERVER_REMOTE])
 
             if 'No such file' in remote_check:
@@ -450,6 +562,9 @@ class ScriptTask(BaseTask):
         frida_exe = os.path.join(python_dir, 'Scripts', 'frida.exe')
         if os.path.exists(frida_exe):
             return frida_exe
+        frida_bin = os.path.join(python_dir, 'frida')
+        if os.path.exists(frida_bin):
+            return frida_bin
         # 回退：依赖 PATH
         return 'frida'
 
@@ -800,7 +915,7 @@ Java.perform(function() {{
             # root 前缀按环境自动选择：有 su 用 su 0，无 su（adb root）直接跑
             shell_cmd = f'{self._root_prefix()}sqlite3 {db_path} "{sql}"'
             result = subprocess.run(
-                [ADB_PATH] + (['-s', self._adb_serial] if getattr(self, '_adb_serial', None) else []) +
+                [self._get_adb_exe()] + (['-s', self._adb_serial] if getattr(self, '_adb_serial', None) else []) +
                 ['shell', shell_cmd],
                 capture_output=True, text=True, timeout=10, creationflags=_NO_WINDOW
             )
