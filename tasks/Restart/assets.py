@@ -104,9 +104,9 @@ class RestartAssets:
 	I_LOGIN_RED_CLOSE = RuleImage(roi_front=(800,0,480,290), roi_back=(800,0,480,290), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_login_red_close.png")
 	# description 
 	I_LOGIN_YELLOW_CLOSE = RuleImage(roi_front=(29,17,46,44), roi_back=(0,0,94,86), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_login_yellow_close.png")
-	# Login server selection screen with the 8+ age rating icon
+	# Login server selection screen with the 8+ age rating icon 
 	I_LOGIN_8 = RuleImage(roi_front=(178,572,53,60), roi_back=(1,547,241,105), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_login_8.png")
-	# Login server selection screen with the 16+ age rating icon
+	# Login server selection screen with the 16+ age rating icon 
 	I_LOGIN_16 = RuleImage(roi_front=(8,558,64,80), roi_back=(1,547,241,105), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_login_16.png")
 	# 指定角色进入游戏,默认第一个 
 	I_LOGIN_SPECIFIC_SERVE = RuleImage(roi_front=(0,0,120,120), roi_back=(0,0,120,120), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_login_specific_serve.png")
@@ -128,6 +128,10 @@ class RestartAssets:
 	I_EARLY_SERVER_CANCEL = RuleImage(roi_front=(435,404,172,56), roi_back=(435,404,172,56), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_early_server_cancel.png")
 	# 庭院卷轴收起状态标志(移植自mine) 
 	I_LOGIN_COURTYARD = RuleImage(roi_front=(40,640,100,50), roi_back=(40,640,100,50), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_courtyard.png")
+	# 暂不更新 
+	I_UPDATE_LATER = RuleImage(roi_front=(449,429,166,56), roi_back=(419,414,227,86), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_update_later.png")
+	# 后台更新 
+	I_UPDATE_BACKGROUND = RuleImage(roi_front=(671,430,166,56), roi_back=(643,415,227,86), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_update_background.png")
 
 
 	# Ocr Rule Assets

@@ -151,5 +151,23 @@
     "method": "Template matching",
     "threshold": 0.8,
     "description": "庭院卷轴收起状态标志(移植自mine)"
+  },
+  {
+    "itemName": "update_later",
+    "imageName": "login_update_later.png",
+    "roiFront": "449,429,166,56",
+    "roiBack": "419,414,227,86",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "暂不更新"
+  },
+  {
+    "itemName": "update_background",
+    "imageName": "login_update_background.png",
+    "roiFront": "671,430,166,56",
+    "roiBack": "643,415,227,86",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "后台更新"
   }
 ]
