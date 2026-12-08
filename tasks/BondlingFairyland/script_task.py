@@ -728,7 +728,7 @@ class ScriptTask(GameUi, GeneralInvite, GeneralRoom, BondlingBattle, SwitchSoul,
             self.screenshot()
             if count >= 3:
                 return False
-            if not self.appear(self.I_BF_SEARSH):
+            if not self.appear(self.I_BF_SEARSH) and not self.appear(self.I_RALLY_LATER):
                 return True
             if self.appear_then_click(self.I_UI_CONFIRM, interval=1):
                 continue

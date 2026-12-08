@@ -88,5 +88,14 @@
     "method": "Template matching",
     "threshold": 0.8,
     "description": "镇墓兽"
+  },
+  {
+    "itemName": "rally_later",
+    "imageName": "bf_rally_later.png",
+    "roiFront": "403,592,176,53",
+    "roiBack": "367,574,254,88",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "稍后集结"
   }
 ]
