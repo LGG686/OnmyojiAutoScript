@@ -2,101 +2,101 @@
   {
     "itemName": "bf_searsh",
     "imageName": "bf_bf_searsh.png",
-    "profile": "High",
     "roiFront": "1144,580,88,85",
     "roiBack": "1102,531,176,188",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "探查按钮"
   },
   {
     "itemName": "bf_lock",
     "imageName": "bf_bf_lock.png",
-    "profile": "High",
-    "roiFront": "826,653,24,26",
-    "roiBack": "826,653,24,26",
+    "roiFront": "824,658,24,26",
+    "roiBack": "797,639,208,66",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "description"
   },
   {
     "itemName": "bf_unlock",
     "imageName": "bf_bf_unlock.png",
-    "profile": "High",
-    "roiFront": "822,651,28,28",
-    "roiBack": "822,651,28,28",
+    "roiFront": "824,653,28,28",
+    "roiBack": "798,635,207,68",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "description"
   },
   {
     "itemName": "bf_store",
     "imageName": "bf_bf_store.png",
-    "profile": "High",
     "roiFront": "261,632,57,57",
     "roiBack": "261,632,57,57",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "description"
   },
   {
     "itemName": "bf_records",
     "imageName": "bf_bf_records.png",
-    "profile": "High",
-    "roiFront": "1028,566,43,42",
-    "roiBack": "1028,566,43,42",
+    "roiFront": "1039,567,43,42",
+    "roiBack": "1010,535,92,102",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "点击式神录"
   },
   {
     "itemName": "bf_local_1_azure_basan",
     "imageName": "bf_bf_local_1_azure_basan.png",
-    "profile": "High",
     "roiFront": "237,536,28,25",
     "roiBack": "225,523,53,50",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "左边第一个球：截屏的时候是火灵"
   },
   {
     "itemName": "bf_local_2_snowball",
     "imageName": "bf_bf_local_2_snowball.png",
-    "profile": "High",
     "roiFront": "418,490,24,25",
     "roiBack": "406,475,53,50",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "第二个，茨球"
   },
   {
     "itemName": "bf_local_3_little_kuro",
     "imageName": "bf_bf_local_3_little_kuro.png",
-    "profile": "High",
     "roiFront": "704,509,29,26",
     "roiBack": "690,492,62,58",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "截图时是小黑"
   },
   {
     "itemName": "bf_local_4_none",
     "imageName": "bf_bf_local_4_none.png",
-    "profile": "High",
     "roiFront": "911,488,26,25",
     "roiBack": "899,468,53,56",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "description"
   },
   {
     "itemName": "bf_local_5_tomb_guard",
     "imageName": "bf_bf_local_5_tomb_guard.png",
-    "profile": "High",
     "roiFront": "1039,487,31,31",
     "roiBack": "1026,481,56,51",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "镇墓兽"
   }
 ]

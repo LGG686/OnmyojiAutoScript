@@ -14,17 +14,15 @@ class BondlingFairylandAssets:
 
 	# Image Rule Assets
 	# 挑战 
-	I_BALL_FIRE = RuleImage(roi_front=(1140,575,100,100), roi_back=(1140,575,100,100), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/ball/ball_ball_fire.png")
+	I_BALL_FIRE = RuleImage(roi_front=(1124,574,100,100), roi_back=(1110,547,143,153), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/ball/ball_ball_fire.png")
 	# description 
-	I_BALL_UNLOCK = RuleImage(roi_front=(714,637,31,33), roi_back=(714,637,31,33), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/ball/ball_ball_unlock.png")
+	I_BALL_UNLOCK = RuleImage(roi_front=(717,634,31,33), roi_back=(636,622,292,72), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/ball/ball_ball_unlock.png")
 	# description 
-	I_BALL_LOCK = RuleImage(roi_front=(715,637,29,32), roi_back=(715,637,29,32), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/ball/ball_ball_lock.png")
-	# 点击式神录 
-	I_BALL_RECORDS = RuleImage(roi_front=(856,566,38,39), roi_back=(856,566,38,39), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/ball/ball_ball_records.png")
+	I_BALL_LOCK = RuleImage(roi_front=(707,637,29,32), roi_back=(610,615,276,84), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/ball/ball_ball_lock.png")
 	# 求援 
-	I_BALL_HELP = RuleImage(roi_front=(963,571,100,100), roi_back=(963,571,100,100), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/ball/ball_ball_help.png")
+	I_BALL_HELP = RuleImage(roi_front=(964,568,100,100), roi_back=(921,536,197,179), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/ball/ball_ball_help.png")
 	# 契灵创建队伍 
-	I_CREATE_TEAM = RuleImage(roi_front=(569,491,141,50), roi_back=(569,491,141,50), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/ball/ball_create_team.png")
+	I_CREATE_TEAM = RuleImage(roi_front=(559,484,141,50), roi_back=(527,429,226,154), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/ball/ball_create_team.png")
 	# 地域 
 	I_BALL_AREA = RuleImage(roi_front=(61,631,50,48), roi_back=(8,582,138,137), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/ball/ball_ball_area.png")
 	# 地域页面 
@@ -48,19 +46,23 @@ class BondlingFairylandAssets:
 	C_AREA_2 = RuleClick(roi_front=(689,118,121,77), roi_back=(0,0,100,100), name="area_2")
 	# 平安京地域
 	C_AREA_1 = RuleClick(roi_front=(628,314,108,137), roi_back=(0,0,100,100), name="area_1")
+	# 结算页左侧随机点击
+	C_BF_RANDOM_LEFT = RuleClick(roi_front=(152,175,68,243), roi_back=(152,175,68,243), profile="High", name="bf_random_left")
+	# 结算页右侧随机点击
+	C_BF_RANDOM_RIGHT = RuleClick(roi_front=(1037,146,69,250), roi_back=(1037,146,69,250), profile="High", name="bf_random_right")
 
 
 	# Image Rule Assets
 	# 探查按钮 
 	I_BF_SEARSH = RuleImage(roi_front=(1144,580,88,85), roi_back=(1102,531,176,188), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/bf/bf_bf_searsh.png")
 	# description 
-	I_BF_LOCK = RuleImage(roi_front=(826,653,24,26), roi_back=(826,653,24,26), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/bf/bf_bf_lock.png")
+	I_BF_LOCK = RuleImage(roi_front=(824,658,24,26), roi_back=(797,639,208,66), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/bf/bf_bf_lock.png")
 	# description 
-	I_BF_UNLOCK = RuleImage(roi_front=(822,651,28,28), roi_back=(822,651,28,28), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/bf/bf_bf_unlock.png")
+	I_BF_UNLOCK = RuleImage(roi_front=(824,653,28,28), roi_back=(798,635,207,68), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/bf/bf_bf_unlock.png")
 	# description 
 	I_BF_STORE = RuleImage(roi_front=(261,632,57,57), roi_back=(261,632,57,57), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/bf/bf_bf_store.png")
 	# 点击式神录 
-	I_BF_RECORDS = RuleImage(roi_front=(1028,566,43,42), roi_back=(1028,566,43,42), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/bf/bf_bf_records.png")
+	I_BF_RECORDS = RuleImage(roi_front=(1039,567,43,42), roi_back=(1010,535,92,102), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/bf/bf_bf_records.png")
 	# 左边第一个球：截屏的时候是火灵 
 	I_BF_LOCAL_1_AZURE_BASAN = RuleImage(roi_front=(237,536,28,25), roi_back=(225,523,53,50), threshold=0.8, method="Template matching", profile="High", file="./tasks/BondlingFairyland/bf/bf_bf_local_1_azure_basan.png")
 	# 第二个，茨球 

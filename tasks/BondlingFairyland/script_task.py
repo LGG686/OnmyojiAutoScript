@@ -19,7 +19,7 @@ from tasks.Component.GeneralBattle.general_battle import BattleAction, BattleCon
 from tasks.Component.GeneralInvite.general_invite import GeneralInvite
 from tasks.Component.GeneralRoom.general_room import GeneralRoom
 from tasks.Component.SwitchSoul.switch_soul import SwitchSoul, switch_parser
-from tasks.GameUi.default_pages import page_battle_result, random_click
+from tasks.GameUi.default_pages import page_battle_result, settlement_random_click
 from tasks.GameUi.game_ui import GameUi
 from tasks.GameUi.matcher import any_of
 from tasks.GameUi.page import page_main, page_bondling_fairyland, page_shikigami_records, page_mall, page_mall_recommend
@@ -73,8 +73,13 @@ class ScriptTask(GameUi, GeneralInvite, GeneralRoom, GeneralBattle, SwitchSoul, 
             clicked = self._handle_battle_fail_abandon()
         context.is_win = self.appear(self.I_CAP_SUCCESS) or self.appear(self.I_BATTLE_SUCCESS)
         if not clicked:
-            self.click(random_click(), interval=1.2)
+            self.click(self._battle_settlement_click(), interval=1.2)
         return BattleAction.CONTINUE
+
+    def _battle_settlement_click(self):
+        """结契结算/奖励页使用契灵自定义的左右安全区。"""
+        return settlement_random_click(
+            random.choice((self.C_BF_RANDOM_LEFT, self.C_BF_RANDOM_RIGHT)))
 
     def _handle_battle_fail_abandon(self, timeout: float = 3.0, max_attempts: int = 3) -> bool:
         """等待并点击“放弃结契”，确认按钮消失后再继续处理结算页。"""
@@ -236,8 +241,8 @@ class ScriptTask(GameUi, GeneralInvite, GeneralRoom, GeneralBattle, SwitchSoul, 
                         if cu <= 0 and total == 99:
                             logger.info('ball is not enough')
                             return False
-                        # 结算随机点击可能误开结契设置弹窗，模态会吞掉求援点击，先关掉再重试
-                        if self.appear_then_click(self.I_CAPTION_ENSURE, interval=1):
+                        # 结算随机点击可能误开结契设置弹窗/术印联结，模态会吞掉求援点击，先关掉再重试
+                        if self.appear_then_click(self.I_CAPTION_ENSURE, interval=1) or self.appear_then_click(self.I_UI_BACK_RED, interval=1):
                             continue
                         if self.appear_then_click(self.I_BALL_HELP, interval=2):
                             sleep(1)
@@ -255,10 +260,13 @@ class ScriptTask(GameUi, GeneralInvite, GeneralRoom, GeneralBattle, SwitchSoul, 
 
             if self.current_count >= self.limit_count:
                 if self.appear(self.I_GI_IN_ROOM):
-                    # 次数达到也要邀请好友进房间,然后退出,不然队员无法判断是否完成契灵,出现异常
-                    self.invite_friends(self.config.bondling_fairyland.invite_config)
-                    # 等待三秒让队员进房间,避免队员没进房间出现异常
-                    sleep(3)
+                    # 交换身份模式下双方靠各自的次数自行切换身份, 这里补邀只会把邀请弹窗砸到对面刚建好的房间
+                    if self.config.bondling_fairyland.bondling_config.user_status not in (
+                            UserStatus.handoff1, UserStatus.handoff2):
+                        # 次数达到也要邀请好友进房间,然后退出,不然队员无法判断是否完成契灵,出现异常
+                        self.invite_friends(self.config.bondling_fairyland.invite_config)
+                        # 等待三秒让队员进房间,避免队员没进房间出现异常
+                        sleep(3)
                     logger.info(f'契灵次数:{self.current_count}已完成,退出')
                     break
 
@@ -272,8 +280,7 @@ class ScriptTask(GameUi, GeneralInvite, GeneralRoom, GeneralBattle, SwitchSoul, 
                     break
                 # 点击挑战
                 if not is_first:
-                    if self.run_invite(config=self.config.bondling_fairyland.invite_config,
-                                       invite_delay=8):
+                    if self.run_invite(config=self.config.bondling_fairyland.invite_config):
                         success = self.run_general_battle(self.config.bondling_fairyland.battle_config)
                         is_first = False
                     else:

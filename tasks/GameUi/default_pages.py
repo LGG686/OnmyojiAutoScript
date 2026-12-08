@@ -24,6 +24,7 @@ from module.atom.click import RuleClick
 from module.base.timer import Timer
 from tasks.Component.GeneralBattle.assets import GeneralBattleAssets
 from tasks.Component.RightActivity.assets import RightActivityAssets
+from tasks.BondlingFairyland.assets import BondlingFairylandAssets
 from tasks.Chess.assets import ChessAssets
 from tasks.Component.Login.service import LoginService
 from tasks.DailyTrifles.assets import DailyTriflesAssets
@@ -482,6 +483,12 @@ page_exploration.connect(
     page_bondling_fairyland,
     GameUiAssets.I_EXPLORATION_GOTO_BONDLING_FAIRYLAND,
     key="page_exploration->page_bondling_fairyland",
+)
+# 契灵主界面上的式神录入口；只给出向边，返回统一走 page_shikigami_records->page_main
+page_bondling_fairyland.connect(
+    page_shikigami_records,
+    BondlingFairylandAssets.I_BF_RECORDS,
+    key="page_bondling_fairyland->page_shikigami_records",
 )
 
 page_hero_test = Page(GameUiAssets.I_CHECK_HERO_TEST, category="global")
