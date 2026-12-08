@@ -7,6 +7,6 @@ network:
     - api.minimaxi.com
     - opencode.ai
     - api.deepseek.com
-    - ai-pixel.online
+    - api.relaycore.cn
     - api.commandcode.ai
 ---
