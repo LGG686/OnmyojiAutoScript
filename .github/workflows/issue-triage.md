@@ -38,10 +38,10 @@ safe-outputs:
   add-labels:
     allowed: [bug, enhancement, question, other]
     max: 2
-    target: triggering
+    target: ${{ github.event.issue.number || inputs.issue_number }}
   add-comment:
     max: 1
-    target: triggering
+    target: ${{ github.event.issue.number || inputs.issue_number }}
   call-workflow:
     - issue-handle-bug
     - issue-handle-enhancement
