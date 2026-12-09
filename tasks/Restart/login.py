@@ -166,8 +166,8 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
                 # https://github.com/runhey/OnmyojiAutoScript/issues/585
                 self.device.click(x=106, y=535)
                 
-            # Accept either age-rating badge used by the login screen.
-            if not (self.appear(self.I_LOGIN_8) or self.appear(self.I_LOGIN_16)):
+            # Accept the 16+ age-rating badge used by the current login screen.
+            if not self.appear(self.I_LOGIN_16):
                 continue
             
             # 登录体验服时，点击“进入游戏”速度过快，可能会出现体验服的弹窗
