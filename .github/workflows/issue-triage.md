@@ -48,7 +48,7 @@ safe-outputs:
     - issue-handle-question
     - issue-handle-other
 
-timeout-minutes: 5
+timeout-minutes: 15
 ---
 
 # Issue Triage Agent
