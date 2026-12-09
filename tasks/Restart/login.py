@@ -7,6 +7,7 @@ from module.exception import RequestHumanTakeover, GameTooManyClickError, GameSt
 from module.logger import logger
 from tasks.Restart.assets import RestartAssets
 from tasks.GameUi.assets import GameUiAssets
+from tasks.Component.SwitchAccount.assets import SwitchAccountAssets
 from tasks.Component.GeneralBuff.assets import GeneralBuffAssets
 from tasks.base_task import BaseTask
 import time
@@ -314,6 +315,10 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
                 self.click(self.I_LOGIN_RED_CLOSE, interval=2)
                 timer_harvest.reset()
                 continue
+            # 误点击到用户中心
+            if self.appear_then_click(self.I_UI_BACK_GRAY, interval=2):
+                timer_harvest.reset()
+                continue
 
             # 五秒内没有发现任何奖励，退出
             if not timer_harvest.started():
@@ -332,6 +337,10 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
                 not self.appear(self.I_HARVEST_MAIL_COPY):
             if not self.appear(self.I_READ_ALL_MAIL):
                 return False
+        # https://github.com/nearaura/OnmyojiAutoScript/issues/61
+        if self.appear(SwitchAccountAssets.I_SA_USER_CENTER_PROFILE) or \
+                self.appear(SwitchAccountAssets.I_SA_SWITCH_ACCOUNT_BTN):
+            return False
         logger.info('Harvest mail')
         open_mail_timer = Timer(15).start()
         while 1:

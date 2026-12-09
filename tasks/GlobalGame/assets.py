@@ -51,6 +51,8 @@ class GlobalGameAssets:
 	I_UI_REWARD = RuleImage(roi_front=(530,126,211,66), roi_back=(464,69,352,303), threshold=0.73, method="Template matching", file="./tasks/GlobalGame/ui/ui_ui_reward.png")
 	# description 
 	I_UI_BACK_RED = RuleImage(roi_front=(1041,111,34,38), roi_back=(877,15,383,254), threshold=0.8, method="Template matching", file="./tasks/GlobalGame/ui/ui_ui_back_red.png")
+	# 用户中心关闭按钮（灰色 X） 
+	I_UI_BACK_GRAY = RuleImage(roi_front=(1046,108,36,36), roi_back=(1030,95,70,60), threshold=0.85, method="Template matching", file="./tasks/GlobalGame/ui/ui_ui_back_gray.png")
 	# description 
 	I_UI_BACK_YELLOW = RuleImage(roi_front=(26,17,47,46), roi_back=(0,0,100,100), threshold=0.8, method="Template matching", file="./tasks/GlobalGame/ui/ui_ui_back_yellow.png")
 	# description 
