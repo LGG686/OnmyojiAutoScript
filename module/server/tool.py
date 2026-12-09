@@ -752,27 +752,27 @@ class AnnotatorManager:
         )
 
     @staticmethod
-    def _parse_scatter_polygon(value: Any) -> list[list[int]]:
-        """校验截图工具提交的点击多边形，并转换为像素整数坐标。"""
+    def _parse_scatter_polygon(value: Any, label: str = "多边形") -> list[list[int]]:
+        """校验截图工具提交的单个点击环，并转换为像素整数坐标。"""
         if not isinstance(value, (list, tuple)) or len(value) < 3:
-            raise AnnotatorError("invalid_polygon", "多边形至少需要三个顶点", 400)
+            raise AnnotatorError("invalid_polygon", f"{label}至少需要三个顶点", 400)
 
         points: list[list[int]] = []
         for point in value:
             if not isinstance(point, (list, tuple)) or len(point) != 2:
-                raise AnnotatorError("invalid_polygon", "多边形顶点必须是 [x, y]", 400)
+                raise AnnotatorError("invalid_polygon", f"{label}顶点必须是 [x, y]", 400)
             try:
                 x, y = float(point[0]), float(point[1])
             except (TypeError, ValueError) as exc:
-                raise AnnotatorError("invalid_polygon", "多边形顶点必须是数字", 400) from exc
+                raise AnnotatorError("invalid_polygon", f"{label}顶点必须是数字", 400) from exc
             if not math.isfinite(x) or not math.isfinite(y):
-                raise AnnotatorError("invalid_polygon", "多边形顶点必须是有限数字", 400)
+                raise AnnotatorError("invalid_polygon", f"{label}顶点必须是有限数字", 400)
             points.append([round(x), round(y)])
 
         if len({tuple(point) for point in points}) < 3:
-            raise AnnotatorError("invalid_polygon", "多边形至少需要三个不同顶点", 400)
+            raise AnnotatorError("invalid_polygon", f"{label}至少需要三个不同顶点", 400)
         if any(points[index] == points[(index + 1) % len(points)] for index in range(len(points))):
-            raise AnnotatorError("invalid_polygon", "多边形不能包含连续重复顶点", 400)
+            raise AnnotatorError("invalid_polygon", f"{label}不能包含连续重复顶点", 400)
         for first_index in range(len(points)):
             first_next = (first_index + 1) % len(points)
             for second_index in range(first_index + 1, len(points)):
@@ -785,20 +785,49 @@ class AnnotatorManager:
                     points[second_index],
                     points[second_next],
                 ):
-                    raise AnnotatorError("invalid_polygon", "多边形边线不能相交", 400)
+                    raise AnnotatorError("invalid_polygon", f"{label}边线不能相交", 400)
         area_twice = sum(
             points[index][0] * points[(index + 1) % len(points)][1]
             - points[(index + 1) % len(points)][0] * points[index][1]
             for index in range(len(points))
         )
         if area_twice == 0:
-            raise AnnotatorError("invalid_polygon", "多边形面积必须大于 0", 400)
+            raise AnnotatorError("invalid_polygon", f"{label}面积必须大于 0", 400)
         return points
 
     @staticmethod
-    def _polygon_bounding_roi(points: list[list[int]]) -> str:
-        xs = [point[0] for point in points]
-        ys = [point[1] for point in points]
+    def _parse_scatter_rings(value: Any, label: str) -> list[list[list[int]]]:
+        """校验一组环：每一项都按单环规则校验，互不要求相交关系。"""
+        if not isinstance(value, (list, tuple)) or not value:
+            raise AnnotatorError("invalid_polygon", f"{label}不能为空", 400)
+        return [
+            AnnotatorManager._parse_scatter_polygon(ring, f"{label}第 {index + 1} 块")
+            for index, ring in enumerate(value)
+        ]
+
+    @classmethod
+    def _parse_scatter_area(cls, rule: dict[str, Any]) -> tuple[list[list[list[int]]], list[list[list[int]]]]:
+        """归一出可点区域环列表与洞环列表，兼容旧的单环 polygon 字段。"""
+        polygons = rule.get("polygons")
+        polygon = rule.get("polygon")
+        if polygons:
+            rings = cls._parse_scatter_rings(polygons, "可点区域")
+        elif polygon:
+            rings = [cls._parse_scatter_polygon(polygon, "可点区域")]
+        else:
+            raise AnnotatorError("invalid_polygon", "散点规则缺少 polygon 或 polygons", 400)
+        holes_value = rule.get("holes")
+        if holes_value:
+            holes = cls._parse_scatter_rings(holes_value, "洞")
+        else:
+            holes = []
+        return rings, holes
+
+    @staticmethod
+    def _rings_bounding_roi(rings: list[list[list[int]]]) -> str:
+        """多块并集的包围盒：所有可点区域的整体外框。"""
+        xs = [point[0] for ring in rings for point in ring]
+        ys = [point[1] for ring in rings for point in ring]
         return f"{min(xs)},{min(ys)},{max(xs) - min(xs) + 1},{max(ys) - min(ys) + 1}"
 
     def _normalize_image_rules(self, rules: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -923,17 +952,24 @@ class AnnotatorManager:
                 raise AnnotatorError("invalid_rule", f"第 {index + 1} 条散点规则 focusCount 非法", 400) from exc
             if focus_count <= 0:
                 raise AnnotatorError("invalid_rule", f"第 {index + 1} 条散点规则 focusCount 必须大于 0", 400)
-            polygon = self._parse_scatter_polygon(rule.get("polygon"))
-            bounding_roi = self._polygon_bounding_roi(polygon)
-            normalized.append({
+            polygons, holes = self._parse_scatter_area(rule)
+            bounding_roi = self._rings_bounding_roi(polygons)
+            payload = {
                 "itemName": item_name,
                 "roiFront": bounding_roi,
                 "roiBack": bounding_roi,
-                "polygon": polygon,
                 "focusCount": focus_count,
                 "functional": bool(rule.get("functional", False)),
                 "description": str(rule.get("description", "")).strip(),
-            })
+            }
+            # 单块且无洞时继续写 polygon，保持旧文件格式不变。
+            if len(polygons) == 1 and not holes:
+                payload["polygon"] = polygons[0]
+            else:
+                payload["polygons"] = polygons
+                if holes:
+                    payload["holes"] = holes
+            normalized.append(payload)
         return normalized
 
     def _normalize_swipe_rules(self, rules: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -1172,7 +1208,7 @@ class AnnotatorManager:
                 return "long_click"
             if "mode" in item:
                 return "swipe"
-            if "polygon" in item:
+            if "polygon" in item or "polygons" in item:
                 return "scatter"
             return "click"
         return "unknown"
@@ -1250,17 +1286,22 @@ class AnnotatorManager:
                         }
                     )
                 elif rule_type == "scatter":
-                    rules.append(
-                        {
-                            "itemName": str(item.get("itemName", "")),
-                            "roiFront": str(item.get("roiFront", "0,0,100,100")),
-                            "roiBack": str(item.get("roiBack", "0,0,100,100")),
-                            "polygon": item.get("polygon", []),
-                            "focusCount": item.get("focusCount", 8),
-                            "functional": bool(item.get("functional", False)),
-                            "description": str(item.get("description", "")),
-                        }
-                    )
+                    item_rule = {
+                        "itemName": str(item.get("itemName", "")),
+                        "roiFront": str(item.get("roiFront", "0,0,100,100")),
+                        "roiBack": str(item.get("roiBack", "0,0,100,100")),
+                        "focusCount": item.get("focusCount", 8),
+                        "functional": bool(item.get("functional", False)),
+                        "description": str(item.get("description", "")),
+                    }
+                    # 多块 / 带洞的资产原样带出，避免标注保存时只剩一块。
+                    if item.get("polygons"):
+                        item_rule["polygons"] = item["polygons"]
+                    else:
+                        item_rule["polygon"] = item.get("polygon", [])
+                    if item.get("holes"):
+                        item_rule["holes"] = item["holes"]
+                    rules.append(item_rule)
                 elif rule_type == "swipe":
                     rules.append(
                         {

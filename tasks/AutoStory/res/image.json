@@ -148,5 +148,15 @@
     "threshold": 0.8,
     "profile": "High",
     "description": "跳过式神故事动画"
+  },
+  {
+    "itemName": "confirm",
+    "imageName": "res_confirm.png",
+    "roiFront": "732,383,83,43",
+    "roiBack": "330,228,615,286",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "战斗前确认按钮"
   }
 ]

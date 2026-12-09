@@ -169,6 +169,70 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* 非当前编辑的区域：虚线淡显，只作参考，不接收鼠标事件。 */
+.polygon-path.inactive {
+  fill: rgba(90, 160, 255, 0.12);
+  stroke: rgba(90, 160, 255, 0.85);
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+
+/* 洞：暖色斜线填充，和蓝色可点区域形成强对比；编辑中的洞用实线。 */
+.polygon-path.hole {
+  fill: rgba(255, 176, 66, 0.16);
+  stroke: #ffb042;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  pointer-events: none;
+}
+
+.polygon-path.hole:not(.inactive) {
+  stroke-dasharray: none;
+}
+
+.polygon-ring-divider {
+  align-self: center;
+  padding: 0 4px;
+  color: #ffb042;
+  font-size: 11px;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.polygon-ring-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.polygon-ring-tab {
+  padding: 2px 8px;
+  border: 1px solid var(--border-muted, #555);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* 洞标签用暖色区分，避免和可点区域的标签混在一起。 */
+.polygon-ring-tab.hole {
+  border-color: rgba(255, 176, 66, 0.65);
+  color: #ffca7a;
+}
+
+.polygon-ring-tab.hole.active {
+  border-color: #ffb042;
+  color: #ffd79b;
+  background: rgba(255, 176, 66, 0.16);
+}
+
+.polygon-ring-tab.active {
+  border-color: #ff6b6b;
+  color: #ff9b9b;
+  background: rgba(255, 107, 107, 0.14);
+}
+
 .polygon-vertex {
   fill: #fff;
   stroke: #ff6b6b;

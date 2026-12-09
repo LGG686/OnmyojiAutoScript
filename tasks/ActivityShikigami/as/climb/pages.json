@@ -2,7 +2,7 @@
   {
     "itemName": "to_battle_main",
     "imageName": "as_to_battle_main.png",
-    "roiFront": "261,201,31,133",
+    "roiFront": "299,294,24,56",
     "roiBack": "179,146,265,255",
     "method": "Template matching",
     "threshold": 0.8,
@@ -12,7 +12,7 @@
   {
     "itemName": "to_battle_boss",
     "imageName": "as_to_battle_boss.png",
-    "roiFront": "970,238,36,137",
+    "roiFront": "1011,333,26,51",
     "roiBack": "885,196,271,292",
     "method": "Template matching",
     "threshold": 0.8,
@@ -82,7 +82,7 @@
   {
     "itemName": "to_battle_ap",
     "imageName": "climb_to_battle_ap.png",
-    "roiFront": "210,401,37,132",
+    "roiFront": "250,497,22,49",
     "roiBack": "132,173,290,444",
     "method": "Template matching",
     "threshold": 0.8,

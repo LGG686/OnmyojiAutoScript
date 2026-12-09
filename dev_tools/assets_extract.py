@@ -155,18 +155,42 @@ class ScatterExtractor:
     @staticmethod
     def extract_item(item) -> str:
         description = f'\t# {item["description"]} \n'
-        points = ", ".join(
-            f"({int(x)}, {int(y)})"
-            for x, y in item["polygon"]
-        )
-        name = f'\tC_{name_transform(item["itemName"])} = RuleScatter(' \
-               f'roi_front=({item["roiFront"]}), ' \
-               f'roi_back=({item["roiBack"]}), ' \
-               f'polygon=[{points}], ' \
-               f'focus_count={int(item["focusCount"])}, ' \
-               f'functional={bool(item.get("functional", False))}, ' \
-               f'name="{item["itemName"]}")\n'
-        return description + name
+        rings = ScatterExtractor._rings_of(item)
+        holes = item.get("holes") or []
+        args = f'roi_front=({item["roiFront"]}), roi_back=({item["roiBack"]}), '
+        if len(rings) == 1 and not holes:
+            args += f'polygon=[{ScatterExtractor._ring_text(rings[0])}], '
+        else:
+            args += 'polygons=[' \
+                + ", ".join(f"[{ScatterExtractor._ring_text(ring)}]" for ring in rings) \
+                + '], '
+            if holes:
+                args += 'holes=[' \
+                    + ", ".join(f"[{ScatterExtractor._ring_text(ring)}]" for ring in holes) \
+                    + '], '
+        args += f'focus_count={int(item["focusCount"])}, ' \
+                f'functional={bool(item.get("functional", False))}, ' \
+                f'name="{item["itemName"]}")\n'
+        return description + f'\tC_{name_transform(item["itemName"])} = RuleScatter({args}'
+
+    @staticmethod
+    def _ring_text(ring) -> str:
+        return ", ".join(f"({int(x)}, {int(y)})" for x, y in ring)
+
+    @staticmethod
+    def _rings_of(item) -> list:
+        """polygon 单环与 polygons 多环都归一成环列表。"""
+        rings = item.get("polygons")
+        if rings:
+            return list(rings)
+        polygon = item.get("polygon")
+        if not polygon:
+            raise ValueError(f'scatter item {item.get("itemName")} 缺少 polygon')
+        first = polygon[0]
+        if isinstance(first, (list, tuple)) and len(first) == 2 \
+                and all(isinstance(value, (int, float)) for value in first):
+            return [list(polygon)]
+        return list(polygon)
 
 
 class LongClickExtractor:
@@ -383,14 +407,14 @@ class AssetsExtractor:
         return (
             all(key in item for key in ('itemName', 'roiFront', 'roiBack'))
             and not any(key in item for key in (
-                'imageName', 'polygon', 'duration', 'mode', 'keyword',
+                'imageName', 'polygon', 'polygons', 'holes', 'duration', 'mode', 'keyword',
             ))
         )
 
     @classmethod
     def is_scatter_file(cls, data: list) -> bool:
         item = data[0]
-        return 'polygon' in item
+        return 'polygon' in item or 'polygons' in item
 
     @classmethod
     def is_long_click_file(cls, data: list) -> bool:

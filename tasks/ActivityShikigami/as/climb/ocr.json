@@ -10,8 +10,8 @@
   },
   {
     "itemName": "remain_boss",
-    "roiFront": "1189,669,78,30",
-    "roiBack": "1189,669,78,30",
+    "roiFront": "1170,671,90,31",
+    "roiBack": "1170,671,90,31",
     "mode": "DigitCounter",
     "method": "Default",
     "keyword": "",

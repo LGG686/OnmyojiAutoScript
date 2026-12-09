@@ -8,7 +8,12 @@ from module.atom.click import RuleClick
 
 
 class RuleScatter(RuleClick):
-    """在多边形内按延迟生成的多个重心进行时序正态点击。"""
+    """在多边形内按延迟生成的多个重心进行时序正态点击。
+
+    可点区域由若干闭合环的并集组成（``polygon`` 单环或 ``polygons`` 多环），
+    再减去若干闭合洞（``holes``）。多个互不相连的区域（例如左下角挖空后
+    断开的安全区）以及被包围的内岛都可以用一条规则表达。
+    """
 
     _CLICKS_PER_FOCUS = 50
     _FUNCTIONAL_HISTORY_WEIGHT = 0.75
@@ -27,10 +32,12 @@ class RuleScatter(RuleClick):
         self,
         roi_front: tuple,
         roi_back: tuple,
-        polygon: list[tuple[int, int]] | tuple[tuple[int, int], ...],
-        focus_count: int,
+        polygon=None,
+        focus_count: int = 1,
         functional: bool = False,
         name: str = None,
+        polygons=None,
+        holes=None,
     ) -> None:
         super().__init__(
             roi_front=roi_front,
@@ -41,15 +48,34 @@ class RuleScatter(RuleClick):
         if isinstance(focus_count, bool) or not isinstance(focus_count, int) \
                 or focus_count <= 0:
             raise ValueError('focus_count must be a positive integer')
-        self.polygon = self._normalize_polygon(polygon)
+        self._rings = self._normalize_rings(polygon, polygons)
+        if not self._rings:
+            raise ValueError('RuleScatter requires at least one polygon')
+        self._holes = self._normalize_rings(holes, None)
         self.focus_count = focus_count
         # 结算点击会浅拷贝规则，可变状态确保拷贝仍累计同一任务的点击。
         self._scatter_state = {
             'focuses': [],
+            'focus_rings': [],
             'focus_click_counts': [],
+            'focus_radii': [],
             'click_count': 0,
-            'max_radius': None,
         }
+
+    @property
+    def polygon(self) -> tuple:
+        """兼容单环读取：返回第一块可点区域的顶点。"""
+        return self._rings[0]
+
+    @property
+    def rings(self) -> tuple:
+        """全部可点区域，任意一块命中即视为落在区内。"""
+        return self._rings
+
+    @property
+    def holes(self) -> tuple:
+        """需要排除的洞，命中任意一个即视为落在区外。"""
+        return self._holes
 
     @classmethod
     def begin_task(cls, task_name: str) -> None:
@@ -63,9 +89,10 @@ class RuleScatter(RuleClick):
         self._scatter_state.clear()
         self._scatter_state.update(
             focuses=[],
+            focus_rings=[],
             focus_click_counts=[],
+            focus_radii=[],
             click_count=0,
-            max_radius=None,
         )
 
     @classmethod
@@ -99,11 +126,48 @@ class RuleScatter(RuleClick):
         target_y = min(720, max(0, origin_y + y))
         dx, dy = target_x - origin_x, target_y - origin_y
         self.roi_front = target_x, target_y, width, height
-        self.polygon = tuple((px + dx, py + dy) for px, py in self.polygon)
+        self._rings = tuple(
+            tuple((px + dx, py + dy) for px, py in ring)
+            for ring in self._rings
+        )
+        self._holes = tuple(
+            tuple((px + dx, py + dy) for px, py in ring)
+            for ring in self._holes
+        )
         self._scatter_state['focuses'][:] = [
             (focus_x + dx, focus_y + dy)
             for focus_x, focus_y in self._scatter_state['focuses']
         ]
+
+    @classmethod
+    def _normalize_rings(cls, polygon=None, polygons=None) -> tuple:
+        """把 polygon / polygons 归一成环列表；单环与环列表都接受。"""
+        raw: list = []
+        for source in (polygon, polygons):
+            if source is None:
+                continue
+            points = list(source)
+            if not points:
+                continue
+            first = points[0]
+            if cls._is_point(first):
+                raw.append(points)
+            else:
+                raw.extend(points)
+        if not raw:
+            return ()
+        return tuple(cls._normalize_polygon(ring) for ring in raw)
+
+    @staticmethod
+    def _is_point(value) -> bool:
+        try:
+            if len(value) != 2:
+                return False
+            float(value[0])
+            float(value[1])
+        except (TypeError, ValueError):
+            return False
+        return True
 
     @staticmethod
     def _normalize_polygon(polygon):
@@ -115,8 +179,54 @@ class RuleScatter(RuleClick):
             raise ValueError('polygon must contain at least three distinct points')
         return points
 
-    def _uniform_polygon_point(self) -> tuple[float, float]:
-        xs, ys = zip(*self.polygon)
+    @staticmethod
+    def _ring_contains(ring, x: float, y: float) -> bool:
+        inside = False
+        previous_x, previous_y = ring[-1]
+        for current_x, current_y in ring:
+            if (current_y > y) != (previous_y > y):
+                intersect_x = (
+                    (previous_x - current_x) * (y - current_y)
+                    / (previous_y - current_y)
+                    + current_x
+                )
+                if x < intersect_x:
+                    inside = not inside
+            previous_x, previous_y = current_x, current_y
+        return inside
+
+    def _in_hole(self, x: float, y: float) -> bool:
+        return any(
+            self._ring_contains(ring, x, y)
+            for ring in self._holes
+        )
+
+    @staticmethod
+    def _ring_area(ring) -> float:
+        area = 0.0
+        previous_x, previous_y = ring[-1]
+        for current_x, current_y in ring:
+            area += previous_x * current_y - current_x * previous_y
+            previous_x, previous_y = current_x, current_y
+        return abs(area) / 2.0
+
+    def _ring_of_point(self, x: float, y: float) -> int | None:
+        for index, ring in enumerate(self._rings):
+            if self._ring_contains(ring, x, y):
+                return index
+        return None
+
+    def _ring_choice(self) -> int:
+        """按面积权重选一块区域，保证小块不会被大块吞掉。"""
+        areas = np.asarray([self._ring_area(ring) for ring in self._rings], dtype=float)
+        if areas.sum() <= 0:
+            raise ValueError('RuleScatter polygon contains no sampleable point')
+        return int(np.random.choice(len(self._rings), p=areas / areas.sum()))
+
+    def _uniform_ring_point(self, index: int) -> tuple[float, float]:
+        """在指定区域的包围盒内拒绝采样。"""
+        ring = self._rings[index]
+        xs, ys = zip(*ring)
         left, right = float(min(xs)), float(max(xs))
         top, bottom = float(min(ys)), float(max(ys))
         for _ in range(4096):
@@ -124,15 +234,21 @@ class RuleScatter(RuleClick):
                 float(np.random.uniform(left, right)),
                 float(np.random.uniform(top, bottom)),
             )
-            if self._point_in_polygon(*point):
+            if self._ring_contains(ring, *point) and not self._in_hole(*point):
                 return point
+        # 洞几乎覆盖整块区域时退回顶点，顶点一定落在边界上。
+        for x, y in ring:
+            if not self._in_hole(x, y):
+                return float(x), float(y)
         raise ValueError('RuleScatter polygon contains no sampleable point')
 
-    def _history_focus_point(self) -> tuple[float, float] | None:
-        """按功能权重选组，再按时间衰减从框内历史落点中选重心。"""
+    def _history_focus_point(self, index: int) -> tuple[float, float] | None:
+        """按功能权重选组，再按时间衰减从指定区域内的历史落点中选重心。"""
+        ring = self._rings[index]
         history = [
             item for item in self.task_click_history()
-            if self._point_in_polygon(item[0], item[1])
+            if self._ring_contains(ring, item[0], item[1])
+            and not self._in_hole(item[0], item[1])
         ]
         if not history:
             return None
@@ -154,24 +270,29 @@ class RuleScatter(RuleClick):
         selected = source[int(np.random.choice(len(source), p=weights))]
         return float(selected[0]), float(selected[1])
 
-    def _generate_click_focus(self) -> tuple[float, float]:
-        reference = self._history_focus_point()
+    def _generate_click_focus(self) -> tuple[tuple[float, float], int]:
+        # 先定区域，再在区域内找参照点，避免历史落点把重心全拽到同一块。
+        index = self._ring_choice()
+        reference = self._history_focus_point(index)
         if reference is None:
-            return self._uniform_polygon_point()
-        focuses = self._scatter_state['focuses']
-        if not focuses:
-            return reference
+            return self._uniform_ring_point(index), index
+        focus_wrap = self._scatter_state['focuses']
+        if not focus_wrap:
+            return reference, index
 
-        previous_x, previous_y = focuses[-1]
-        target_x, target_y = reference
-        progress = len(focuses) / max(1, self.focus_count - 1)
+        previous_x, previous_y = focus_wrap[-1]
+        progress = len(focus_wrap) / max(1, self.focus_count - 1)
         curve = math.sin(math.pi * min(1.0, progress))
-        width = max(x for x, _ in self.polygon) - min(x for x, _ in self.polygon)
+        xs = [x for x, _ in self._rings[index]]
+        width = max(xs) - min(xs)
         candidate = (
-            previous_x * 0.35 + target_x * 0.65 - width * 0.08 * curve,
-            previous_y * 0.35 + target_y * 0.65,
+            previous_x * 0.35 + reference[0] * 0.65 - width * 0.08 * curve,
+            previous_y * 0.35 + reference[1] * 0.65,
         )
-        return candidate if self._point_in_polygon(*candidate) else reference
+        if self._ring_contains(self._rings[index], *candidate) \
+                and not self._in_hole(*candidate):
+            return candidate, index
+        return reference, index
 
     def _ensure_click_focuses(self) -> None:
         state = self._scatter_state
@@ -180,14 +301,14 @@ class RuleScatter(RuleClick):
             1 + state['click_count'] // self._CLICKS_PER_FOCUS,
         )
         while len(state['focuses']) < desired:
-            focus = self._generate_click_focus()
+            focus, ring_index = self._generate_click_focus()
             state['focuses'].append(focus)
+            state['focus_rings'].append(ring_index)
             state['focus_click_counts'].append(0)
-            if state['max_radius'] is None:
-                state['max_radius'] = max(
-                    math.hypot(focus[0] - x, focus[1] - y)
-                    for x, y in self.polygon
-                )
+            state['focus_radii'].append(max(
+                math.hypot(focus[0] - x, focus[1] - y)
+                for x, y in self._rings[ring_index]
+            ))
 
     def _select_focus_index(self) -> int:
         weights = np.arange(1, len(self._scatter_state['focuses']) + 1, dtype=float)
@@ -221,7 +342,7 @@ class RuleScatter(RuleClick):
 
         # 按整个规则的点击次数收缩，新重心加入时不重新放大范围。
         shrink = 0.5 ** (state['click_count'] / self._SHRINK_HALF_LIFE_CLICKS)
-        radius = max(self._MIN_CLICK_RADIUS, state['max_radius'] * shrink)
+        radius = max(self._MIN_CLICK_RADIUS, state['focus_radii'][index] * shrink)
         allow_outside_polygon = (
             np.random.random() < self._OUTSIDE_POLYGON_PROBABILITY
         )
@@ -267,7 +388,8 @@ class RuleScatter(RuleClick):
         # 临时中心即使在框外，搜索半径也必须能覆盖整个多边形。
         limit = int(math.ceil(max(
             math.hypot(center_x - x, center_y - y)
-            for x, y in self.polygon
+            for ring in self._rings
+            for x, y in ring
         ))) + 1
         for distance in range(1, limit + 1):
             for offset in range(-distance, distance + 1):
@@ -283,16 +405,8 @@ class RuleScatter(RuleClick):
         raise ValueError('RuleScatter polygon contains no integer point')
 
     def _point_in_polygon(self, x: float, y: float) -> bool:
-        inside = False
-        previous_x, previous_y = self.polygon[-1]
-        for current_x, current_y in self.polygon:
-            if (current_y > y) != (previous_y > y):
-                intersect_x = (
-                    (previous_x - current_x) * (y - current_y)
-                    / (previous_y - current_y)
-                    + current_x
-                )
-                if x < intersect_x:
-                    inside = not inside
-            previous_x, previous_y = current_x, current_y
-        return inside
+        """落在任一块可点区域内且不落在任何洞里。"""
+        return (
+            self._ring_of_point(x, y) is not None
+            and not self._in_hole(x, y)
+        )

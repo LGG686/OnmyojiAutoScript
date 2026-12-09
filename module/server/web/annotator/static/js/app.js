@@ -52,6 +52,9 @@
     polygonContinueDrawing: false,
     polygonSelecting: false,
     polygonSelectedIndex: -1,
+    polygonRingIndex: 0,
+    // 当前编辑的环属于可点区域（polygon）还是挖掉的洞（hole）。
+    polygonRingKind: "polygon",
     polygonDragPointerId: null,
 
     imagePreviewCache: new Map(),
@@ -107,6 +110,7 @@
     testRoiFront: document.getElementById("testRoiFront"),
     testRoiBack: document.getElementById("testRoiBack"),
     polygonOverlay: document.getElementById("polygonOverlay"),
+    polygonExtraPaths: document.getElementById("polygonExtraPaths"),
     polygonPath: document.getElementById("polygonPath"),
     polygonVertices: document.getElementById("polygonVertices"),
     polygonToolbar: document.getElementById("polygonToolbar"),
@@ -116,6 +120,10 @@
     polygonContinueBtn: document.getElementById("polygonContinueBtn"),
     polygonSelectBtn: document.getElementById("polygonSelectBtn"),
     polygonUndoBtn: document.getElementById("polygonUndoBtn"),
+    polygonRingTabs: document.getElementById("polygonRingTabs"),
+    polygonAddRingBtn: document.getElementById("polygonAddRingBtn"),
+    polygonAddHoleBtn: document.getElementById("polygonAddHoleBtn"),
+    polygonRemoveRingBtn: document.getElementById("polygonRemoveRingBtn"),
     polygonHint: document.getElementById("polygonHint"),
     outputLog: document.getElementById("outputLog"),
     clearOutputBtn: document.getElementById("clearOutputBtn"),
@@ -781,18 +789,113 @@
     return Boolean(rule && state.ruleType === "scatter");
   }
 
-  function getPolygonPoints(rule = getCurrentRule()) {
-    if (!rule || !Array.isArray(rule.polygon)) {
+  function cleanRing(ring) {
+    if (!Array.isArray(ring)) {
       return [];
     }
-    return rule.polygon
+    return ring
       .filter((point) => Array.isArray(point) && point.length === 2)
       .map((point) => [Number(point[0]), Number(point[1])])
       .filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y));
   }
 
+  // 散点规则的可点区域是环列表：新资产用 polygons，老资产用单环 polygon。
+  function scatterRingsOf(rule = getCurrentRule()) {
+    if (!rule) {
+      return [];
+    }
+    if (Array.isArray(rule.polygons) && rule.polygons.length) {
+      return rule.polygons;
+    }
+    if (Array.isArray(rule.polygon) && rule.polygon.length) {
+      return [rule.polygon];
+    }
+    return [];
+  }
+
+  // 洞：落在这些环内一律不点，表达“整块可点但要挖掉某处”的写法。
+  function scatterHolesOf(rule = getCurrentRule()) {
+    if (!rule || !Array.isArray(rule.holes)) {
+      return [];
+    }
+    return rule.holes;
+  }
+
+  function scatterRingKind() {
+    return state.polygonRingKind === "hole" ? "hole" : "polygon";
+  }
+
+  // 当前编辑的环所属列表，区分可点区域与洞。
+  function activeScatterRings(rule = getCurrentRule()) {
+    return scatterRingKind() === "hole" ? scatterHolesOf(rule) : scatterRingsOf(rule);
+  }
+
+  function getPolygonRingIndex(rule = getCurrentRule()) {
+    const kind = scatterRingKind();
+    if (kind === "hole" && !scatterHolesOf(rule).length) {
+      state.polygonRingKind = "polygon";
+    }
+    const rings = activeScatterRings(rule);
+    if (!rings.length) {
+      state.polygonRingIndex = 0;
+      return 0;
+    }
+    const index = Math.min(Math.max(state.polygonRingIndex, 0), rings.length - 1);
+    state.polygonRingIndex = index;
+    return index;
+  }
+
+  function getAllPolygonPoints(rule = getCurrentRule()) {
+    return scatterRingsOf(rule).flatMap((ring) => cleanRing(ring));
+  }
+
+  function getPolygonPoints(rule = getCurrentRule()) {
+    const rings = activeScatterRings(rule);
+    if (!rings.length) {
+      return [];
+    }
+    return cleanRing(rings[getPolygonRingIndex(rule)]);
+  }
+
+  function setPolygonPoints(points, rule = getCurrentRule()) {
+    if (!rule) {
+      return;
+    }
+    const kind = scatterRingKind();
+    let rings = activeScatterRings(rule).map((ring) => cleanRing(ring));
+    if (!rings.length) {
+      rings = [[]];
+    }
+    rings[getPolygonRingIndex(rule)] = points;
+    if (kind === "hole") {
+      rule.holes = rings;
+      return;
+    }
+    rule.polygons = rings;
+    delete rule.polygon;
+  }
+
+  function setPolygonRings(rings, rule = getCurrentRule()) {
+    if (!rule) {
+      return;
+    }
+    rule.polygons = rings;
+    delete rule.polygon;
+  }
+
+  function setHoleRings(rings, rule = getCurrentRule()) {
+    if (!rule) {
+      return;
+    }
+    if (rings.length) {
+      rule.holes = rings;
+    } else {
+      delete rule.holes;
+    }
+  }
+
   function setPolygonBoundingRoi(rule) {
-    const points = getPolygonPoints(rule);
+    const points = getAllPolygonPoints(rule);
     if (points.length < 1) {
       return;
     }
@@ -829,6 +932,12 @@
   function renderPolygonCanvas() {
     const showToolbar = state.ruleType === "scatter";
     const polygonMode = isScatterRule();
+    // 页面可能还挂着旧版组件缓存，缺元素时直接提示刷新，别静默画不出来。
+    if (!el.polygonExtraPaths || !el.polygonRingTabs || !el.polygonAddHoleBtn) {
+      el.polygonToolbar.classList.remove("hidden");
+      el.polygonHint.textContent = "画布组件版本不一致，请按 Ctrl+F5 刷新页面";
+      return;
+    }
     el.roiRange.classList.toggle("hidden", state.ruleType !== "frame" || !el.mainImage.src);
     el.polygonToolbar.classList.toggle("hidden", !showToolbar);
     el.polygonOverlay.classList.toggle("hidden", !polygonMode);
@@ -847,6 +956,8 @@
     if (!polygonMode) {
       el.polygonPath.setAttribute("points", "");
       el.polygonVertices.replaceChildren();
+      el.polygonExtraPaths.replaceChildren();
+      el.polygonRingTabs.replaceChildren();
       el.polygonPenBtn.classList.remove("active");
       el.polygonContinueBtn.classList.remove("active");
       el.polygonSelectBtn.classList.remove("active");
@@ -854,19 +965,59 @@
       el.polygonContinueBtn.disabled = true;
       el.polygonSelectBtn.disabled = true;
       el.polygonUndoBtn.disabled = true;
+      el.polygonAddRingBtn.disabled = true;
+      el.polygonAddHoleBtn.disabled = true;
+      el.polygonRemoveRingBtn.disabled = true;
       el.polygonHint.textContent = "选择“钢笔多边形”后在画布上依次落点。";
       return;
     }
 
     const viewport = getRoiViewport();
-    const stagePoints = getPolygonPoints().map(([x, y]) => [
+    const polygons = scatterRingsOf().map((ring) => cleanRing(ring));
+    const holes = scatterHolesOf().map((ring) => cleanRing(ring));
+    const ringKind = scatterRingKind();
+    const ringIndex = getPolygonRingIndex();
+    const activePoints = (ringKind === "hole" ? holes : polygons)[ringIndex] || [];
+    const toStage = ([x, y]) => [
       naturalToStageX(x, viewport),
       naturalToStageY(y, viewport),
-    ]);
+    ];
+    const toPointsAttr = (ring) => ring
+      .map(toStage)
+      .map(([x, y]) => `${Math.round(x)},${Math.round(y)}`)
+      .join(" ");
+    const appendPath = (ring, className) => {
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+      path.setAttribute("class", className);
+      path.setAttribute("points", toPointsAttr(ring));
+      el.polygonExtraPaths.appendChild(path);
+    };
+    const stagePoints = activePoints.map(toStage);
+
+    // 其余可点区域只做参考显示；洞用暖色虚线单独标出，一眼能和可点区区分。
+    el.polygonExtraPaths.replaceChildren();
+    polygons.forEach((ring, index) => {
+      if (ringKind === "polygon" && index === ringIndex) {
+        return;
+      }
+      if (ring.length >= 2) {
+        appendPath(ring, "polygon-path inactive");
+      }
+    });
+    holes.forEach((ring, index) => {
+      if (ringKind === "hole" && index === ringIndex) {
+        return;
+      }
+      if (ring.length >= 2) {
+        appendPath(ring, "polygon-path hole");
+      }
+    });
+
     el.polygonPath.setAttribute(
-      "points",
-      stagePoints.map(([x, y]) => `${Math.round(x)},${Math.round(y)}`).join(" "),
+      "class",
+      ringKind === "hole" ? "polygon-path hole" : "polygon-path",
     );
+    el.polygonPath.setAttribute("points", toPointsAttr(stagePoints.length ? activePoints : []));
     el.polygonVertices.replaceChildren();
     for (const [index, [x, y]] of stagePoints.entries()) {
       const vertex = document.createElementNS("http://www.w3.org/2000/svg", "circle");
@@ -885,6 +1036,8 @@
       el.polygonVertices.appendChild(vertex);
     }
 
+    renderPolygonRingTabs(polygons, holes, ringKind, ringIndex);
+
     const pointCount = stagePoints.length;
     el.polygonPenBtn.classList.toggle(
       "active",
@@ -899,17 +1052,167 @@
     el.polygonContinueBtn.disabled = pointCount < 1;
     el.polygonSelectBtn.disabled = pointCount < 1;
     el.polygonUndoBtn.disabled = pointCount < 1;
+    el.polygonAddRingBtn.disabled = false;
+    el.polygonAddHoleBtn.disabled = polygons.length === 0;
+    el.polygonRemoveRingBtn.disabled = ringKind === "hole"
+      ? !holes.length
+      : polygons.length <= 1;
+    const kindLabel = ringKind === "hole" ? "洞" : "块";
     if (state.polygonDrawing) {
       el.polygonHint.textContent = state.polygonContinueDrawing
         ? `已接续 ${pointCount} 个节点；下次点击将追加新节点。`
-        : `已落 ${pointCount} 点；继续点击画布添加下一个节点。`;
+        : `${ringKind === "hole" ? "新洞" : "新区域"}：已落 ${pointCount} 点；继续点击画布添加下一个节点。`;
     } else if (state.polygonSelecting) {
       el.polygonHint.textContent = state.polygonSelectedIndex >= 0
         ? `已选中第 ${state.polygonSelectedIndex + 1} 个节点，可拖动调整。`
         : "点击节点可拖动调整；点击边线可在该位置插入新节点。";
+    } else if (ringKind === "hole") {
+      el.polygonHint.textContent = `共 ${holes.length} 个洞，当前编辑第 ${ringIndex + 1} 个（${pointCount} 个顶点）；洞内的点不会被点击。`;
     } else {
-      el.polygonHint.textContent = `已保存 ${pointCount} 个顶点；可选择节点调整或重新绘制。`;
+      el.polygonHint.textContent = (polygons.length > 1 || holes.length)
+        ? `共 ${polygons.length} 块可点区域${holes.length ? `、${holes.length} 个洞` : ""}，当前编辑第 ${ringIndex + 1} ${kindLabel}（${pointCount} 个顶点）；切换标签可编辑其它环。`
+        : `已保存 ${pointCount} 个顶点；可选择节点调整或重新绘制。`;
     }
+  }
+
+  function renderPolygonRingTabs(polygons, holes, ringKind, ringIndex) {
+    el.polygonRingTabs.replaceChildren();
+    const appendTab = (label, kind, index, active) => {
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.className = `polygon-ring-tab ${kind === "hole" ? "hole" : "area"}`;
+      if (active) {
+        tab.classList.add("active");
+      }
+      tab.textContent = label;
+      tab.dataset.ringKind = kind;
+      tab.dataset.ringIndex = String(index);
+      el.polygonRingTabs.appendChild(tab);
+    };
+    polygons.forEach((ring, index) => {
+      appendTab(`区域${index + 1} (${ring.length})`, "polygon", index,
+        ringKind === "polygon" && index === ringIndex);
+    });
+    if (holes.length) {
+      const divider = document.createElement("span");
+      divider.className = "polygon-ring-divider";
+      divider.textContent = "挖洞";
+      el.polygonRingTabs.appendChild(divider);
+      holes.forEach((ring, index) => {
+        appendTab(`洞${index + 1} (${ring.length})`, "hole", index,
+          ringKind === "hole" && index === ringIndex);
+      });
+    }
+  }
+
+  function switchPolygonRing(kind, index) {
+    if (!isScatterRule()) {
+      return;
+    }
+    const ringKind = kind === "hole" ? "hole" : "polygon";
+    const rings = ringKind === "hole" ? scatterHolesOf() : scatterRingsOf();
+    if (index < 0 || index >= rings.length) {
+      return;
+    }
+    state.polygonRingKind = ringKind;
+    state.polygonRingIndex = index;
+    state.polygonSelectedIndex = -1;
+    state.polygonDragPointerId = null;
+    state.polygonDrawing = false;
+    state.polygonContinueDrawing = false;
+    renderPolygonCanvas();
+  }
+
+  function addPolygonRing() {
+    if (!isScatterRule()) {
+      return;
+    }
+    const rule = getCurrentRule();
+    let rings = scatterRingsOf(rule);
+    // 旧单环资产先拆成列表，再把新块接在后面。
+    rings = rings.length ? rings.map((ring) => cleanRing(ring)) : [];
+    rings.push([]);
+    setPolygonRings(rings, rule);
+    state.polygonRingKind = "polygon";
+    state.polygonRingIndex = rings.length - 1;
+    state.polygonSelectedIndex = -1;
+    state.polygonDragPointerId = null;
+    state.polygonDrawing = true;
+    state.polygonContinueDrawing = false;
+    state.polygonSelecting = false;
+    markDirty();
+    renderPolygonCanvas();
+    el.polygonHint.textContent = `第 ${rings.length} 块：点击画布依次落点，至少三个顶点后完成。`;
+  }
+
+  function addPolygonHole() {
+    if (!isScatterRule()) {
+      return;
+    }
+    const rule = getCurrentRule();
+    if (!scatterRingsOf(rule).length) {
+      showMessage("先画出可点区域，再往里挖洞", "error");
+      return;
+    }
+    const holes = scatterHolesOf(rule).map((ring) => cleanRing(ring));
+    holes.push([]);
+    setHoleRings(holes, rule);
+    state.polygonRingKind = "hole";
+    state.polygonRingIndex = holes.length - 1;
+    state.polygonSelectedIndex = -1;
+    state.polygonDragPointerId = null;
+    state.polygonDrawing = true;
+    state.polygonContinueDrawing = false;
+    state.polygonSelecting = false;
+    markDirty();
+    renderPolygonCanvas();
+    el.polygonHint.textContent = `第 ${holes.length} 个洞：沿边界依次落点，洞内的坐标不会被点击。`;
+  }
+
+  function removePolygonRing() {
+    if (!isScatterRule()) {
+      return;
+    }
+    const rule = getCurrentRule();
+    if (scatterRingKind() === "hole") {
+      const holes = scatterHolesOf(rule).map((ring) => cleanRing(ring));
+      if (!holes.length) {
+        showMessage("当前没有可删除的洞", "error");
+        return;
+      }
+      const holeIndex = getPolygonRingIndex(rule);
+      holes.splice(holeIndex, 1);
+      setHoleRings(holes, rule);
+      state.polygonSelectedIndex = -1;
+      state.polygonDragPointerId = null;
+      state.polygonDrawing = false;
+      state.polygonContinueDrawing = false;
+      if (holes.length) {
+        state.polygonRingIndex = Math.min(holeIndex, holes.length - 1);
+      } else {
+        state.polygonRingKind = "polygon";
+        state.polygonRingIndex = 0;
+      }
+      markDirty();
+      renderPolygonCanvas();
+      return;
+    }
+    const rings = scatterRingsOf(rule).map((ring) => cleanRing(ring));
+    if (rings.length <= 1) {
+      showMessage("至少保留一块可点区域", "error");
+      return;
+    }
+    const index = getPolygonRingIndex(rule);
+    rings.splice(index, 1);
+    setPolygonRings(rings, rule);
+    state.polygonRingIndex = Math.min(index, rings.length - 1);
+    state.polygonSelectedIndex = -1;
+    state.polygonDragPointerId = null;
+    state.polygonDrawing = false;
+    state.polygonContinueDrawing = false;
+    setPolygonBoundingRoi(rule);
+    markDirty();
+    renderPolygonCanvas();
   }
 
   function beginPolygonDrawing() {
@@ -917,7 +1220,7 @@
     if (!rule || state.ruleType !== "scatter") {
       return;
     }
-    rule.polygon = [];
+    setPolygonPoints([], rule);
     state.polygonDrawing = true;
     state.polygonContinueDrawing = false;
     state.polygonSelecting = false;
@@ -948,7 +1251,7 @@
     if (!rule || state.ruleType !== "scatter") {
       return;
     }
-    rule.polygon = [];
+    setPolygonPoints([], rule);
     state.polygonDrawing = true;
     state.polygonContinueDrawing = false;
     state.polygonSelecting = false;
@@ -991,7 +1294,7 @@
       return;
     }
     points.pop();
-    rule.polygon = points;
+    setPolygonPoints(points, rule);
     state.polygonDrawing = true;
     state.polygonContinueDrawing = true;
     state.polygonSelecting = false;
@@ -1014,18 +1317,19 @@
       return;
     }
     const rule = getCurrentRule();
-    rule.polygon = getPolygonPoints(rule);
-    if (rule.polygon.length >= 3) {
+    const points = getPolygonPoints(rule);
+    if (points.length >= 3) {
       const viewport = getRoiViewport();
       const rect = el.imageStage.getBoundingClientRect();
-      const firstX = naturalToStageX(rule.polygon[0][0], viewport);
-      const firstY = naturalToStageY(rule.polygon[0][1], viewport);
+      const firstX = naturalToStageX(points[0][0], viewport);
+      const firstY = naturalToStageY(points[0][1], viewport);
       if (Math.hypot(event.clientX - rect.left - firstX, event.clientY - rect.top - firstY) <= 10) {
         finishPolygonDrawing();
         return;
       }
     }
-    rule.polygon.push(point);
+    points.push(point);
+    setPolygonPoints(points, rule);
     setPolygonBoundingRoi(rule);
     markDirty();
     renderPolygonCanvas();
@@ -1105,7 +1409,7 @@
       const rule = getCurrentRule();
       const points = getPolygonPoints(rule);
       points.splice(segment.insertIndex, 0, segment.point);
-      rule.polygon = points;
+      setPolygonPoints(points, rule);
       state.polygonSelectedIndex = segment.insertIndex;
       state.polygonDragPointerId = event.pointerId;
       el.imageStage.setPointerCapture(event.pointerId);
@@ -1145,7 +1449,7 @@
       return;
     }
     points[state.polygonSelectedIndex] = point;
-    rule.polygon = points;
+    setPolygonPoints(points, rule);
     setPolygonBoundingRoi(rule);
     markDirty();
     renderPolygonCanvas();
@@ -2197,6 +2501,11 @@
       if (type === "list") {
         delete item.description;
       }
+      // 散点规则统一存环列表，老的单环 polygon 转成一块。
+      if (type === "scatter") {
+        item.polygons = scatterRingsOf(item).map((ring) => cleanRing(ring));
+        delete item.polygon;
+      }
       result.push(item);
     }
     return result;
@@ -2212,6 +2521,16 @@
       polygon: Array.isArray(rule.polygon)
         ? rule.polygon.map((point) => Array.isArray(point) ? [...point] : point)
         : rule.polygon,
+      polygons: Array.isArray(rule.polygons)
+        ? rule.polygons.map((ring) => Array.isArray(ring)
+          ? ring.map((point) => Array.isArray(point) ? [...point] : point)
+          : ring)
+        : rule.polygons,
+      holes: Array.isArray(rule.holes)
+        ? rule.holes.map((ring) => Array.isArray(ring)
+          ? ring.map((point) => Array.isArray(point) ? [...point] : point)
+          : ring)
+        : rule.holes,
     }));
   }
 
@@ -2551,6 +2870,9 @@
 
     fillListMetaForm();
     updateFieldVisibility();
+    // 切换规则时回到第一块区域，避免沿用上一条规则的块序号。
+    state.polygonRingKind = "polygon";
+    state.polygonRingIndex = 0;
     state.polygonDrawing = state.ruleType === "scatter" && getPolygonPoints(rule).length < 3;
     state.polygonContinueDrawing = state.polygonDrawing && getPolygonPoints(rule).length > 0;
     state.polygonSelecting = false;
@@ -2965,8 +3287,9 @@
 
     if (state.ruleType === "scatter") {
       for (const rule of state.rules) {
-        if (getPolygonPoints(rule).length < 3) {
-          throw new Error(`散点规则 ${rule.itemName || "unnamed"} 的多边形至少需要三个顶点`);
+        const rings = scatterRingsOf(rule).filter((ring) => cleanRing(ring).length >= 3);
+        if (!rings.length) {
+          throw new Error(`散点规则 ${rule.itemName || "unnamed"} 至少需要一块不少于三个顶点的区域`);
         }
       }
     }
@@ -2979,6 +3302,21 @@
       }
       if (state.ruleType === "list") {
         delete cleaned.description;
+      }
+      if (state.ruleType === "scatter") {
+        // 空块（新加但没落点）丢弃；单块且无洞时后端会写回 polygon，保持旧格式。
+        cleaned.polygons = scatterRingsOf(cleaned)
+          .map((ring) => cleanRing(ring))
+          .filter((ring) => ring.length >= 3);
+        delete cleaned.polygon;
+        if (Array.isArray(cleaned.holes)) {
+          cleaned.holes = cleaned.holes
+            .map((ring) => cleanRing(ring))
+            .filter((ring) => ring.length >= 3);
+          if (!cleaned.holes.length) {
+            delete cleaned.holes;
+          }
+        }
       }
       return cleaned;
     });
@@ -3560,6 +3898,17 @@
     el.polygonContinueBtn.addEventListener("click", continuePolygonDrawing);
     el.polygonSelectBtn.addEventListener("click", selectPolygonNode);
     el.polygonUndoBtn.addEventListener("click", undoPolygonNode);
+    el.polygonAddRingBtn.addEventListener("click", addPolygonRing);
+    el.polygonAddHoleBtn.addEventListener("click", addPolygonHole);
+    el.polygonRemoveRingBtn.addEventListener("click", removePolygonRing);
+    el.polygonRingTabs.addEventListener("click", (event) => {
+      const tab = event.target.closest ? event.target.closest(".polygon-ring-tab") : null;
+      if (!tab) {
+        return;
+      }
+      switchPolygonRing(tab.dataset.ringKind || "polygon",
+        Number.parseInt(tab.dataset.ringIndex || "-1", 10));
+    });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && state.polygonDrawing) {
         finishPolygonDrawing();

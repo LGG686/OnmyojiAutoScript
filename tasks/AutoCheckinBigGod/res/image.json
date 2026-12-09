@@ -2,91 +2,91 @@
   {
     "itemName": "login",
     "imageName": "image_login.png",
-    "profile": "High",
     "roiFront": "360,1069,58,29",
     "roiBack": "0,768,720,512",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "圈子界面的一键登录/或在福利中心时点击领取奖励时若未登会出现改按钮，点击该按钮登录后需要重新点击领取奖励"
   },
   {
     "itemName": "circle",
     "imageName": "res_circle.png",
-    "profile": "High",
     "roiFront": "44,1229,55,34",
     "roiBack": "0,1101,176,179",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "点击进入圈子"
   },
   {
     "itemName": "circle_check",
     "imageName": "res_circle_check.png",
-    "profile": "High",
     "roiFront": "44,1221,53,51",
     "roiBack": "0,1067,273,213",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "确认是否处于圈子界面"
   },
   {
     "itemName": "welfare",
     "imageName": "res_welfare.png",
-    "profile": "High",
     "roiFront": "87,185,45,27",
     "roiBack": "0,0,249,243",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "圈子界面进入福利中心"
   },
   {
     "itemName": "claim",
     "imageName": "res_claim.png",
-    "profile": "High",
     "roiFront": "595,539,60,33",
     "roiBack": "0,0,720,1280",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "福利中心浮窗领取领取奖励按钮（兼是否有浮窗检测按钮）"
   },
   {
     "itemName": "login_again",
     "imageName": "res_login_again.png",
-    "profile": "High",
     "roiFront": "527,694,53,30",
     "roiBack": "0,335,720,556",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "重新登录按钮，刚启动app可能会因为在其他设备登录过显示重新登录按钮"
   },
   {
     "itemName": "claim_s",
     "imageName": "res_claim_s.png",
-    "profile": "High",
-    "roiFront": "348,51,60,39",
-    "roiBack": "0,0,719,262",
+    "roiFront": "585,131,33,31",
+    "roiBack": "0,0,720,341",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "确认是否处于福利中心界面"
   },
   {
     "itemName": "x",
     "imageName": "res_x.png",
-    "profile": "High",
     "roiFront": "352,912,19,48",
     "roiBack": "0,375,720,768",
     "method": "Template matching",
     "threshold": 0.75,
+    "profile": "High",
     "description": "取消更新按钮"
   },
   {
     "itemName": "gift",
     "imageName": "res_gift.png",
-    "profile": "High",
     "roiFront": "582,126,39,41",
     "roiBack": "0,0,719,262",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "福利中心打开礼物浮窗按钮"
   }
 ]

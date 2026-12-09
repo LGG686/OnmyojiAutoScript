@@ -10,6 +10,7 @@ from tasks.Component.GeneralBattle.config_general_battle import GeneralBattleCon
 from tasks.GameUi.default_pages import random_click
 from tasks.GameUi.game_ui import GameUi
 from tasks.GameUi.page import page_battle_prepare, page_battle_result, page_reward
+from tasks.GlobalGame.assets import GlobalGameAssets
 
 
 class _StoryFinished(Exception):
@@ -217,7 +218,7 @@ class ScriptTask(GeneralBattle, GameUi, AutoStoryAssets):
         """沿用当前阵容，只确认并开始，不执行预设、御魂或增益操作。"""
         if self.appear_then_click(self.I_CONFIRM, interval=0.4):
             return BattleAction.CONTINUE
-        if self.appear_then_click(self.I_CONFIRM_CLOSE_DIFF_SOUL, interval=0.4):
+        if self.appear_then_click(GlobalGameAssets.I_UI_CONFIRM, interval=0.4):
             return BattleAction.CONTINUE
         self.appear_then_click(self.I_PREPARE_HIGHLIGHT, interval=0.4)
         return BattleAction.CONTINUE
@@ -226,7 +227,7 @@ class ScriptTask(GeneralBattle, GameUi, AutoStoryAssets):
         # 战斗前的确认弹窗可能遮住准备页识别标志。
         if self.appear_then_click(self.I_CONFIRM, interval=0.4):
             return BattleAction.CONTINUE
-        if self.appear_then_click(self.I_CONFIRM_CLOSE_DIFF_SOUL, interval=0.4):
+        if self.appear_then_click(GlobalGameAssets.I_UI_CONFIRM, interval=0.4):
             return BattleAction.CONTINUE
         # 点击 fight 后的过渡帧仍可能保留 story_back，不能据此提前退出战斗。
         settlement_exit_matcher = (

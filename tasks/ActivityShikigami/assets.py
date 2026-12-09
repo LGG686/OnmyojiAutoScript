@@ -58,7 +58,7 @@ class ActivityShikigamiAssets:
 	# 活动门票的剩余检测 
 	O_REMAIN_PASS = RuleOcr(roi=(1141,13,85,38), area=(1141,13,85,38), mode="Digit", method="Default", keyword="", name="remain_pass")
 	# boss剩余攻击次数 
-	O_REMAIN_BOSS = RuleOcr(roi=(1189,669,78,30), area=(1189,669,78,30), mode="DigitCounter", method="Default", keyword="", name="remain_boss")
+	O_REMAIN_BOSS = RuleOcr(roi=(1170,671,90,31), area=(1170,671,90,31), mode="DigitCounter", method="Default", keyword="", name="remain_boss")
 	# 100体活动门票检测 
 	O_REMAIN_AP100 = RuleOcr(roi=(1110,23,113,32), area=(1110,23,113,32), mode="Digit", method="Default", keyword="", name="remain_ap100")
 	# 五倍卷剩余数量 
@@ -71,9 +71,9 @@ class ActivityShikigamiAssets:
 
 	# Image Rule Assets
 	# 进入爬塔主界面 
-	I_TO_BATTLE_MAIN = RuleImage(roi_front=(261,201,31,133), roi_back=(179,146,265,255), threshold=0.8, method="Template matching", profile="High", file="./tasks/ActivityShikigami/as/climb/as_to_battle_main.png")
+	I_TO_BATTLE_MAIN = RuleImage(roi_front=(299,294,24,56), roi_back=(179,146,265,255), threshold=0.8, method="Template matching", profile="High", file="./tasks/ActivityShikigami/as/climb/as_to_battle_main.png")
 	# 进入首领战斗页面 
-	I_TO_BATTLE_BOSS = RuleImage(roi_front=(970,238,36,137), roi_back=(885,196,271,292), threshold=0.8, method="Template matching", profile="High", file="./tasks/ActivityShikigami/as/climb/as_to_battle_boss.png")
+	I_TO_BATTLE_BOSS = RuleImage(roi_front=(1011,333,26,51), roi_back=(885,196,271,292), threshold=0.8, method="Template matching", profile="High", file="./tasks/ActivityShikigami/as/climb/as_to_battle_boss.png")
 	# 从爬塔主界面进入式神录 
 	I_BATTLE_MAIN_TO_RECORDS = RuleImage(roi_front=(1015,560,39,42), roi_back=(674,507,445,189), threshold=0.8, method="Template matching", profile="High", file="./tasks/ActivityShikigami/as/climb/as_battle_main_to_records.png")
 	# 爬塔主界面标志 
@@ -87,7 +87,7 @@ class ActivityShikigamiAssets:
 	# 进入百体战斗页面 
 	I_TO_BATTLE_AP100 = RuleImage(roi_front=(409,456,97,31), roi_back=(285,419,316,109), threshold=0.8, method="Template matching", profile="High", file="./tasks/ActivityShikigami/as/climb/climb_to_battle_ap100.png")
 	# 进入体力战斗页面 
-	I_TO_BATTLE_AP = RuleImage(roi_front=(210,401,37,132), roi_back=(132,173,290,444), threshold=0.8, method="Template matching", profile="High", file="./tasks/ActivityShikigami/as/climb/climb_to_battle_ap.png")
+	I_TO_BATTLE_AP = RuleImage(roi_front=(250,497,22,49), roi_back=(132,173,290,444), threshold=0.8, method="Template matching", profile="High", file="./tasks/ActivityShikigami/as/climb/climb_to_battle_ap.png")
 
 
 	# Image Rule Assets
