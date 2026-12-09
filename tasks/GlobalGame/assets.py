@@ -73,5 +73,7 @@ class GlobalGameAssets:
 	I_UI_GOTIT_SMALL = RuleImage(roi_front=(678,396,127,60), roi_back=(622,371,242,100), threshold=0.8, method="Template matching", file="./tasks/GlobalGame/ui/ui_ui_gotit_small.png")
 	# 圆形返回按钮(移植自mine) 
 	I_UI_BACK_CIRCLE = RuleImage(roi_front=(24,21,36,39), roi_back=(0,0,95,101), threshold=0.8, method="Template matching", file="./tasks/GlobalGame/ui/ui_ui_back_circle.png")
+	# 分享 
+	I_UI_SHARE = RuleImage(roi_front=(1069,560,74,67), roi_back=(1024,505,160,166), threshold=0.8, method="Template matching", file="./tasks/GlobalGame/ui/ui_ui_share.png")
 
 

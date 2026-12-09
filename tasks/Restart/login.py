@@ -219,6 +219,16 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
                 continue
             self._burst()
 
+            # 获得插画：全屏弹窗，没有关闭控件。弹窗会遮挡后续所有识别，
+            if self.appear(self.I_UI_SHARE, interval=0.5):
+                logger.info('Close illustration popup')
+                if self.device.is_desktop:
+                    self.device.click(x=80, y=60)
+                else:
+                    self.device.adb_shell(['input', 'keyevent', '4'])
+                timer_harvest.reset()
+                continue
+
             # 点击'获得奖励'
             if self.ui_reward_appear_click():
                 timer_harvest.reset()
