@@ -2,7 +2,7 @@
   {
     "itemName": "shi",
     "imageName": "as_shi.png",
-    "roiFront": "1187,463,39,28",
+    "roiFront": "1188,381,39,28",
     "roiBack": "1165,128,83,393",
     "method": "Template matching",
     "threshold": 0.7,
@@ -38,7 +38,7 @@
   {
     "itemName": "to_battle_main",
     "imageName": "as_to_battle_main.png",
-    "roiFront": "220,247,97,44",
+    "roiFront": "294,289,35,65",
     "roiBack": "172,122,238,269",
     "method": "Template matching",
     "threshold": 0.8,
@@ -83,8 +83,8 @@
   {
     "itemName": "to_battle_main_2",
     "imageName": "as_to_battle_main_2.png",
-    "roiFront": "819,458,103,33",
-    "roiBack": "799,431,142,87",
+    "roiFront": "35,201,53,26",
+    "roiBack": "19,190,112,66",
     "method": "Template matching",
     "threshold": 0.65,
     "description": "description"
