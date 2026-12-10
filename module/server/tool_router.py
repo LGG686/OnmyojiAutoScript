@@ -109,7 +109,8 @@ async def tool_annotator_page():
 
 @tool_app.post('/annotator/api/session')
 async def annotator_create_session():
-    session = annotator_manager.create_session()
+    # 同步管理器方法（建目录/持锁）一律放线程，避免阻塞 uvicorn 事件循环。
+    session = await asyncio.to_thread(annotator_manager.create_session)
     return {"code": "ok", "session": session}
 
 
@@ -127,7 +128,8 @@ async def annotator_get_session(session_id: str):
 @tool_app.delete('/annotator/api/session/{session_id}')
 async def annotator_close_session(session_id: str, reason: str = "client_close"):
     try:
-        result = _close_session_safely(session_id, f"api:{reason}")
+        result = await asyncio.to_thread(
+            _close_session_safely, session_id, f"api:{reason}")
         return {"code": "ok", **result}
     except AnnotatorError as e:
         _raise_annotator_error(e)
@@ -136,7 +138,8 @@ async def annotator_close_session(session_id: str, reason: str = "client_close")
 @tool_app.post('/annotator/api/session/{session_id}/close')
 async def annotator_close_session_beacon(session_id: str, reason: str = "pagehide"):
     try:
-        result = _close_session_safely(session_id, f"beacon:{reason}")
+        result = await asyncio.to_thread(
+            _close_session_safely, session_id, f"beacon:{reason}")
         return {"code": "ok", **result}
     except AnnotatorError as e:
         _raise_annotator_error(e)
@@ -285,7 +288,8 @@ async def annotator_rule_image_delete(data: RuleImageDeleteBody):
 @tool_app.post('/annotator/api/emulator/start')
 async def annotator_start_emulator(data: EmulatorStartBody):
     try:
-        status = annotator_manager.start_emulator(data.session_id, data.config_name, data.frame_rate)
+        status = await asyncio.to_thread(
+            annotator_manager.start_emulator, data.session_id, data.config_name, data.frame_rate)
         return {"code": "ok", "emulator": status}
     except AnnotatorError as e:
         _raise_annotator_error(e)
@@ -294,7 +298,8 @@ async def annotator_start_emulator(data: EmulatorStartBody):
 @tool_app.post('/annotator/api/emulator/stop')
 async def annotator_stop_emulator(data: SessionBody):
     try:
-        status = annotator_manager.stop_emulator(data.session_id)
+        status = await asyncio.to_thread(
+            annotator_manager.stop_emulator, data.session_id)
         return {"code": "ok", "emulator": status}
     except AnnotatorError as e:
         _raise_annotator_error(e)
@@ -312,7 +317,8 @@ async def annotator_emulator_status(session_id: str):
 @tool_app.post('/annotator/api/emulator/capture')
 async def annotator_capture_frame(data: SessionBody):
     try:
-        image = annotator_manager.capture_from_emulator(data.session_id)
+        image = await asyncio.to_thread(
+            annotator_manager.capture_from_emulator, data.session_id)
         return {"code": "ok", "image": image}
     except AnnotatorError as e:
         _raise_annotator_error(e)
@@ -321,7 +327,8 @@ async def annotator_capture_frame(data: SessionBody):
 @tool_app.post('/annotator/api/rules/test')
 async def annotator_test_rule(data: RuleTestBody):
     try:
-        result = annotator_manager.test_rule(
+        result = await asyncio.to_thread(
+            annotator_manager.test_rule,
             session_id=data.session_id,
             image_id=data.image_id,
             task_name=data.task_name,
@@ -338,7 +345,8 @@ async def annotator_test_rule(data: RuleTestBody):
 @tool_app.post('/annotator/api/rules/save')
 async def annotator_save_rules(data: RuleSaveBody):
     try:
-        result = annotator_manager.save_rules_and_generate(
+        result = await asyncio.to_thread(
+            annotator_manager.save_rules_and_generate,
             session_id=data.session_id,
             task_name=data.task_name,
             json_relpath=data.json_relpath,
@@ -355,7 +363,8 @@ async def annotator_save_rules(data: RuleSaveBody):
 @tool_app.post('/annotator/api/images/crop-save')
 async def annotator_crop_save(data: CropSaveBody):
     try:
-        result = annotator_manager.save_cropped_image(
+        result = await asyncio.to_thread(
+            annotator_manager.save_cropped_image,
             session_id=data.session_id,
             image_id=data.image_id,
             task_name=data.task_name,

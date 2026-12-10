@@ -2,41 +2,41 @@
   {
     "itemName": "exit_10",
     "imageName": "battle10_exit_10.png",
-    "profile": "High",
-    "roiFront": "16,15,38,36",
-    "roiBack": "16,15,38,36",
+    "roiFront": "22,17,36,36",
+    "roiBack": "0,0,77,67",
     "method": "Template matching",
-    "threshold": 0.8,
+    "threshold": 0.7,
+    "profile": "High",
     "description": "左上角退出"
   },
   {
     "itemName": "friends_10",
     "imageName": "battle10_friends_10.png",
-    "profile": "High",
-    "roiFront": "90,14,35,37",
-    "roiBack": "90,14,35,37",
+    "roiFront": "88,23,35,37",
+    "roiBack": "40,0,135,76",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "左上角好友"
   },
   {
     "itemName": "local_10",
     "imageName": "battle10_local_10.png",
-    "profile": "High",
-    "roiFront": "29,566,23,26",
-    "roiBack": "29,566,23,26",
+    "roiFront": "42,580,23,26",
+    "roiBack": "0,533,104,102",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "指针"
   },
   {
     "itemName": "battle_info_10",
     "imageName": "battle10_battle_info_10.png",
-    "profile": "High",
     "roiFront": "232,17,33,34",
-    "roiBack": "208,0,147,58",
+    "roiBack": "189,0,225,65",
     "method": "Template matching",
     "threshold": 0.8,
+    "profile": "High",
     "description": "战斗信息标识"
   }
 ]

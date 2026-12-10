@@ -3,7 +3,7 @@
 # 脚本进程
 # github https://github.com/runhey
 import multiprocessing
-from asyncio import QueueEmpty, CancelledError, sleep
+from asyncio import QueueEmpty, CancelledError, sleep, to_thread
 from enum import Enum
 
 from module.logger import logger
@@ -61,7 +61,8 @@ class ScriptProcess(ScriptWSManager):
             name=self.config_name,
             daemon=True,
         )
-        self._process.start()
+        # multiprocessing spawn 是阻塞调用，放线程池执行，避免卡住事件循环。
+        await to_thread(self._process.start)
         self.state = ScriptState.RUNNING
         await self.broadcast_state({"state": self.state})
 
