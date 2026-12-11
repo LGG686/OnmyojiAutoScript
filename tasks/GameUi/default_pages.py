@@ -368,10 +368,10 @@ page_chess_result = Page(
     any_of(
         GameUiAssets.I_CHESS_EXIT_TO_LOBBY,
         GameUiAssets.I_CHESS_EXIT_TO_LOBBY_2,
-        GlobalGameAssets.I_UI_REWARD,
         ChessAssets.I_SHARE,
         GameUiAssets.I_CHECK_CHESS_RANK,
         GameUiAssets.I_CHESS_RANK_GOTO_LOBBY,
+        all_of(GlobalGameAssets.I_UI_REWARD, not_(GameUiAssets.I_CHECK_FRIENDS)),
     ),
     category="global",
     priority=96,

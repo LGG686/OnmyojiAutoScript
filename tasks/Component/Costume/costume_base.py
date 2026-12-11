@@ -83,7 +83,7 @@ courtyard_affair_model = {
         'I_ONE_COMPLETE': f'I_ONE_COMPLETE_{i}',
         'I_ENTER_DAILY': f'I_ENTER_DAILY_{i}',
         'I_CHECK_IN_DAILY': f'I_CHECK_IN_DAILY_{i}',
-    } for i in range(1, 2)
+    } for i in range(1, 3)
 }
 
 

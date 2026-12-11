@@ -1,0 +1,38 @@
+[
+  {
+    "itemName": "check_courtyard_affairs_2",
+    "imageName": "ca2_check_courtyard_affairs_2.png",
+    "roiFront": "742,82,236,53",
+    "roiBack": "698,47,349,137",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "庭院事务"
+  },
+  {
+    "itemName": "one_complete_2",
+    "imageName": "ca2_one_complete_2.png",
+    "roiFront": "1123,591,81,87",
+    "roiBack": "1082,567,173,147",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "一键完成"
+  },
+  {
+    "itemName": "enter_daily_2",
+    "imageName": "ca2_enter_daily_2.png",
+    "roiFront": "1160,153,48,90",
+    "roiBack": "1138,123,92,253",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "进入日常(灰色)"
+  },
+  {
+    "itemName": "check_in_daily_2",
+    "imageName": "ca2_check_in_daily_2.png",
+    "roiFront": "1160,153,48,90",
+    "roiBack": "1138,123,92,253",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "检查是否已经处在日常中"
+  }
+]
