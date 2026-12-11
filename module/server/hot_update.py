@@ -351,11 +351,13 @@ def _checkout(target: str, keep_changes: bool) -> None:
     """把工作区切到目标提交；开了「保留本地修改」就先 stash 再叠回来。
 
     deploy.yaml 的 KeepLocalChanges 与桌面端 OAS 同义：源码照常更新，自己改过的文件在更新
-    后仍在。新版本改了同一行时以新版本为准，改动整份留在 stash 里不丢。
+    后仍在。新版本改了同一行时工作区按新版本还原，改动整份留在 stash 里不丢，冲突标记不会
+    留在源码树里——留在那儿下一次 import 就是 IndentationError。
 
     Switches the work tree to the target commit. With KeepLocalChanges the local edits are stashed
-    and re-applied afterwards, matching the desktop flag: conflicts keep the upstream side and the
-    stashed copy stays intact instead of being discarded.
+    and re-applied afterwards, matching the desktop flag. A conflicting pop leaves the work tree at
+    the target commit and the edits in the stash: conflict markers must never stay in the source
+    tree, where the next import would fail on them.
     """
     if not keep_changes:
         _git(ROOT, 'reset', '--hard', target)
@@ -371,7 +373,11 @@ def _checkout(target: str, keep_changes: bool) -> None:
         _git(ROOT, 'stash', 'pop')
     except (OSError, subprocess.SubprocessError) as caught:
         detail = (getattr(caught, 'stderr', None) or str(caught)).strip()[-200:]
+        # pop 冲突会把冲突标记写进工作区并留在那里，源码树必须回到目标提交，否则下一次
+        # import 就炸，而提交没变、更新又会一直跳过。冲突时 pop 不会 drop，改动仍在 stash@{0}。
         logger.warning(f'[HotUpdate] 本地修改与新版本冲突，改动保留在 git stash：{detail}')
+        _git(ROOT, 'reset', '--hard', target)
+        logger.info('[HotUpdate] 工作区已按远端还原，冲突标记不再留在源码里')
 
 
 def _deps_signature(text: str) -> list:
@@ -470,13 +476,12 @@ def _run(repo: str, branch: str, keep_changes: bool = False) -> None:
         _ensure_repo(repo, branch)
         target = _git(ROOT, 'rev-parse', 'FETCH_HEAD')
 
-        if not first_install and target == old_head:
-            _write_state(phase='done', result='updated', target=target, error='',
-                         requiresRuntimeUpdate=False)
-            logger.info(f'[HotUpdate] 已是最新 {target}（{repo}@{branch}）')
-            return
-
+        # 与 deploy/git.py 的 git_repository_init 一致：没有「已是最新就跳过」的短路，每次
+        # 应用都 fetch 并把工作区切到远端 HEAD。同版本重刷只是一条 reset --hard，正好把上次
+        # stash pop 冲突留下的 `<<<<<<<` 冲掉；一短路就成了永远退不出的死锁。
         _write_state(phase='swap', target=target)
+        if target == old_head:
+            logger.info(f'[HotUpdate] 已是最新 {target}，按远端重刷工作区（{repo}@{branch}）')
         # 首次引导还没有初始提交，stash 无从做起，也谈不上保留旧改动。
         _checkout(target, keep_changes and not first_install)
         _write_commit(target)
