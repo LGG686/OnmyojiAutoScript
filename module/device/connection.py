@@ -44,6 +44,11 @@ def retry(func):
             except RequestHumanTakeover:
                 break
             # When adb server was killed
+            except ConnectionRefusedError as e:
+                logger.warning(f'ADB server unavailable: {e}')
+
+                def init():
+                    self.adb_start_server()
             except ConnectionResetError as e:
                 logger.error(e)
 
@@ -596,6 +601,18 @@ class Connection(ConnectionAttr):
         del_cached_property(self, 'droidcast_session')
         del_cached_property(self, 'minitouch_builder')
         del_cached_property(self, 'reverse_server')
+
+    def adb_start_server(self):
+        """启动本机 ADB server，并刷新客户端连接缓存。"""
+        logger.warning(f'Start adb server: {self.adb_binary}')
+        subprocess.run(
+            [self.adb_binary, 'start-server'],
+            check=True,
+            timeout=15,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        del_cached_property(self, 'adb_client')
 
     def adb_restart(self):
         """
