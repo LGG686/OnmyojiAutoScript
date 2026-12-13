@@ -2,6 +2,7 @@
 # @author runhey
 # github https://github.com/runhey
 import asyncio
+import re
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 from fastapi import WebSocket, WebSocketDisconnect
@@ -130,22 +131,32 @@ async def script_task(script_name: str, task: str, group: str, argument: str, ty
             case 'number':
                 value = float(value)
             case 'boolean':
-                if isinstance(value, str):
-                    logger.warning(f'[{script_name}] script argument {argument} value is string, try to convert to bool')
-                    if value.lower() in ['true', '1']:
+                if isinstance(value, bool):
+                    pass
+                elif isinstance(value, str):
+                    normalized = value.strip().lower()
+                    if normalized in ('true', '1'):
                         value = True
-                    elif value.lower() in ['false', '0']:
+                    elif normalized in ('false', '0'):
                         value = False
-                value = bool(value)
+                    else:
+                        raise ValueError('boolean must be true, false, 1, or 0')
+                elif value in (0, 1):
+                    value = bool(value)
+                else:
+                    raise ValueError('boolean must be true, false, 1, or 0')
             case 'string':
                 pass
             case 'date_time':
                 value = datetime.strptime(value, '%Y-%m-%d %H:%M:%S')
             case 'time_delta':
-                # strptime 是个好东西，但是不能解析00的天数
-                day = int(value[1])
-                date_time = datetime.strptime(value[3:], '%H:%M:%S')
-                value = TimeDelta(days=day, hours=date_time.hour, minutes=date_time.minute, seconds=date_time.second)
+                match = re.fullmatch(r'(\d{1,2}) (\d{2}):(\d{2}):(\d{2})', value)
+                if match is None:
+                    raise ValueError('time_delta must use DD HH:MM:SS')
+                days, hours, minutes, seconds = map(int, match.groups())
+                if hours > 23 or minutes > 59 or seconds > 59:
+                    raise ValueError('time_delta contains an out-of-range time')
+                value = TimeDelta(days=days, hours=hours, minutes=minutes, seconds=seconds)
             case 'time':
                 value = datetime.strptime(value, '%H:%M:%S').time()
             case _: pass
