@@ -86,27 +86,27 @@ class PureBuddha(BasePureBuddha):
         self.choose_and_enter_island(islands)
 
     def run_on_pb_shop_land(self):
-        """宁息之屿：点右下角离开，不等页面，交给主循环重新认页（回合结束会直接跳 BOSS 页）"""
-        self.appear_then_click(self.I_PB_LAND_EXIT, interval=1)
+        """宁息之屿：点右下角离开（回合结束会直接跳 BOSS 页）"""
+        self.goto_page(pages.page_pb_main, accepted_pages=(pages.page_pb_boss,))
 
     def run_on_pb_temper_land(self):
         """淬炼之屿：点右下角离开"""
-        self.appear_then_click(self.I_PB_LAND_EXIT, interval=1)
+        self.goto_page(pages.page_pb_main, accepted_pages=(pages.page_pb_boss,))
 
     def run_on_pb_mistery_land(self):
         """神秘之屿：开启仿造且有仿造按钮则仿造大妖威势，否则直接离开（回合结束可能跳 BOSS 页）。"""
         logger.hr('mistery land')
         if not self.config.model.six_realms.six_realms_gate.pb_mistery_imitate_enable:
             logger.info('Pure buddha mistery imitate disabled, leave mistery land')
-            self.appear_then_click(self.I_UI_BACK_BLUE, interval=1)
+            self.goto_page(pages.page_pb_main, accepted_pages=(pages.page_pb_boss,))
             return
         if not self.appear(self.I_PB_MISTERY_IMITATE):
             logger.info('No imitate button, leave mistery land')
-            self.appear_then_click(self.I_UI_BACK_BLUE, interval=1)
+            self.goto_page(pages.page_pb_main, accepted_pages=(pages.page_pb_boss,))
             return
         if not self.appear_then_click(self.I_PB_MISTERY_SKILL_POWER, interval=1):
             logger.info('Skill power not found, leave mistery land')
-            self.appear_then_click(self.I_UI_BACK_BLUE, interval=1)
+            self.goto_page(pages.page_pb_main, accepted_pages=(pages.page_pb_boss,))
             return
         max_imitate = 3
         timeout = Timer(15).start()
@@ -124,7 +124,7 @@ class PureBuddha(BasePureBuddha):
                 continue
             if self.appear_then_click(self.I_PB_MISTERY_IMITATE, interval=2.5):
                 max_imitate -= 1
-        self.appear_then_click(self.I_UI_BACK_BLUE, interval=1)
+        self.goto_page(pages.page_pb_main, accepted_pages=(pages.page_pb_boss,))
 
     def _enter_and_run_battle(self, battle_key: str, exit_matcher, *, boss_unlock=None, boss_lock=None) -> bool:
         """进入战斗并在精英/普通战进战瞬间提前点击小怪红标。"""
@@ -143,7 +143,7 @@ class PureBuddha(BasePureBuddha):
         """混沌：没有精英标志就是宝箱，点右下角离开"""
         logger.hr('chaos land')
         if not self.appear(self.I_PB_ELITE_FLAG):
-            self.appear_then_click(self.I_PB_LAND_EXIT, interval=1)
+            self.goto_page(pages.page_pb_main, accepted_pages=(pages.page_pb_boss,))
             return
         self.ui_click(self.C_NPC_FIRE_CENTER, self.I_PB_BATTLE_FIRE, interval=0.8)
         self._enter_and_run_battle("elite", pages.pb_battle_exit)
