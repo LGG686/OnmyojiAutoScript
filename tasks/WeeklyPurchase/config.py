@@ -103,6 +103,10 @@ class GuildStore(BaseModel):
     mystery_amulet: bool = Field(title='Mystery Amulet', default=False)
     black_daruma_scrap: bool = Field(title='Black Daruma Scrap', default=False)
     skin_ticket: int = Field(title='Skin Ticket', default=0, description='skin_ticket_help')
+    bell: bool = Field(default=False)
+    exp_scroll: bool = Field(default=False)
+    daruma: bool = Field(default=False)
+    soul: bool = Field(default=False)
 
 
 class ItachiCoinShop(BaseModel):

@@ -111,23 +111,36 @@ class Buy(BaseTask, BuyAssets):
         return True
 
     def buy_more(self, start_click: Union[RuleImage, RuleOcr, RuleClick],
-                 number: int = None):
+                 number: int = None,
+                 buy_click: Union[RuleImage, RuleClick] = None) -> bool:
         """
         购买多个物品
         :param start_click:
         :param number: 不指定就是拉满
-        :return:
+        :param buy_click: 详情弹窗里的购买按钮，缺省用通用的 C_BUY_MORE。
+            传 RuleImage 则匹配到才点（按钮位置/主题变化也不会点空），传 RuleClick 则按坐标点
+        :return: 是否确认买成
         """
+        if buy_click is None:
+            buy_click = self.C_BUY_MORE
         try_click_count = 0
+        has_number = False
         while 1:
             self.screenshot()
 
             if self.appear(self.I_BUY_PLUS):
+                # 有数量选择条，可以加满
+                has_number = True
+                break
+            # 像「御行碎片礼包」这类只卖一个的，弹窗里没有数量条，直接进入购买
+            if isinstance(buy_click, RuleImage) and self.appear(buy_click):
+                logger.info('No number bar in this dialog, buy directly')
                 break
             if try_click_count >= 5:
                 logger.warning(f'Buy_more failed, try_click_count: {try_click_count}')
                 logger.warning('Close the purchase')
-                return
+                self.screenshot()
+                return False
 
             if isinstance(start_click, RuleImage):
                 if self.appear_then_click(start_click, interval=1):
@@ -141,37 +154,40 @@ class Buy(BaseTask, BuyAssets):
                 if self.click(start_click, interval=1):
                     try_click_count += 1
                     continue
-        # 设置购买的数量
-        if number is None:
-            self.appear_then_click(self.I_BUY_PLUS, interval=0.4)
-            time.sleep(0.5)
-            self.appear_then_click(self.I_BUY_PLUS, interval=0.4)
-        else:
-            # 四次截图数字都一样，就可以退出了
-            number_record = []
-            ocr_timer = Timer(0.8)
-            ocr_timer.start()
-            while 1:
-                self.screenshot()
+        # 设置购买的数量（没有数量条的弹窗跳过这一步）
+        if has_number:
+            if number is None:
+                # 不指定数量就是点「加满」
+                self.appear_then_click(self.I_BUY_PLUS, interval=0.4)
+                time.sleep(0.5)
+                self.appear_then_click(self.I_BUY_PLUS, interval=0.4)
+            else:
+                # 四次截图数字都一样，就可以退出了
+                number_record = []
+                ocr_timer = Timer(0.8)
+                ocr_timer.start()
+                while 1:
+                    self.screenshot()
 
-                if self.appear_then_click(self.I_BUY_ADD, interval=0.8):
-                    continue
+                    if self.appear_then_click(self.I_BUY_ADD, interval=0.8):
+                        continue
 
-                if not ocr_timer.reached():
-                    continue
-                ocr_timer.reset()
-                current = self.O_BUY_NUMBER.ocr(self.device.image)
-                if current >= number:
-                    break
-                if current == 0:
-                    logger.warning(f'OCR current number failed {current}')
-                number_record.append(current)
-                if len(number_record) >= 4:
-                    if number_record[0] == number_record[1] == number_record[2] == number_record[3]:
+                    if not ocr_timer.reached():
+                        continue
+                    ocr_timer.reset()
+                    current = self.O_BUY_NUMBER.ocr(self.device.image)
+                    if current >= number:
                         break
-                    number_record.pop(0)
+                    if current == 0:
+                        logger.warning(f'OCR current number failed {current}')
+                    number_record.append(current)
+                    if len(number_record) >= 4:
+                        if number_record[0] == number_record[1] == number_record[2] == number_record[3]:
+                            break
+                        number_record.pop(0)
 
         buy_more_mx_click = 5
+        buy_limit_retry = 0
 
         # 购买确认
         while 1:
@@ -188,19 +204,28 @@ class Buy(BaseTask, BuyAssets):
                     # 一直点击
                     if self.ui_reward_appear_click():
                         continue
-                break
+                return True
 
             if buy_more_mx_click <= 0:
                 logger.warning('Buy more click times limit')
                 return False
 
-            # 如果这个购买已达上限
+            # 如果这个购买已达上限：点掉提示后重试一次（游戏会把数量压到上限内）
             if self.appear(self.I_UI_CONFIRM_SAMLL):
                 self.ui_click_until_disappear(self.I_UI_CONFIRM_SAMLL, interval=1)
                 logger.warning('Buy number limit')
-                return False
+                buy_limit_retry += 1
+                if buy_limit_retry > 2:
+                    logger.warning('Buy number limit, give up')
+                    return False
+                time.sleep(0.5)
+                continue
 
-            if self.click(self.C_BUY_MORE, interval=2):
+            if isinstance(buy_click, RuleImage):
+                if self.appear_then_click(buy_click, interval=2):
+                    buy_more_mx_click -= 1
+                    continue
+            elif self.click(buy_click, interval=2):
                 buy_more_mx_click -= 1
                 continue
 

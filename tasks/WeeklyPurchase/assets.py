@@ -18,17 +18,25 @@ class WeeklyPurchaseAssets:
 	# 功勋商店 
 	I_GUILD_STORE = RuleImage(roi_front=(651,420,212,161), roi_back=(651,420,212,180), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_store.png")
 	# 蓝票 
-	I_GUILD_BLUE = RuleImage(roi_front=(794,186,74,73), roi_back=(315,164,584,370), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_blue.png")
+	I_GUILD_BLUE = RuleImage(roi_front=(794,186,74,73), roi_back=(264,150,676,462), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_blue.png")
 	# 黑蛋碎片 
-	I_GUILD_SCRAP = RuleImage(roi_front=(570,439,71,68), roi_back=(331,160,559,372), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_scrap.png")
+	I_GUILD_SCRAP = RuleImage(roi_front=(570,439,71,68), roi_back=(264,150,676,462), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_scrap.png")
 	# 皮肤券 
-	I_GUILD_SKIN = RuleImage(roi_front=(795,438,71,72), roi_back=(320,162,573,371), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_skin.png")
-	# 皮肤券判断是否到末端 
-	I_GUILD_SKIN_CHECK = RuleImage(roi_front=(795,438,71,72), roi_back=(320,162,573,371), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_skin.png")
+	I_GUILD_SKIN = RuleImage(roi_front=(795,438,71,72), roi_back=(264,150,676,462), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_skin.png")
 	# 购买黑碎检查 
-	I_GUILD_CHECK_SCRAP = RuleImage(roi_front=(592,248,90,88), roi_back=(593,249,90,88), threshold=0.6, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_check_scrap.png")
+	I_GUILD_CHECK_SCRAP = RuleImage(roi_front=(598,246,90,88), roi_back=(565,223,150,134), threshold=0.6, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_check_scrap.png")
 	# 功勋礼包 
-	I_GUILD_HONOR_GIFT = RuleImage(roi_front=(569,212,74,73), roi_back=(315,164,584,370), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_honor_gift.png")
+	I_GUILD_HONOR_GIFT = RuleImage(roi_front=(569,212,74,73), roi_back=(264,150,676,462), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_honor_gift.png")
+	# 风铃 
+	I_GUILD_BELL = RuleImage(roi_front=(567,221,74,70), roi_back=(264,150,676,462), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_bell.png")
+	# 经验手札·中 
+	I_GUILD_EXP_SCROLL = RuleImage(roi_front=(793,220,74,72), roi_back=(264,150,676,462), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_exp_scroll.png")
+	# 奉为达摩 
+	I_GUILD_DARUMA = RuleImage(roi_front=(344,473,74,72), roi_back=(264,150,676,462), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_daruma.png")
+	# 随机六星御魂 
+	I_GUILD_SOUL = RuleImage(roi_front=(586,168,68,74), roi_back=(264,150,676,462), threshold=0.85, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_soul.png")
+	# 详情弹窗购买按钮（功勋图标+底色） 
+	I_GUILD_BUY = RuleImage(roi_front=(596,492,40,58), roi_back=(470,460,400,240), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_buy.png")
 	# 寮商店标志 
 	I_RM_CHECK_GUILD_STORE = RuleImage(roi_front=(519,66,193,38), roi_back=(483,34,257,100), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_rm_check_guild_store.png")
 
@@ -396,5 +404,6 @@ class WeeklyPurchaseAssets:
 	O_TT_BUY = RuleOcr(roi=(602,509,104,61), area=(602,509,104,61), mode="Full", method="Default", keyword="", name="tt_buy")
 	# Ocr-description 
 	O_TT_NUMBER = RuleOcr(roi=(576,415,58,49), area=(576,415,58,49), mode="Digit", method="Default", keyword="", name="tt_number")
+
 
 
