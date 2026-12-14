@@ -54,6 +54,15 @@
     "description": "description"
   },
   {
+    "itemName": "ui_back_gray",
+    "imageName": "ui_ui_back_gray.png",
+    "roiFront": "1046,108,36,36",
+    "roiBack": "1030,95,70,60",
+    "method": "Template matching",
+    "threshold": 0.85,
+    "description": "用户中心关闭按钮（灰色 X）"
+  },
+  {
     "itemName": "ui_back_yellow",
     "imageName": "ui_ui_back_yellow.png",
     "roiFront": "26,17,47,46",
@@ -142,5 +151,14 @@
     "method": "Template matching",
     "threshold": 0.8,
     "description": "圆形返回按钮(移植自mine)"
+  },
+  {
+    "itemName": "ui_share",
+    "imageName": "ui_ui_share.png",
+    "roiFront": "1069,560,74,67",
+    "roiBack": "1024,505,160,166",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "分享"
   }
 ]

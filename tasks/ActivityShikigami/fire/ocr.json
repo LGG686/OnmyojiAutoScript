@@ -1,7 +1,7 @@
 [
   {
     "itemName": "fire",
-    "roiFront": "1135,599,85,49",
+    "roiFront": "1129,599,91,53",
     "roiBack": "1123,570,106,100",
     "mode": "Single",
     "method": "Default",
@@ -19,8 +19,8 @@
   },
   {
     "itemName": "remain_pass",
-    "roiFront": "1153,24,50,29",
-    "roiBack": "1153,26,49,28",
+    "roiFront": "1177,17,50,29",
+    "roiBack": "1176,17,49,28",
     "mode": "Digit",
     "method": "Default",
     "keyword": "",

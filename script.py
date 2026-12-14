@@ -317,6 +317,17 @@ class Script:
 
             time.sleep(5)
 
+            # 自身写配置不会改变 mtime，单靠 should_reload() 检测不到 task_call()
+            # 排到当前时刻的任务；主动刷新调度器，发现已到期任务就提前结束等待。
+            try:
+                self.config.update_scheduler()
+                pending = min((t.next_run for t in self.config.pending_task), default=None)
+                if pending is not None and pending <= datetime.now():
+                    logger.info('Task due while waiting: break wait_until')
+                    return False
+            except Exception:
+                pass
+
             if self.config.should_reload():
                 return False
 

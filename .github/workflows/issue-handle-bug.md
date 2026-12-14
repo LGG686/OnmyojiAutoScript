@@ -35,6 +35,8 @@ safe-outputs:
   add-labels:
     max: 3
     target: ${{ inputs.issue_number }}
+    allowed: [bug, info-needed, repeat, "Needs investigation", "tasks/*", "module/*"]
+    create-if-missing: true
   add-comment:
     max: 1
     target: ${{ inputs.issue_number }}

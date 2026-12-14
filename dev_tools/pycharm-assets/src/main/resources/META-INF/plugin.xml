@@ -1,0 +1,19 @@
+<idea-plugin>
+    <id>dev.onmyoji.assets.preview</id>
+    <name>Onmyoji Assets</name>
+    <version>0.1.0</version>
+    <vendor>OnmyojiAutoScript contributors</vendor>
+    <idea-version since-build="262" until-build="262.*"/>
+    <description>Quick Documentation and inline previews for OnmyojiAutoScript assets.</description>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.python</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <platform.backend.documentation.targetProvider
+            implementation="dev.onmyoji.assets.AssetDocumentation" order="first"/>
+        <codeInsight.inlayProvider language="Python"
+            implementationClass="dev.onmyoji.assets.AssetInlays"/>
+        <applicationConfigurable id="dev.onmyoji.assets" parentId="editor"
+            displayName="Onmyoji Assets" instance="dev.onmyoji.assets.AssetSettings$Panel"/>
+    </extensions>
+</idea-plugin>

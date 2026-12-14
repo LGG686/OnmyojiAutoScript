@@ -38,17 +38,17 @@ safe-outputs:
   add-labels:
     allowed: [bug, enhancement, question, other]
     max: 2
-    target: triggering
+    target: ${{ github.event.issue.number || inputs.issue_number }}
   add-comment:
     max: 1
-    target: triggering
+    target: ${{ github.event.issue.number || inputs.issue_number }}
   call-workflow:
     - issue-handle-bug
     - issue-handle-enhancement
     - issue-handle-question
     - issue-handle-other
 
-timeout-minutes: 5
+timeout-minutes: 15
 ---
 
 # Issue Triage Agent

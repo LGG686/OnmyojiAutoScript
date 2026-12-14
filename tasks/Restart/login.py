@@ -7,6 +7,7 @@ from module.exception import RequestHumanTakeover, GameTooManyClickError, GameSt
 from module.logger import logger
 from tasks.Restart.assets import RestartAssets
 from tasks.GameUi.assets import GameUiAssets
+from tasks.Component.SwitchAccount.assets import SwitchAccountAssets
 from tasks.Component.GeneralBuff.assets import GeneralBuffAssets
 from tasks.base_task import BaseTask
 import time
@@ -139,6 +140,9 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
             if self.appear_then_click(self.I_LOGIN_LOGIN_ONMYOJI_GENIE):
                 logger.info("click onmyoji genie")
                 continue
+            # mumu模拟器的全新引擎版本
+            if self.appear_then_click(self.I_UPDATE_BACKGROUND, interval=2):
+                continue
             # 点击屏幕进入游戏
             if self.appear(self.I_LOGIN_SPECIFIC_SERVE, interval=0.6) \
                     and self.ocr_appear_click(self.O_LOGIN_SPECIFIC_SERVE, interval=0.6):
@@ -162,8 +166,8 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
                 # https://github.com/runhey/OnmyojiAutoScript/issues/585
                 self.device.click(x=106, y=535)
                 
-            # Accept either age-rating badge used by the login screen.
-            if not (self.appear(self.I_LOGIN_8) or self.appear(self.I_LOGIN_16)):
+            # Accept the 16+ age-rating badge used by the current login screen.
+            if not self.appear(self.I_LOGIN_16):
                 continue
             
             # 登录体验服时，点击“进入游戏”速度过快，可能会出现体验服的弹窗
@@ -214,6 +218,16 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
             if not self.device.check_screen_size_sample():
                 continue
             self._burst()
+
+            # 获得插画：全屏弹窗，没有关闭控件。弹窗会遮挡后续所有识别，
+            if self.appear(self.I_UI_SHARE, interval=0.5):
+                logger.info('Close illustration popup')
+                if self.device.is_desktop:
+                    self.device.click(x=80, y=60)
+                else:
+                    self.device.adb_shell(['input', 'keyevent', '4'])
+                timer_harvest.reset()
+                continue
 
             # 点击'获得奖励'
             if self.ui_reward_appear_click():
@@ -311,6 +325,10 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
                 self.click(self.I_LOGIN_RED_CLOSE, interval=2)
                 timer_harvest.reset()
                 continue
+            # 误点击到用户中心
+            if self.appear_then_click(self.I_UI_BACK_GRAY, interval=2):
+                timer_harvest.reset()
+                continue
 
             # 五秒内没有发现任何奖励，退出
             if not timer_harvest.started():
@@ -329,6 +347,10 @@ class LoginHandler(BaseTask, RestartAssets, GameUiAssets, GeneralBuffAssets):
                 not self.appear(self.I_HARVEST_MAIL_COPY):
             if not self.appear(self.I_READ_ALL_MAIL):
                 return False
+        # https://github.com/nearaura/OnmyojiAutoScript/issues/61
+        if self.appear(SwitchAccountAssets.I_SA_USER_CENTER_PROFILE) or \
+                self.appear(SwitchAccountAssets.I_SA_SWITCH_ACCOUNT_BTN):
+            return False
         logger.info('Harvest mail')
         open_mail_timer = Timer(15).start()
         while 1:
