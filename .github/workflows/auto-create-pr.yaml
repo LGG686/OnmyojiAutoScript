@@ -23,6 +23,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TZ: Asia/Shanghai
         run: |
+          AHEAD=$(gh api "repos/$GH_REPO/compare/master...dev" --jq '.ahead_by')
+          if [ "$AHEAD" -eq 0 ]; then
+            echo "dev has no new commits over master, skip."
+            exit 0
+          fi
+
           PR_NUMBER=$(gh pr list \
             --base master \
             --head dev \
@@ -53,4 +59,11 @@ jobs:
           # 组织策略禁止 GITHUB_TOKEN 创建 PR 时，配置 SYNC_PR_TOKEN（PAT）即可覆盖
           GH_TOKEN: ${{ secrets.SYNC_PR_TOKEN || secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-        run: gh pr merge "${{ steps.pr.outputs.number }}" --merge
+        run: |
+          PR_NUMBER="${{ steps.pr.outputs.number }}"
+          MERGEABLE=$(gh pr view "$PR_NUMBER" --json mergeable --jq '.mergeable')
+          if [ "$MERGEABLE" != "MERGEABLE" ]; then
+            echo "PR #$PR_NUMBER is $MERGEABLE, skip merge."
+            exit 0
+          fi
+          gh pr merge "$PR_NUMBER" --merge
