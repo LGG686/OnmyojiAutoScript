@@ -43,8 +43,8 @@
   },
   {
     "itemName": "click_close_specifics_area",
-    "roiFront": "193,95,91,430",
-    "roiBack": "193,95,91,430",
+    "roiFront": "164,91,108,165",
+    "roiBack": "164,91,108,165",
     "profile": "Default",
     "description": "关闭式神详情界面"
   },

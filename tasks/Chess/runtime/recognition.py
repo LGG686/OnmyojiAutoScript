@@ -46,6 +46,10 @@ class ChessRecognitionMixin(ChessFrameCardsMixin):
             or self.DEFAULT_LINEUP_KEY
         )
         snapshot = getattr(self, '_lineup_snapshot', None)
+        state = getattr(self, 'chess_state', None)
+        if (lineup_key is None and state is not None
+                and state.replacement_lineup is not None):
+            return state.replacement_lineup
         if snapshot is not None and (lineup_key is None or str(selected) == self._active_lineup_key):
             return snapshot
         if str(selected).startswith('custom:'):
@@ -68,6 +72,34 @@ class ChessRecognitionMixin(ChessFrameCardsMixin):
         self.__dict__.pop('hakuzosu_protect_rule', None)
         logger.info(f'Select Chess lineup snapshot: {strategy["key"]} ({strategy["display_name"]})')
         return strategy
+
+    def _lineup_replacement_rules(self) -> dict[str, str]:
+        """从本局可视化阵容快照读取上下位关系。"""
+        strategy = getattr(self, '_lineup_snapshot', None) or self.get_lineup_strategy()
+        return dict(strategy.get('replacements', {}))
+
+    def _lineup_purchase_names(self) -> set[str]:
+        names = set(self.shikigami_deploy_positions)
+        for source, target in self._lineup_replacement_rules().items():
+            if source not in self.chess_state.lineup_replacements:
+                names.add(target)
+        return names - self.chess_state.lineup_replacements.keys()
+
+    def _activate_shop_lineup_replacements(self, seen_names) -> None:
+        from tasks.Chess.runtime.lineup_replacement import replace_lineup_shikigami
+        for source, target in self._lineup_replacement_rules().items():
+            if target not in seen_names or source in self.chess_state.lineup_replacements:
+                continue
+            result = replace_lineup_shikigami(
+                self.chess_state, self.get_lineup_strategy(), source, target)
+            if result.changed:
+                self.__dict__.pop('hakuzosu_protect_rule', None)
+                self._chess_reader_cache = None
+                if self.chess_state.round is not None:
+                    self.chess_state.round.battle_hand_cleanup_done = False
+                logger.info(f'Chess lineup replacement activated by shop: '
+                            f'{source} -> {target}, set={result.position}; '
+                            'retired card buying/deployment disabled, equipment cleared')
 
     def _shikigami_display_name(self, name: str | None) -> str:
         """把内部罗马音转换成日志中更易读的中文名。"""

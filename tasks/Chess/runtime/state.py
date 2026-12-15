@@ -29,6 +29,7 @@ class ChessRoundProgress:
     round_no: int
     phase: str = 'await_preparation'
     preparation_done: bool = False
+    goldfish_checked: bool = False
     next_round_candidate: int | None = None
     next_round_confirmed: int = 0
     unknown_since: float | None = None
@@ -46,7 +47,9 @@ class ChessGameState:
     observation: ChessObservation | None = None
     round: ChessRoundProgress | None = None
     goldfish_non_positions: set[int] = field(default_factory=set)
+    goldfish_move_deferred_round: int | None = None
     preparation_lineup_checked_rounds: set[int] = field(default_factory=set)
+    hakuzosu_protect_applied_rounds: set[int] = field(default_factory=set)
     economy_refresh_counts: dict[int, int] = field(default_factory=dict)
     drag_pending: set[str] = field(default_factory=set)
     sale_failure_round: int | None = None
@@ -63,6 +66,10 @@ class ChessGameState:
     player_deployed_positions: set[int] = field(default_factory=set)
     board_shikigami_attributes: dict[str, Any] = field(default_factory=dict)
     board_special_units: dict[str, Any] = field(default_factory=dict)
+    # 本局有效阵容和单向替代记录；原始阵容快照保持不变。
+    replacement_lineup: dict[str, Any] | None = None
+    lineup_replacements: dict[str, str] = field(default_factory=dict)
+    replacement_vacate_positions: dict[str, set[int]] = field(default_factory=dict)
     arakawa_goldfish_current_position: int | None = None
     last_game_rank: int | None = None
     player_name: str | None = None

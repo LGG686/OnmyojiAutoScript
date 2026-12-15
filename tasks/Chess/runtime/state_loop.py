@@ -337,6 +337,14 @@ class ChessStateLoopMixin:
                             and self.chess_state.health_read_round != round_no):
                         if not self._ensure_shop_closed():
                             continue
+                    if not progress.goldfish_checked and observed_round == round_no:
+                        progress.goldfish_checked = True
+                        if self._recheck_arakawa_goldfish(round_no) and (
+                            self._read_round_number() != round_no
+                            or not self._is_preparation_mode()
+                            or self.appear(self.I_SELECT_GRIGRI)
+                        ):
+                            continue
                     self.purchase_lineup_cards_once()
                     self._run_preparation_economy_until_time_limit()
                     if not self._is_preparation_mode():
