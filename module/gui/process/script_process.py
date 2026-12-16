@@ -39,6 +39,12 @@ class ScriptProcess(Process):
         run
         :return:
         """
+        import sys
+        for stream in (sys.stdout, sys.stderr):
+            try:
+                stream.reconfigure(encoding='utf-8')
+            except (AttributeError, ValueError, OSError):
+                pass
         self.start_log()
         try:
             from script import Script
