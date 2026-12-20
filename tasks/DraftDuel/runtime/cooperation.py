@@ -1,12 +1,12 @@
-"""协同对弈：cooperation。"""
+"""协同对弈：cooperation（kongdr 联合选卡与 3+3 阵容）。"""
 
 import time
 import uuid
-import math
+
 from module.logger import logger
 from tasks.DraftDuel.config import DraftMatchMode
-from tasks.DraftDuel.strategy import normalize_name
-from tasks.DraftDuel.strategy import battle_stats
+from tasks.DraftDuel.matrix import joint_draft_choices
+from tasks.DraftDuel.strategy import CATALOG, Pick, choose_pick, normalize_name, plan_duel_lineup
 
 
 class DraftDuelCooperationMixin:
@@ -29,8 +29,15 @@ class DraftDuelCooperationMixin:
         except Exception as exc:
             logger.warning(f'DraftDuel cannot publish round abort: {exc}')
 
+    def _peer_team_details(self):
+        other = getattr(self, '_draft_peer_offer', None)
+        if isinstance(other, dict) and isinstance(other.get('team_details'), list):
+            return other['team_details']
+        details = getattr(self, '_draft_peer_team_details', None)
+        return details if isinstance(details, list) else []
+
     def _sync_draft_state(self, require_small_game=False, require_auto=False, allow_partial=False) -> bool:
-        """复用通用协同数据库，交换同一局备选和每轮已确认上阵信息。"""
+        """复用通用协同数据库，交换备选、面板、选卡与每轮已确认上阵信息。"""
         peer = self.config.draft_duel.invite_config.cooperation_script.strip()
         if not peer or self.config.draft_duel.draft_duel_config.match_mode == DraftMatchMode.SOLO:
             # 显式留空即关闭名单协同，忽略自动接入或上次运行残留的 peer。
@@ -54,15 +61,17 @@ class DraftDuelCooperationMixin:
             else:
                 self._log_sync_wait(f'等待队长 {peer} 发布本大轮名单')
                 return False
-        payload = {'small_game': getattr(self, 'draft_small_game', 0),
-                   'picks': list(self.draft_selected),
-                   'rounds': list(getattr(self, 'draft_deployment_rounds', ())),
-                   'field_weights': getattr(self, '_draft_field_weights', None),
-                   'auto_ready_after': getattr(self, '_draft_auto_ready_after', None),
-                   'offer': getattr(self, '_draft_offer', None),
-                   'pick_decision': getattr(self, '_draft_pick_decision', None),
-                   'lineup_plan': getattr(self, '_draft_lineup_plan', None),
-                   'draft_rounds': list(getattr(self, '_draft_transcript', {}).values())}
+        payload = {
+            'small_game': getattr(self, 'draft_small_game', 0),
+            'picks': list(self.draft_selected),
+            'rounds': list(getattr(self, 'draft_deployment_rounds', ())),
+            'auto_ready_after': getattr(self, '_draft_auto_ready_after', None),
+            'offer': getattr(self, '_draft_offer', None),
+            'pick_decision': getattr(self, '_draft_pick_decision', None),
+            'lineup_plan': getattr(self, '_draft_lineup_plan', None),
+            'team_details': list(getattr(self, '_draft_team_details', []) or []),
+            'draft_rounds': list(getattr(self, '_draft_transcript', {}).values()),
+        }
         if payload != getattr(self, '_draft_published_state', None):
             runtime.publish_battle_state('DraftDuel', peer, self._draft_session, payload)
             self._draft_published_state = payload
@@ -77,6 +86,8 @@ class DraftDuelCooperationMixin:
         self._draft_peer_decision = data.get('pick_decision')
         self._draft_peer_lineup_plan = data.get('lineup_plan')
         self._draft_peer_transcript = data.get('draft_rounds', [])
+        if isinstance(data.get('team_details'), list):
+            self._draft_peer_team_details = data['team_details']
         picks = data.get('picks', [])
         rounds = data.get('rounds', [])
         if ((not allow_partial and len(picks) != 5) or len(picks) > 5 or
@@ -91,28 +102,6 @@ class DraftDuelCooperationMixin:
         self.draft_peer_picks = tuple(picks)
         same_game = data.get('small_game', 0) == getattr(self, 'draft_small_game', 0)
         self.draft_peer_rounds = tuple(rounds) if same_game else ()
-        if same_game and len(self.draft_selected) == len(picks) == 5:
-            if mode == DraftMatchMode.CAPTAIN:
-                if getattr(self, '_draft_field_weights', None) is None:
-                    table = battle_stats._tally('fielded')
-                    self._draft_field_weights = {
-                        name: battle_stats.field_bonus(name, table)
-                        for name in set((*self.draft_selected, *picks))}
-                    payload['field_weights'] = self._draft_field_weights
-                    runtime.publish_battle_state('DraftDuel', peer, self._draft_session, payload)
-                    self._draft_published_state = payload
-                    self._save_draft_checkpoint()
-            else:
-                weights = data.get('field_weights')
-                expected = set((*self.draft_selected, *picks))
-                if not isinstance(weights, dict) or set(weights) != expected or any(
-                        type(v) not in (int, float) or not math.isfinite(v) or abs(v) > 8
-                        for v in weights.values()):
-                    self._log_sync_wait('等待队长发布本大轮的固定实战评分')
-                    return False
-                else:
-                    self._draft_field_weights = dict(weights)
-                    self._save_draft_checkpoint()
         if require_auto:
             finished = getattr(self, 'draft_finished_small_games', 0)
             if (finished < 1 or getattr(self, '_draft_auto_ready_after', None) != finished
@@ -128,16 +117,68 @@ class DraftDuelCooperationMixin:
             self._draft_sync_wait_reason = None
         return same_game if require_small_game else True
 
-    def _captain_selection(self, number, names, template_keys=None, panel_stats=None):
-        """队员上报候选；决策绑定双方已选前缀和候选，拒绝旧轮指令。"""
-        from tasks.DraftDuel.strategy import Pick
-        from tasks.DraftDuel.strategy.runtime_policy import choose_pick
-        self._draft_offer = dict(number=number, names=list(names), picks=list(self.draft_selected))
-        if template_keys:
-            self._draft_offer['template_keys'] = {name: key for name, key in template_keys.items() if name and key}
-        if panel_stats:
-            self._draft_offer['panel_stats'] = {name: value for name, value in panel_stats.items()
-                                               if name and value}
+    def _decide_joint_selection(self, number, names, other) -> dict:
+        own_offers = [name for name in names if name]
+        peer_offers = [name for name in other.get('names', []) if name]
+        own_team = [name for name in self.draft_selected if name in CATALOG]
+        peer_team = [name for name in other.get('picks', []) if name in CATALOG]
+        own_details = self._aligned_offer_details(names, self._draft_offer.get('offer_details'))
+        peer_details = self._aligned_offer_details(other.get('names', []), other.get('offer_details'))
+        own_team_details = self._draft_offer.get('team_details') or self._team_details()
+        peer_team_details = other.get('team_details') or []
+        use_model = getattr(self.config.draft_duel.draft_duel_config, 'use_trained_model', False)
+        own_pick = peer_pick = None
+        method = 'matrix_joint'
+        score = 0.0
+        if use_model:
+            own_choice = self._model_pick(
+                'captain', own_offers, own_team, peer_team,
+                own_details, own_team_details, peer_team_details,
+                peer_offers, peer_details,
+            )
+            peer_choice = self._model_pick(
+                'member', peer_offers, peer_team, own_team,
+                peer_details, peer_team_details, own_team_details,
+                own_offers, own_details,
+            )
+            if own_choice in own_offers and peer_choice in peer_offers:
+                own_pick, peer_pick = own_choice, peer_choice
+                method = 'coop_ml_joint'
+                logger.info(f'DraftDuel: model joint pick own={own_pick} mate={peer_pick} round={number}')
+        if own_pick is None or peer_pick is None:
+            try:
+                own_pick, peer_pick = joint_draft_choices(
+                    own_offers, own_team, peer_offers, peer_team,
+                )
+                method = 'matrix_joint'
+                logger.info(f'DraftDuel: joint draft own={own_pick} mate_expected={peer_pick} '
+                            f'mate_offers={peer_offers}')
+            except ValueError as exc:
+                logger.warning(f'DraftDuel: joint draft fallback to separate picks: {exc}')
+                own_ranked = self._rule_pick(own_offers, own_team, mate=peer_team, context=' own')
+                peer_ranked = self._rule_pick(peer_offers, peer_team, mate=own_team, context=' mate')
+                own_pick, peer_pick = own_ranked[0].name, peer_ranked[0].name
+                score = own_ranked[0].score + peer_ranked[0].score
+                method = 'matrix_separate'
+        return {
+            'captain_offer': self._draft_offer,
+            'member_offer': other,
+            'captain_pick': own_pick,
+            'member_pick': peer_pick,
+            'score': score,
+            'method': method,
+            'reasons': [f'kongdr 选卡策略：{method}'],
+        }
+
+    def _captain_selection(self, number, names, offer_details=None):
+        """队员上报候选与面板；队长联合评估双方候选并下发本轮选卡。"""
+        self._draft_offer = {
+            'number': number,
+            'names': list(names),
+            'picks': list(self.draft_selected),
+            'offer_details': list(offer_details or []),
+            'team_details': list(self._team_details()),
+        }
         self._sync_draft_state(allow_partial=True)
         captain = self.config.draft_duel.draft_duel_config.match_mode == DraftMatchMode.CAPTAIN
         if captain:
@@ -153,18 +194,7 @@ class DraftDuelCooperationMixin:
                     previous.get('member_offer') == other):
                 decision = previous
             else:
-                own_keys = self._draft_offer.get('template_keys')
-                peer_keys = other.get('template_keys')
-                own_pick = choose_pick(self, [n for n in names if n], team=self.draft_selected,
-                                      **({'template_keys': own_keys} if own_keys else {}),
-                                      panel_stats=self._draft_offer.get('panel_stats'))
-                peer_pick = choose_pick(self, [n for n in other['names'] if n], team=other['picks'],
-                                       **({'template_keys': peer_keys} if isinstance(peer_keys, dict) else {}),
-                                       panel_stats=other.get('panel_stats'))
-                a, b = own_pick.name, peer_pick.name
-                score = own_pick.score + peer_pick.score
-                decision = dict(captain_offer=self._draft_offer, member_offer=other,
-                                captain_pick=a, member_pick=b, score=score)
+                decision = self._decide_joint_selection(number, names, other)
                 self._draft_pick_decision = decision
                 self._save_draft_checkpoint('select')
             self._sync_draft_state(allow_partial=True)
@@ -176,18 +206,42 @@ class DraftDuelCooperationMixin:
             name = decision.get('member_pick')
         if name not in names:
             return None
-        return Pick(name, decision['score'], ('队长使用固定策略分别选择双方候选',), ())
+        reasons = tuple(decision.get('reasons') or ('kongdr 选卡策略',))
+        return Pick(name, float(decision.get('score', 0.0)), reasons, ())
+
+    def _valid_duel_plan(self, plan):
+        if not isinstance(plan, dict):
+            return False
+        own, peer = plan.get('captain', []), plan.get('member', [])
+        return (len(own) == 3 and len(peer) == 3 and len(set(own)) == 3 and len(set(peer)) == 3 and
+                set(own).issubset(set(getattr(self, 'draft_selected', ()))) and
+                set(peer).issubset(set(getattr(self, 'draft_peer_picks', ()))))
 
     def _prepare_captain_lineup(self):
-        """首次匹配由队长下发双方三人名单；队员不调用阵容优化器。"""
-        from tasks.DraftDuel.strategy.runtime_policy import plan_duel_lineup
+        """首次匹配由队长下发双方三人名单；优先 kongdr 训练模型，失败回退矩阵。"""
         captain = self.config.draft_duel.draft_duel_config.match_mode == DraftMatchMode.CAPTAIN
         if captain:
             plan = getattr(self, '_draft_lineup_plan', None)
             if not plan:
-                own, peer = plan_duel_lineup(self, self.draft_selected, self.draft_peer_picks,
-                                             field_weights=self._draft_field_weights)
-                plan = self._draft_lineup_plan = dict(captain=list(own), member=list(peer))
+                own, peer = self.draft_selected, self.draft_peer_picks
+                if getattr(self.config.draft_duel.draft_duel_config, 'use_trained_model', False):
+                    try:
+                        from tasks.DraftDuel.runtime.model_policy import recommend_lineup
+                        result = recommend_lineup(
+                            list(own), list(peer),
+                            own_details=self._team_details(),
+                            mate_details=self._peer_team_details(),
+                        )
+                        if self._valid_duel_plan(result):
+                            plan = dict(captain=list(result['captain']), member=list(result['member']))
+                            logger.info(f'DraftDuel: model lineup {plan}')
+                    except Exception as exc:
+                        logger.warning(f'DraftDuel: model lineup failed, fallback to strategy: {exc}')
+                if not plan:
+                    own_plan, peer_plan = plan_duel_lineup(own, peer)
+                    plan = dict(captain=list(own_plan), member=list(peer_plan))
+                    logger.info(f'DraftDuel: matrix lineup {plan}')
+                plan = self._draft_lineup_plan = plan
             self.draft_planned_lineup = tuple(plan['captain'])
             self._sync_draft_state()
         else:
