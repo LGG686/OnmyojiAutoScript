@@ -13,6 +13,28 @@ class WeeklyPurchaseAssets:
 
 
 	# Image Rule Assets
+	# 阵容助手社区标签 
+	I_CO_COMMUNITY_TAB = RuleImage(roi_front=(24,234,34,65), roi_back=(0,162,99,190), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/charisma_obtain/charisma_obtain_co_community_tab.png")
+	# 斗技社区标题 
+	I_CO_COMMUNITY_CHECK = RuleImage(roi_front=(116,87,94,27), roi_back=(72,55,260,85), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/charisma_obtain/charisma_obtain_co_community_check.png")
+	# 社区第一行礼物盒按钮 
+	I_CO_GIFT_ENTRY = RuleImage(roi_front=(1115,151,20,21), roi_back=(954,115,304,97), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/charisma_obtain/charisma_obtain_co_gift_entry.png")
+	# 赠礼面板标题（赠送对象） 
+	I_CO_GIFT_PANEL_CHECK = RuleImage(roi_front=(846,21,88,35), roi_back=(765,2,515,98), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/charisma_obtain/charisma_obtain_co_gift_panel_check.png")
+	# 晴明扇礼物 
+	I_CO_GIFT_QINGMINGFAN = RuleImage(roi_front=(1158,145,45,41), roi_back=(783,70,497,402), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/charisma_obtain/charisma_obtain_co_gift_qingmingfan.png")
+	# 数量拉满按钮 
+	I_CO_GIFT_MAX = RuleImage(roi_front=(1021,623,35,39), roi_back=(981,593,123,113), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/charisma_obtain/charisma_obtain_co_gift_max.png")
+	# 赠送按钮 
+	I_CO_GIFT_SEND = RuleImage(roi_front=(1094,617,37,46), roi_back=(856,588,414,132), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/charisma_obtain/charisma_obtain_co_gift_send.png")
+
+
+	# Ocr Rule Assets
+	# 本周获得魅力值（整行宽 ROI） 
+	O_CO_WEEKLY_OBTAIN = RuleOcr(roi=(790,560,460,46), area=(790,560,460,46), mode="Single", method="Default", keyword="", name="co_weekly_obtain")
+
+
+	# Image Rule Assets
 	# 神社 
 	I_GUILD_SHRINE = RuleImage(roi_front=(869,623,64,62), roi_back=(869,623,64,62), threshold=0.8, method="Template matching", profile="High", file="./tasks/WeeklyPurchase/guild/guild_guild_shrine.png")
 	# 功勋商店 
@@ -404,6 +426,5 @@ class WeeklyPurchaseAssets:
 	O_TT_BUY = RuleOcr(roi=(602,509,104,61), area=(602,509,104,61), mode="Full", method="Default", keyword="", name="tt_buy")
 	# Ocr-description 
 	O_TT_NUMBER = RuleOcr(roi=(576,415,58,49), area=(576,415,58,49), mode="Digit", method="Default", keyword="", name="tt_number")
-
 
 

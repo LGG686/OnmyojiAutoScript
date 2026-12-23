@@ -77,6 +77,7 @@ class Charisma(BaseModel):
     enable: bool = Field(title='Enable', default=False)
     black_daruma_scrap: bool = Field(title='Black Daruma Scrap', default=False)
     mystery_amulet: bool = Field(title='Mystery Amulet', default=False)
+    auto_obtain: bool = Field(title='Auto Obtain', default=False, description='auto_obtain_help')
 
 
 class Shrine(BaseModel):

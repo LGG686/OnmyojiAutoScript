@@ -183,6 +183,8 @@ class GameUiAssets:
 	I_CHECK_TRAVEL = RuleImage(roi_front=(1134,583,78,77), roi_back=(1134,583,78,77), threshold=0.8, method="Template matching", profile="High", file="./tasks/GameUi/page/page_check_travel.png")
 	# 式神录页面标志 
 	I_CHECK_RECORDS = RuleImage(roi_front=(269,71,55,50), roi_back=(269,71,55,50), threshold=0.8, method="Template matching", profile="High", file="./tasks/GameUi/page/page_check_records.png")
+	# 式神录前往阵容助手 
+	I_SHIKIGAMI_RECORDS_GOTO_LINEUP_HELPER = RuleImage(roi_front=(290,16,24,23), roi_back=(78,0,640,66), threshold=0.8, method="Template matching", profile="High", file="./tasks/GameUi/page/page_shikigami_records_goto_lineup_helper.png")
 	# 阴阳术页面标志 
 	I_CHECK_ONMYODO = RuleImage(roi_front=(1166,117,84,547), roi_back=(1166,117,84,547), threshold=0.8, method="Template matching", profile="High", file="./tasks/GameUi/page/page_check_onmyodo.png")
 	# 好友页面标志 

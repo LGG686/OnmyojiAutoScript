@@ -711,6 +711,8 @@
   "challenge_pass_help": "可选[0~10]",
   "challenge_pass": "挑战券",
   "charisma": "[杂货铺]魅力值购买",
+  "auto_obtain": "自动获取魅力值",
+  "auto_obtain_help": "通过阵容助手社区赠送晴明扇拉满本周魅力值",
   "thousand_things": "千物宝箱",
   "black_daruma_fragment": "御行达摩碎片",
   "ap": "体力",

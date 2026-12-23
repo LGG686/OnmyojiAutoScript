@@ -1,0 +1,72 @@
+[
+  {
+    "itemName": "co_community_tab",
+    "imageName": "charisma_obtain_co_community_tab.png",
+    "roiFront": "24,234,34,65",
+    "roiBack": "0,162,99,190",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "阵容助手社区标签"
+  },
+  {
+    "itemName": "co_community_check",
+    "imageName": "charisma_obtain_co_community_check.png",
+    "roiFront": "116,87,94,27",
+    "roiBack": "72,55,260,85",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "斗技社区标题"
+  },
+  {
+    "itemName": "co_gift_entry",
+    "imageName": "charisma_obtain_co_gift_entry.png",
+    "roiFront": "1115,151,20,21",
+    "roiBack": "954,115,304,97",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "社区第一行礼物盒按钮"
+  },
+  {
+    "itemName": "co_gift_panel_check",
+    "imageName": "charisma_obtain_co_gift_panel_check.png",
+    "roiFront": "846,21,88,35",
+    "roiBack": "765,2,515,98",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "赠礼面板标题（赠送对象）"
+  },
+  {
+    "itemName": "co_gift_qingmingfan",
+    "imageName": "charisma_obtain_co_gift_qingmingfan.png",
+    "roiFront": "1158,145,45,41",
+    "roiBack": "783,70,497,402",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "晴明扇礼物"
+  },
+  {
+    "itemName": "co_gift_max",
+    "imageName": "charisma_obtain_co_gift_max.png",
+    "roiFront": "1021,623,35,39",
+    "roiBack": "981,593,123,113",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "数量拉满按钮"
+  },
+  {
+    "itemName": "co_gift_send",
+    "imageName": "charisma_obtain_co_gift_send.png",
+    "roiFront": "1094,617,37,46",
+    "roiBack": "856,588,414,132",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "赠送按钮"
+  }
+]

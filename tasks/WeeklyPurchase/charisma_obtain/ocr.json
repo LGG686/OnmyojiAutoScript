@@ -1,0 +1,11 @@
+[
+  {
+    "itemName": "co_weekly_obtain",
+    "roiFront": "790,560,460,46",
+    "roiBack": "790,560,460,46",
+    "mode": "Single",
+    "method": "Default",
+    "keyword": "",
+    "description": "本周获得魅力值（整行宽 ROI）"
+  }
+]

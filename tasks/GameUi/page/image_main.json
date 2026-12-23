@@ -160,6 +160,16 @@
     "description": "式神录页面标志"
   },
   {
+    "itemName": "shikigami_records_goto_lineup_helper",
+    "imageName": "page_shikigami_records_goto_lineup_helper.png",
+    "roiFront": "290,16,24,23",
+    "roiBack": "78,0,640,66",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "式神录前往阵容助手"
+  },
+  {
     "itemName": "check_onmyodo",
     "imageName": "page_check_onmyodo.png",
     "roiFront": "1166,117,84,547",
