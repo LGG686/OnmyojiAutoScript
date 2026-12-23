@@ -17,7 +17,7 @@
     "roiBack": "121,0,227,72",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": ""
+    "description": "大富翁活动主页标题（云华依言歌）"
   },
   {
     "itemName": "check_rm_richman",
@@ -27,6 +27,6 @@
     "roiBack": "121,0,227,72",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": ""
+    "description": "大富翁棋盘页标题（出巡仪式）"
   }
 ]

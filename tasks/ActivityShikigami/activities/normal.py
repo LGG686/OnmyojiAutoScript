@@ -1,4 +1,4 @@
-"""当期爬塔独有页面与执行逻辑。"""
+"""当期爬塔页面连边与执行逻辑。"""
 
 from datetime import datetime
 import random
@@ -9,6 +9,7 @@ from module.logger import logger
 from tasks.ActivityShikigami.assets import ActivityShikigamiAssets
 from tasks.ActivityShikigami.base_act import ActivityResourceNotEnough
 import tasks.ActivityShikigami.page as pages
+from tasks.GlobalGame.assets import GlobalGameAssets
 
 
 class NormalClimbAct:
@@ -18,40 +19,66 @@ class NormalClimbAct:
 
     def setup_climb_pages(self):
         page_act = self.navigator.resolve_page(pages.page_act)
-        page_climb_main = self.navigator.resolve_page(pages.page_climb_main)
+        page_climb_home = self.navigator.resolve_page(pages.page_climb_home)
         page_ap = self.navigator.resolve_page(pages.page_climb_ap)
         page_ap100 = self.navigator.resolve_page(pages.page_climb_ap100)
         page_boss = self.navigator.resolve_page(pages.page_climb_boss)
         page_pass = self.navigator.resolve_page(pages.page_climb_pass)
 
-        # 进入边：活动主页直达爬塔主页 / 体力 / 百体 / 首领；门票再经爬塔主页中转。
+        # 进入边：活动主页直达爬塔主页 / 体力 / 百体 / 首领；门票由活动主页直达。
         page_act.connect(
-            page_climb_main,
-            ActivityShikigamiAssets.I_TO_BATTLE_MAIN,
-            key='activity->climb_main',
+            page_climb_home,
+            ActivityShikigamiAssets.I_TO_CLIMB_HOME,
+            key='activity->climb_home',
+        )
+        page_act.connect(
+            page_pass,
+            ActivityShikigamiAssets.I_TO_CLIMB_PASS,
+            key='activity->climb_pass',
+            # 从活动主页进门票页时，入口可能先被「获得奖励」全屏层挡住；
+            # 点入口失败后先清掉该弹层，下一轮重试再点入口。
+            on_enter_failure=(pages.handle_activity_reward,),
         )
         page_act.connect(
             page_ap,
-            ActivityShikigamiAssets.I_TO_BATTLE_AP,
+            ActivityShikigamiAssets.I_TO_CLIMB_AP,
             key='activity->climb_ap',
         )
         page_act.connect(
             page_ap100,
-            ActivityShikigamiAssets.I_TO_BATTLE_AP100,
+            ActivityShikigamiAssets.I_TO_CLIMB_AP100,
             key='activity->climb_ap100',
         )
         page_act.connect(
             page_boss,
-            ActivityShikigamiAssets.I_TO_BATTLE_BOSS,
+            ActivityShikigamiAssets.I_TO_CLIMB_BOSS,
             key='activity->climb_boss',
         )
-        page_climb_main.connect(
-            page_pass,
-            ActivityShikigamiAssets.I_TO_BATTLE_CLIMB,
-            key='climb_main->climb_pass',
-            # 从爬塔主页回门票页时，入口可能先被「获得奖励」全屏层挡住；
-            # 点入口失败后先清掉该弹层，下一轮重试再点入口。
-            on_enter_failure=(pages.handle_activity_reward,),
+        # 返回边：各爬塔页面返回活动主页。
+        page_climb_home.connect(
+            page_act,
+            GlobalGameAssets.I_UI_BACK_YELLOW,
+            key='climb_home->activity',
+        )
+        page_ap.connect(
+            page_act,
+            GlobalGameAssets.I_UI_BACK_YELLOW,
+            key='climb_ap->activity',
+        )
+        page_pass.connect(
+            page_act,
+            GlobalGameAssets.I_UI_BACK_YELLOW,
+            key='climb_pass->activity',
+        )
+        page_ap100.connect(
+            page_act,
+            GlobalGameAssets.I_UI_BACK_YELLOW,
+            key='climb_ap100->activity',
+        )
+        page_boss.connect(
+            page_act,
+            GlobalGameAssets.I_UI_BACK_YELLOW,
+            key='climb_boss->activity',
         )
         # 本期停用边与钩子统一收在文件末尾的「Climb disabled transitions」区块。
 
@@ -255,7 +282,7 @@ class NormalClimbAct:
             logger.info('Pass hard mode uses its own soul preset')
         self.switch_soul_for(
             soul_action_type,
-            self.I_BATTLE_MAIN_TO_RECORDS,
+            self.I_TO_RECORDS,
             return_page=destination,
             exit_records=True,
         )
@@ -622,16 +649,17 @@ class NormalClimbAct:
 # Climb disabled transitions
 #
 # 本期活动布局变更后停用，与 setup_climb_pages() 配套：
-#   - 体力 / 百体已改为活动主页直达，不再经由爬塔主页；门票仍走爬塔主页中转
+#   - 门票改由活动主页直达，不再从爬塔主页中转
+#   - 体力 / 百体由活动主页直达，不再经由爬塔主页
 #   - 同一爬塔界面内切换模式的机制已不存在，模式纠正钩子一并停用
 # 若后续活动改回「爬塔主页 + 内部模式切换」的旧布局，把下面内容移回
 # setup_climb_pages() 取消注释即可（其中 page_ap / page_pass 是该函数内
 # resolve_page 得到的 session 副本，模块级无法直接引用）。
 #
-# page_climb_main.connect(
+# page_climb_home.connect(
 #     page_ap,
-#     ActivityShikigamiAssets.I_TO_BATTLE_CLIMB,
-#     key='climb_main->climb_ap',
+#     ActivityShikigamiAssets.I_TO_CLIMB_PASS,
+#     key='climb_home->climb_ap',
 # )
 # page_ap.add_enter_failure_hooks(pages.conditional_action(
 #     condition=ActivityShikigamiAssets.I_CLIMB_MODE_PASS,

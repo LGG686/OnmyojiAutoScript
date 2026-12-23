@@ -7,7 +7,7 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": "探索入口"
+    "description": "活动主页进入探索页入口"
   },
   {
     "itemName": "exp_check_exploration",
@@ -17,6 +17,6 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": "探索页面"
+    "description": "探索页面标题标志"
   }
 ]

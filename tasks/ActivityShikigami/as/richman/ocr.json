@@ -15,7 +15,7 @@
     "mode": "DigitCounter",
     "method": "Default",
     "keyword": "",
-    "description": ""
+    "description": "当前等级经验值"
   },
   {
     "itemName": "level",
@@ -24,6 +24,6 @@
     "mode": "DigitCounter",
     "method": "Default",
     "keyword": "",
-    "description": ""
+    "description": "当前等级"
   }
 ]

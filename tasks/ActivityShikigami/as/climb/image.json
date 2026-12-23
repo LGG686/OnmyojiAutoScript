@@ -22,22 +22,22 @@
   {
     "itemName": "climb_mode_pass",
     "imageName": "as_climb_mode_pass.png",
-    "roiFront": "1135,598,22,27",
-    "roiBack": "1118,510,119,186",
+    "roiFront": "1142,670,27,30",
+    "roiBack": "1106,507,131,209",
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": "活动爬塔标志"
+    "description": "旧版门票爬塔标志（模式切换停用，兼容保留）"
   },
   {
     "itemName": "climb_mode_ap",
     "imageName": "as_climb_mode_ap.png",
-    "roiFront": "1088,541,140,31",
+    "roiFront": "1111,666,136,32",
     "roiBack": "1056,495,202,219",
     "method": "Template matching",
     "threshold": 0.7,
     "profile": "High",
-    "description": "体力爬塔标志"
+    "description": "体力爬塔页标志（底部消耗栏）"
   },
   {
     "itemName": "climb_mode_switch",
@@ -47,7 +47,7 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": "切换按键"
+    "description": "旧版爬塔模式切换按钮（已停用）"
   },
   {
     "itemName": "climb_mode_ap100",
@@ -57,7 +57,7 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": "100体爬塔标志"
+    "description": "百体爬塔页（安可合战）标题"
   },
   {
     "itemName": "unlock_2",
@@ -107,7 +107,7 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": ""
+    "description": "旧版门票困难档位标志（本期停用）"
   },
   {
     "itemName": "check_climb_easy",
@@ -117,7 +117,7 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": ""
+    "description": "旧版门票简单档位标志（本期停用）"
   },
   {
     "itemName": "useless_message_close",
@@ -127,7 +127,7 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": ""
+    "description": "活动页提示消息关闭按钮"
   },
   {
     "itemName": "autofight",
@@ -137,7 +137,7 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": ""
+    "description": "喂食小纸人提示浮层"
   },
   {
     "itemName": "orchi_select_none",

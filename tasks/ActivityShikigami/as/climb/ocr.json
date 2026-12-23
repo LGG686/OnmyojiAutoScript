@@ -28,8 +28,8 @@
   },
   {
     "itemName": "remain_penta_pass",
-    "roiFront": "948,13,93,34",
-    "roiBack": "948,13,93,34",
+    "roiFront": "727,24,93,34",
+    "roiBack": "727,24,93,34",
     "mode": "Digit",
     "method": "Default",
     "keyword": "",
@@ -37,8 +37,8 @@
   },
   {
     "itemName": "remain_ap_pass",
-    "roiFront": "759,13,93,34",
-    "roiBack": "759,13,93,34",
+    "roiFront": "932,22,93,34",
+    "roiBack": "932,22,93,34",
     "mode": "Digit",
     "method": "Default",
     "keyword": "",
@@ -51,6 +51,6 @@
     "mode": "Full",
     "method": "Default",
     "keyword": "挑战",
-    "description": "活动通用挑战按钮（pass / ap / ap100），OCR 认到后裁成模板复用"
+    "description": "活动通用挑战按钮（候选文案：挑战/战斗），OCR 定位后裁模板复用"
   }
 ]

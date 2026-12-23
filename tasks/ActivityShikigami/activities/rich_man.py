@@ -7,6 +7,7 @@ from module.exception import GameStuckError
 from module.logger import logger
 from tasks.ActivityShikigami.base_act import ActivityResourceNotEnough
 import tasks.ActivityShikigami.page as pages
+from tasks.GlobalGame.assets import GlobalGameAssets
 
 
 RICHMAN_ENTRY_SETTLE_SECONDS = 1.0
@@ -26,6 +27,11 @@ class RichManAct:
             return task.appear_then_click(task.I_RM_TO_BATTLE_MAIN, interval=0)
 
         page_act.connect(page_board, enter_board, key='activity->rich_man')
+        page_board.connect(
+            page_act,
+            GlobalGameAssets.I_UI_BACK_YELLOW,
+            key='rich_man->activity',
+        )
 
     def run_rich_man(self):
         logger.hr('Start activity: RichMan', 1)
