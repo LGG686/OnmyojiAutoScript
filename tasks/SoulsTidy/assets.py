@@ -14,7 +14,7 @@ class SoulsTidyAssets:
 	# 御魂详细 
 	C_ST_DETAIL = RuleClick(roi_front=(1188,318,87,74), roi_back=(1190,317,87,74), name="st_detail")
 	# 出现神赐 
-	C_ST_GOD_PRSENT = RuleClick(roi_front=(717,165,100,48), roi_back=(926,165,100,54), name="st_god_prsent")
+	C_ST_GOD_PRSENT = RuleClick(roi_front=(926,165,100,54), roi_back=(926,165,100,54), name="st_god_prsent")
 	# 御魂奉纳奖励 
 	C_ST_SOUL_OFFERING_REWARD = RuleClick(roi_front=(717,165,100,48), roi_back=(926,165,100,54), name="st_soul_offering_reward")
 
