@@ -97,5 +97,14 @@
     "method": "Template matching",
     "threshold": 0.8,
     "description": "虚无大蛇标志"
+  },
+  {
+    "itemName": "time_luck",
+    "imageName": "o_time_luck.png",
+    "roiFront": "455,82,560,105",
+    "roiBack": "430,60,620,140",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "周末时运加成御魂自选弹窗标题"
   }
 ]
