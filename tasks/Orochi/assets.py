@@ -10,6 +10,11 @@ from module.atom.list import RuleList
 class OrochiAssets: 
 
 
+	# Click Rule Assets
+	# 周末时运加成弹窗点击屏幕继续 
+	C_TIME_LUCK_CONTINUE = RuleClick(roi_front=(540,672,280,48), roi_back=(540,672,280,48), name="time_luck_continue")
+
+
 	# Image Rule Assets
 	# 八级大蛇进入 
 	I_OROCHI = RuleImage(roi_front=(260,274,66,66), roi_back=(55,104,295,406), threshold=0.8, method="Template matching", file="./tasks/Orochi/o/o_orochi.png")
@@ -33,6 +38,8 @@ class OrochiAssets:
 	I_OROCHI_CHECK_12 = RuleImage(roi_front=(929,116,100,46), roi_back=(896,100,269,84), threshold=0.8, method="Template matching", file="./tasks/Orochi/o/o_orochi_check_12.png")
 	# 虚无大蛇标志 
 	I_OROCHI_CHECK_13 = RuleImage(roi_front=(929,121,211,41), roi_back=(896,100,269,84), threshold=0.8, method="Template matching", file="./tasks/Orochi/o/o_orochi_check_13.png")
+	# 周末时运加成御魂自选弹窗标题 
+	I_TIME_LUCK = RuleImage(roi_front=(455,82,560,105), roi_back=(430,60,620,140), threshold=0.8, method="Template matching", file="./tasks/Orochi/o/o_time_luck.png")
 
 
 	# List Rule Assets
