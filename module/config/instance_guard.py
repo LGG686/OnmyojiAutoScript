@@ -9,6 +9,7 @@
 """
 import json
 import threading
+import time
 from pathlib import Path
 from datetime import datetime
 
@@ -26,11 +27,14 @@ class _QueueState:
         {
             "current": "oas1",               # 当前持有执行权的实例名
             "timestamp": "2026-07-08 ...",   # 持有者心跳时间戳
-            "queue": ["oas2", "oas3"]        # 等待队列
+            "queue": ["oas2", "oas3"],       # 等待队列
+            "waiter_seen": {"oas2": ...}     # 等待者上次轮询的时间戳
         }
     """
 
     STATE_FILE = Path.cwd() / "log" / ".queue_state.json"
+    WAITER_REFRESH = 15  # 只刷新等待者心跳，不必每次轮询都写文件
+    WAITER_TIMEOUT = 60  # 等待者停止轮询后，最多保留队列位置 1 分钟
     STALE_TIMEOUT = 300  # 心跳超时 5 分钟，超过视为持有者崩溃
 
     def __init__(self, config_name: str):
@@ -43,25 +47,24 @@ class _QueueState:
     def read(self) -> dict:
         """读取状态文件。
 
-        调用方需持有 _lock。文件不存在或损坏时返回空状态。
+        调用方需持有 _lock。仅文件不存在时返回空状态，读取异常交由调度器处理。
 
         Returns:
             dict: 包含 current、timestamp、queue 的状态字典。
         """
-        if not self.STATE_FILE.exists():
-            return {"current": None, "timestamp": None, "queue": []}
         try:
             with open(self.STATE_FILE, "r", encoding="utf-8") as f:
                 return json.load(f)
-        except (json.JSONDecodeError, IOError):
-            logger.warning("[InstanceGuard] State file corrupted, resetting")
+        except FileNotFoundError:
             return {"current": None, "timestamp": None, "queue": []}
 
     def write(self, state: dict) -> None:
         """写入状态文件。调用方需持有 _lock。"""
         self.STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.STATE_FILE, "w", encoding="utf-8") as f:
+        tmp = self.STATE_FILE.with_suffix(".tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump(state, f, indent=2, ensure_ascii=False)
+        tmp.replace(self.STATE_FILE)
 
     def is_stale(self, state: dict) -> bool:
         """判断持有者心跳是否过期。
@@ -74,19 +77,17 @@ class _QueueState:
         Returns:
             bool: True 表示心跳过期，可安全接管。
         """
-        ts_str = state.get("timestamp")
-        if not ts_str:
-            return False
-        try:
-            ts = datetime.fromisoformat(ts_str)
-            elapsed = (datetime.now() - ts).total_seconds()
-            return elapsed > self.STALE_TIMEOUT
-        except (ValueError, TypeError):
-            return True
+        # 时间戳损坏时交由调度器报错重试，不能假定持有者已退出。
+        ts = datetime.fromisoformat(state["timestamp"])
+        return (datetime.now() - ts).total_seconds() > self.STALE_TIMEOUT
 
     def __enter__(self):
         self._lock.acquire()
-        return self.read()
+        try:
+            return self.read()
+        except Exception:
+            self._lock.release()
+            raise
 
     def __exit__(self, *args):
         self._lock.release()
@@ -120,7 +121,7 @@ class _Heartbeat:
             return
         self._token_lost.clear()
         self._stop_event = threading.Event()
-        self._thread = threading.Thread(target=self._loop, daemon=True)
+        self._thread = threading.Thread(target=self._loop, args=(self._stop_event,), daemon=True)
         self._thread.start()
         logger.info(
             f"[InstanceGuard] Heartbeat started for '{self._config_name}'")
@@ -132,11 +133,13 @@ class _Heartbeat:
         self._thread = None
         self._stop_event = None
 
-    def _loop(self) -> None:
-        """心跳循环。每 INTERVAL 秒刷新 timestamp。"""
-        while not self._stop_event.wait(timeout=self.INTERVAL):
+    def _loop(self, stop_event: threading.Event) -> None:
+        """每次启动独立保留停止信号，避免快速交接时旧线程影响新持有者。"""
+        while not stop_event.wait(timeout=self.INTERVAL):
             try:
                 with self._state._lock:
+                    if stop_event.is_set():
+                        return
                     state = self._state.read()
                     if state["current"] == self._config_name:
                         state["timestamp"] = datetime.now().isoformat()
@@ -165,6 +168,8 @@ class InstanceGuard:
             guard.release()
     """
 
+    POLL_INTERVAL = 3  # 排队时每 3 秒检查一次执行权
+
     def __init__(self, config_name: str):
         """Args:
             config_name: 配置文件名称。
@@ -183,15 +188,7 @@ class InstanceGuard:
     def try_acquire(self) -> bool:
         """尝试获取执行权。
 
-        四种情况:
-        1. 自己已是持有者 — 刷新 heartbeat，返回 True
-        2. 持有者心跳过期 — 强制接管，返回 True
-        3. 无人持有 — 自己成为持有者，启动心跳，返回 True
-        4. 他人持有 — 加入等待队列，返回 False
-
-        Returns:
-            True: 已获得执行权。
-            False: 执行权被他人持有，已加入队列。
+        仅当前持有者或空闲时的有效队首可以成功。等待者定期重试以保留位置。
         """
         with self._state._lock:
             state = self._state.read()
@@ -204,34 +201,46 @@ class InstanceGuard:
                 logger.info(f"[InstanceGuard] '{self.config_name}' already holds token")
                 return True
 
-            # 持有者崩溃，强制接管
+            # 持有者崩溃，同样按排队顺序交接
             if state["current"] and self._state.is_stale(state):
                 logger.warning(
                     f"[InstanceGuard] Holder '{state['current']}' "
-                    f"heartbeat stale, taking over")
+                    f"heartbeat stale, releasing token")
                 state["current"] = None
                 state["timestamp"] = None
 
-            # 无人持有，自己成为持有者
-            if state["current"] is None:
+            queue = state["queue"]
+            seen = state.setdefault("waiter_seen", {})
+            now = time.time()
+            if state["current"] and self.config_name in queue and self.config_name in seen:
+                if 0 <= now - seen[self.config_name] < self._state.WAITER_REFRESH:
+                    return False
+
+            # 旧版队列没有时间戳，给其中的等待者一个轮询宽限期。
+            for name in queue.copy():
+                if not 0 <= now - seen.setdefault(name, now) <= self._state.WAITER_TIMEOUT:
+                    queue.remove(name)
+                    del seen[name]
+                    logger.warning(f"[InstanceGuard] Removed stale waiter '{name}'")
+
+            if state["current"] is None and (not queue or queue[0] == self.config_name):
+                if queue:
+                    queue.pop(0)
+                    del seen[self.config_name]
                 state["current"] = self.config_name
                 state["timestamp"] = datetime.now().isoformat()
-                if self.config_name in state["queue"]:
-                    state["queue"].remove(self.config_name)
                 self._state.write(state)
-                logger.info(
-                    f"[InstanceGuard] '{self.config_name}' acquired token")
+                logger.info(f"[InstanceGuard] '{self.config_name}' acquired token")
                 self._heartbeat.start()
                 return True
 
-            # 他人持有，加入等待队列
-            if self.config_name not in state["queue"]:
-                state["queue"].append(self.config_name)
-                self._state.write(state)
+            if self.config_name not in queue:
+                queue.append(self.config_name)
                 logger.info(
                     f"[InstanceGuard] '{self.config_name}' waiting, "
-                    f"holder: '{state['current']}', "
-                    f"queue: {state['queue']}")
+                    f"holder: '{state['current']}', queue: {queue}")
+            seen[self.config_name] = now
+            self._state.write(state)
             return False
 
     def release(self) -> None:
@@ -282,29 +291,21 @@ class InstanceGuard:
         """从排队系统中完全移除自己。
 
         进程停止时调用，防止残留状态导致死锁。
-        如果自己是持有者，将执行权移交给下一个等待者。
+        如果自己是持有者，释放执行权，由活跃的队首自行领取。
         """
+        # 即使状态文件暂时不可用，退出后也不能再刷新持有者的心跳。
+        self._heartbeat.stop()
         with self._state._lock:
             state = self._state.read()
 
             if self.config_name in state["queue"]:
                 state["queue"].remove(self.config_name)
+                state.get("waiter_seen", {}).pop(self.config_name, None)
                 logger.info(
                     f"[InstanceGuard] '{self.config_name}' removed from queue")
 
             if state["current"] == self.config_name:
-                self._heartbeat.stop()
-                if state["queue"]:
-                    next_holder = state["queue"].pop(0)
-                    state["current"] = next_holder
-                    state["timestamp"] = datetime.now().isoformat()
-                    logger.info(
-                        f"[InstanceGuard] '{self.config_name}' removed, "
-                        f"token → '{next_holder}'")
-                else:
-                    state["current"] = None
-                    state["timestamp"] = None
-                self._state.write(state)
-                return
+                state["current"] = None
+                state["timestamp"] = None
 
             self._state.write(state)

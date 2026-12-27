@@ -21,7 +21,7 @@ from module.atom.swipe import RuleSwipe
 from module.base.timer import Timer
 from module.config.config import Config
 from module.device.device import Device
-from module.exception import ScriptError
+from module.exception import ScriptError, TaskEnd
 from module.logger import logger
 from module.ocr.base_ocr import OcrMode
 
@@ -687,6 +687,14 @@ class BaseTask(GlobalGameAssets, CostumeBase):
         else:
             start_time = self.start_time
         self.config.task_delay(task, start_time=start_time, success=success, server=server, target=target)
+
+    def defer_ticket_check(self, reason: str):
+        """票数不确定时结束本轮。取配置的失败间隔和 5 分钟中较短的一个。"""
+        task = self.get_task_name()
+        logger.warning(f'{task}: {reason}, retry ticket check later')
+        self.set_next_run(task=task, success=False, finish=True, server=False,
+                          target=datetime.now() + timedelta(minutes=5))
+        raise TaskEnd
 
     def custom_next_run(self, task: str, custom_time: Time = None, time_delta: float = 1) -> None:
         """

@@ -16,6 +16,7 @@ from tasks.Component.GeneralBattle.battle_wait import battle_wait_strategy
 
 
 from module.logger import logger
+from module.ocr.sub_ocr import correct_digit_text
 from module.exception import TaskEnd
 from module.atom.image_grid import ImageGrid
 from module.atom.image import RuleImage
@@ -29,17 +30,7 @@ class ScriptTask(GeneralBattle, GameUi, SwitchSoul, RealmRaidAssets):
         self.run_2()
 
     def is_ticket(self) -> bool:
-        """
-        如果没有票了，那么就返回False
-        :return:
-        """
-        self.wait_until_appear(self.I_BACK_RED)
-        self.screenshot()
-        cu, res, total = self.O_NUMBER.ocr(self.device.image)
-        if cu == 0 and cu + res == total:
-            logger.warning(f'Execute round failed, no ticket')
-            return False
-        return True
+        return self.check_ticket()
 
     def medal_fire(self) -> bool:
         """
@@ -289,30 +280,33 @@ class ScriptTask(GeneralBattle, GameUi, SwitchSoul, RealmRaidAssets):
             return True
         return False
 
-    def check_ticket(self, base: int=0) -> bool:
-        """
-        检查是不是有票， 检查这个票是否大于等于基准
-        :param base:
-        :return:
-        """
+    def check_ticket(self, base: int = 0) -> bool:
+        """有票且达到基准才继续，连续识别失败按失败间隔重试。"""
         if base < 0 or base > 30:
             logger.warning(f'It is not a valid base {base}')
             base = 0
-        self.wait_until_appear(self.I_BACK_RED)
-        self.screenshot()
-        cu, res, total = self.O_NUMBER.ocr(self.device.image)
+        previous_low = None
+        for attempt in range(3):
+            # wait_until_appear 每次都会重新截图，避免重复识别上一帧。
+            if not self.wait_until_appear(self.I_BACK_RED, wait_time=10):
+                self.defer_ticket_check('Realm raid page not found')
+            # 先保留原始分隔符，避免通用数字清洗把 0/30x8 拼成 0/308。
+            text = self.O_NUMBER.ocr_single_line(self.device.image, raw=True)
+            current, _, total = self.O_NUMBER.ocr_str_digit_counter(correct_digit_text(text))
+            if total > 0 and 0 <= current <= total:
+                if current > 0 and current >= base:
+                    return True
+                if previous_low == (current, total):
+                    logger.info(f'Not enough raid tickets: {current}/{total}, base: {base}')
+                    return False
+                previous_low = (current, total)
+                continue
 
-        if total == 0:
-            self.reward_detect_click(True)
-            # 增加出现聊天框遮挡，处理奖励之后，重新识别票数
-            cu, res, total = self.O_NUMBER.ocr(self.device.image)
-        if cu == 0 and cu + res == total:
-            logger.warning(f'Execute raid failed, no ticket')
-            return False
-        elif cu + res == total and cu < base:
-            logger.warning(f'Execute raid failed, ticket is not enough')
-            return False
-        return True
+            previous_low = None
+            logger.warning(f'Invalid raid ticket count: {text!r} (attempt {attempt + 1}/3)')
+            if attempt == 0:
+                self.reward_detect_click()
+        self.defer_ticket_check('Unable to read raid tickets')
 
     @cached_property
     def order_medal(self) -> ImageGrid:
@@ -411,39 +405,24 @@ class ScriptTask(GeneralBattle, GameUi, SwitchSoul, RealmRaidAssets):
             return True
         return False
 
-    def reward_detect_click(self, screenshot: bool=True) -> bool:
-        """
-        检测是否出现 每三次就有奖励的界面, 有就领取
-        :return:
-        """
+    def reward_detect_click(self, screenshot: bool = True) -> bool:
+        """回到个人突破页后处理遮挡票数的三胜奖励。"""
         if screenshot:
             self.screenshot()
-        # 由于更改识别顺序，退出战斗之后，需要先等待回到个人突破界面，即识别到红色退出按钮，再进行奖励判断
-        self.wait_until_appear(self.I_BACK_RED)
+        if not self.wait_until_appear(self.I_BACK_RED, wait_time=10):
+            self.defer_ticket_check('Realm raid page not found after battle')
         text = self.O_TEXT.ocr(self.device.image)
-        # 识别突破卷区域，如果识别到了且其中含有文字，即有聊天框遮挡则进入循环，等待三胜奖励出现并点击，循环退出条件为识别到票（即*/*的形式）
-        if text != "":
-            if re.search(r'[\u4e00-\u9fff]', text):
-                while 1:
-                    self.screenshot()
-                    result = self.O_TEXT.ocr(self.device.image)
-                    if not re.search(r'[\u4e00-\u9fff]', result) and re.search(r'(\d+)/(\d+)', result):
-                        return True
-                    if self.appear_then_click(self.I_SOUL_RAID, interval=1.5):
-                        continue
+        if not re.search(r'[\u4e00-\u9fff]', text):
+            return False
 
-        # if self.appear(self.I_SOUL_RAID):
-        #     self.screenshot()
-        #     # 稳定一次的截图时间
-        #     # 再次判断是否出现的
-        #     if not self.appear(self.I_SOUL_RAID):
-        #         return False
-        #     while 1:
-        #         self.screenshot()
-        #         if not self.appear(self.I_SOUL_RAID, threshold=0.7):
-        #             return True
-        #         if self.appear_then_click(self.I_SOUL_RAID, interval=1.5):
-        #             continue
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            self.screenshot()
+            text = self.O_TEXT.ocr(self.device.image)
+            if re.fullmatch(r'\d+\s*/\s*\d+', correct_digit_text(text.strip())):
+                return True
+            self.appear_then_click(self.I_SOUL_RAID, interval=1.5)
+        self.defer_ticket_check('Timed out waiting for raid reward to clear')
 
     def check_refresh(self, screenshot: bool=True) -> bool:
         """

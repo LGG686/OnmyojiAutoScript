@@ -93,28 +93,26 @@ class Single(BaseCor):
         else:
             raise ScriptError("Roi is empty")
 
+
+_DIGIT_CORRECTIONS = str.maketrans({
+    'I': '1', 'l': '1', 'D': '0', 'S': '5', 'B': '8', '？': '2', '?': '2',
+    'd': '6', 'o': '0', 'O': '0', '→': '1',
+})
+
+
+def correct_digit_text(text: str) -> str:
+    """只修正常见误读，保留分隔符供调用方验证完整格式。"""
+    return text.translate(_DIGIT_CORRECTIONS)
+
+
 class Digit(Single):
 
     def after_process(self, result):
         result = super().after_process(result)
-        replacements = {
-            'I': '1', 'D': '0', 'S': '5',
-            'B': '8', '？': '2', '?': '2',
-            'd': '6', 'o': '0', 'O': '0',
-            '→': '1'
-        }
-
-        for old, new in replacements.items():
-            result = result.replace(old, new)
+        result = correct_digit_text(result)
 
         result = [char for char in result if char.isdigit()]
         result = ''.join(result)
-
-        # 如果结果全部是 '0' 且长度 >= 2，视为 OCR 错误（例如 900 → 00），强制设为 "1"
-        if result and all(ch == '0' for ch in result) and len(result) >= 2:
-            logger.warning(f'OCR [{self.name} {result}] all-zero with length>=2, force set to "1"')
-            result = '1'
-
 
         prev = result
         result = int(result) if result else 0
@@ -139,15 +137,7 @@ class Digit(Single):
 class DigitCounter(Single):
     def after_process(self, result):
         result = super().after_process(result)
-        replacements = {
-            'I': '1', 'D': '0', 'S': '5',
-            'B': '8', '？': '2', '?': '2',
-            'd': '6', 'o': '0', 'O': '0',
-            '→': '1'
-        }
-
-        for old, new in replacements.items():
-            result = result.replace(old, new)
+        result = correct_digit_text(result)
 
         result = [char for char in result if char.isdigit() or char == '/']
         result = ''.join(result)
@@ -155,17 +145,14 @@ class DigitCounter(Single):
 
     @classmethod
     def ocr_str_digit_counter(cls, result: str) -> tuple[int, int, int]:
-        result = re.search(r'(\d+)/(\d+)', result)
-        if result:
-            result = [int(s) for s in result.groups()]
-            current, total = int(result[0]), int(result[1])
-            # 不知道为什么加了这一句，妈的
-            # current = min(current, total)
+        match = re.fullmatch(r'(\d+)\s*/\s*(\d+)', result.strip())
+        if match:
+            current, total = map(int, match.groups())
             if current > total:
                 logger.warning(f'[{cls.name}]: Current {current} is greater than total {total}')
             return current, total - current, total
         else:
-            logger.warning(f'Unexpected ocr result: {result}')
+            logger.warning(f'Unexpected ocr result: {result!r}')
             return 0, 0, 0
 
 

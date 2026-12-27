@@ -1,6 +1,7 @@
 # This Python file uses the following encoding: utf-8
 # @author runhey
 # github https://github.com/runhey
+import re
 import time
 import cv2
 import numpy as np
@@ -145,9 +146,10 @@ class BaseCor:
                     text=f'[{result}]')
         return result
 
-    def ocr_single_line(self, image):
+    def ocr_single_line(self, image, *, raw=False):
         """
         只支持横方向的单行ocr，不支持竖方向的单行ocr
+        :param raw: 只做置信度过滤，保留空字符串与数字零的区别
         注意：这里使用了预处理和后处理
         :param image:
         :return:
@@ -158,6 +160,7 @@ class BaseCor:
         image = self.pre_process(image)
         # ocr
         result, score = self.model.ocr_single_line(image)
+        original = result
         contains_digit = any(char.isdigit() for char in result)
 
         if score >= self.score:
@@ -166,12 +169,14 @@ class BaseCor:
                                                                           OcrMode.QUANTITY]:
             logger.warning(
                 f'[{self.name}] Score {score:.2f} is low, but result "{result}" contains a digit. Accepting it.')
-            print(f'能保留')
         else:
             result = ""
-        # after proces
+        if raw:
+            logger.attr(name=self.name, text=f'[{original!r}] score={score:.2f}, roi={self.roi}')
+            return result
         result = self.after_process(result)
-        # logger.info("ocr result score: %s" % score)
+        if self.mode == OcrMode.DIGITCOUNTER and original and not re.fullmatch(r'\d+/\d+', result):
+            logger.warning(f'[{self.name}] Invalid counter at {self.roi}: {original!r}, score={score:.2f}')
         logger.attr(name='%s %ss' % (self.name, float2str(time.time() - start_time)),
                     text=f'[{result}]')
         return result
