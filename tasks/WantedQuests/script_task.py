@@ -324,6 +324,9 @@ class ScriptTask(WQExplore, SecretScriptTask, WantedQuestsAssets):
             #
             logger.warning(f'unwanted {monster_name}')
             self.ui_click(self.I_TRACE_TRUE, self.I_TRACE_FALSE)
+            # 取消追踪不会关闭详情，返回列表前先关闭该弹窗。
+            self.ui_click_until_smt_disappear(self.I_UI_BACK_RED, stop=self.I_WQ_TRACE_ONE_CHECK_OPENED,
+                                              interval=1.5)
             return False
 
         info_wq_list = []

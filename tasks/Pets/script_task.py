@@ -28,7 +28,9 @@ class ScriptTask(GameUi, PetsAssets):
         #     self._play()
         if con.pets_feast:
             self._feed()
-        self.ui_click(self.I_PET_EXIT, self.I_CHECK_MAIN)
+        # 离开小屋时可能弹出活动广告，交给导航关闭
+        if not self.ui_click(self.I_PET_EXIT, self.I_CHECK_MAIN, timeout=6):
+            self.goto_page(page_main, skip_first_screenshot=False)
 
         self.set_next_run(task='Pets', success=True, finish=True)
         raise TaskEnd('Pets')

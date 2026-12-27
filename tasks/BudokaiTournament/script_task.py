@@ -269,7 +269,7 @@ class ScriptTask(Foot):
         self.switch_soul(self.I_BATTLE_MAIN_TO_RECORDS, self.I_CHECK_BATTLE_MAIN)
 
         ocr_limit_timer = Timer(1).start()
-        click_limit_timer = Timer(4).start()
+        missing_fire = Timer(10)
         while 1:
             self.screenshot()
             self.put_status()
@@ -282,12 +282,11 @@ class ScriptTask(Foot):
             if not ocr_limit_timer.reached():
                 continue
             ocr_limit_timer.reset()
-            if not self.ocr_appear(self.O_FIRE):
+            if not self._challenge_ready(missing_fire):
                 continue
             #  --------------------------------------------------------------
             self.lock_team(self.conf.general_battle)
             if not self.check_tickets_enough():
-                logger.warning(f'No tickets left, wait for next time')
                 break
             if self.conf.daily_training.random_sleep:
                 random_sleep(probability=0.2)
@@ -321,7 +320,6 @@ class ScriptTask(Foot):
             # 搜寻
             if self.appear(self.I_IMG1):
                 if not self.check_tickets_enough():
-                    logger.warning(f'No tickets left, wait for next time')
                     break
                 # self.put_status()
                 if cnt_scout >= self.conf.daily_training.limit_cultivation_drills:
@@ -349,7 +347,6 @@ class ScriptTask(Foot):
 
             self.lock_team(self.conf.general_battle)
             if not self.check_tickets_enough():
-                logger.warning(f'No tickets left, wait for next time')
                 if not self.ui_click(self.C_BOSS_DETAIL_CLOSE, stop=self.I_CHECK_BATTLE_BOSS,
                                      interval=1, timeout=10):
                     raise GameStuckError('Unable to close cultivation drills boss detail')
@@ -372,17 +369,9 @@ class ScriptTask(Foot):
         :return: True 可以运行 or False
         """
         logger.hr(f'Check {self.climb_type} tickets')
-        # apper_button = self.O_FIRE if self.climb_type == 'daily_training' else self.I_IMG3
-        if self.climb_type == 'daily_training' and not self.wait_until_appear(self.O_FIRE, wait_time=3):
-            logger.warning(f'Detect fire fail, try reidentify')
-            return False
-        self.screenshot()
-        remain_times = 0
         if self.climb_type == 'daily_training':
-            remain_times = self.O_REMAIN_AP.ocr_digit(self.device.image)
-        if self.climb_type == 'cultivation_drills':
-            remain_times= self.O_REMAIN_BOSS.ocr_digit(self.device.image)
-        return remain_times > 0
+            return self._check_tickets(self.O_REMAIN_AP)
+        return self._check_tickets(self.O_REMAIN_BOSS, wait_for_fire=False)
 
 
 

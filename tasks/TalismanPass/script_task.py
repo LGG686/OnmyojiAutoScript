@@ -73,10 +73,13 @@ class ScriptTask(GameUi, TalismanPassAssets):
         check_timer.start()
         while 1:
             self.screenshot()
+            # 数量达到上限的确认弹窗。弹窗下面的选择按钮仍能识别到，要先处理弹窗
+            if self.appear(self.I_OVERFLOW_CONFIRME):
+                self.click(self.I_OVERFLOW_CONFIRME, interval=1)
+                check_timer.reset()
+                continue
             if self.appear_then_click(match_level[level], interval=0.8):
                 logger.info(f'Select {level} reward')
-                if self.appear_then_click(self.I_OVERFLOW_CONFIRME):
-                    pass
                 check_timer.reset()
                 continue
 

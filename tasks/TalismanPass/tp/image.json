@@ -93,7 +93,7 @@
     "itemName": "overflow_confirme",
     "imageName": "tp_overflow_confirme.png",
     "roiFront": "585,410,116,44",
-    "roiBack": "585,410,116,44",
+    "roiBack": "570,396,145,79",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "溢出确认"
