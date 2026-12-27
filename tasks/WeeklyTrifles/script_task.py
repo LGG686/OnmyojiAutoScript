@@ -4,7 +4,7 @@
 import time
 from time import sleep
 
-from module.exception import TaskEnd
+from module.exception import GameStuckError, TaskEnd
 from module.logger import logger
 from module.base.timer import Timer
 
@@ -130,15 +130,28 @@ class ScriptTask(GameUi, WeeklyTriflesAssets):
         logger.hr('Share collect')
         self.goto_page(page_collection)
         # 一路进去
+        enter_timeout = Timer(30).start()
+        subpage_timeout = Timer(6).start()
         while 1:
             self.screenshot()
             if self.appear(self.I_WT_LOGO):
                 break
-            if self.appear_then_click(self.I_WT_SHIKIAGMI, interval=1):
+            if enter_timeout.reached():
+                raise GameStuckError('Enter share collect timeout')
+            if self.appear_then_click(self.I_WT_SHIKIAGMI, interval=3):
+                subpage_timeout.reset()
                 continue
-            if self.appear_then_click(self.I_WT_SHARE, interval=1):
+            if self.appear_then_click(self.I_WT_SHARE, interval=2):
+                subpage_timeout.reset()
                 continue
-            if self.appear_then_click(self.I_WT_SHARE_PROGRESS, interval=1):
+            if self.appear_then_click(self.I_WT_SHARE_PROGRESS, interval=2):
+                subpage_timeout.reset()
+                continue
+            if subpage_timeout.reached() and self.appear_then_click(
+                self.I_UI_BACK_YELLOW, interval=2
+            ):
+                logger.warning('Unexpected subpage in share collect, clicking back')
+                subpage_timeout.reset()
                 continue
         # 点击分享
         while 1:
@@ -165,13 +178,16 @@ class ScriptTask(GameUi, WeeklyTriflesAssets):
                 logger.warning('Share timeout. The reward may have been obtained')
                 break
         # 返回
+        exit_timeout = Timer(20).start()
         while 1:
             self.screenshot()
-            if self.appear(self.I_WT_SHIKIAGMI):
+            if self.appear(self.I_WT_SHIKIAGMI) or self.appear(self.I_CHECK_MAIN):
                 break
-            if self.appear_then_click(self.I_UI_BACK_RED, interval=1):
+            if exit_timeout.reached():
+                raise GameStuckError('Exit share collect timeout')
+            if self.appear_then_click(self.I_UI_BACK_RED, interval=2):
                 continue
-            if self.appear_then_click(self.I_UI_BACK_YELLOW, interval=1):
+            if self.appear_then_click(self.I_UI_BACK_YELLOW, interval=2):
                 continue
 
     def _share_area_boss(self):
