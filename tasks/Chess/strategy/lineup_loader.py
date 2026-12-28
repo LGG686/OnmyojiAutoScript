@@ -16,7 +16,20 @@ def strategy_from_document(document, prefix=''):
         if slot.shikigami:
             shikigami[slot.shikigami]['preferred_emblems'] = tuple(
                 EMBLEMS[item.key]['name'] for item in slot.equipment if item.kind == 'emblem')
+    replacements = {}
+    replacement_units = {}
+    for index, slot in enumerate(document.slots, 1):
+        if slot.replacement:
+            upper = slot.replacement
+            replacements[slot.shikigami] = upper.shikigami
+            unit = build_lineup_shikigami({upper.shikigami: {
+                'position': index, 'weight': upper.weight,
+                'souls': [item.key for item in upper.equipment if item.kind == 'soul']}})[upper.shikigami]
+            unit['preferred_emblems'] = tuple(EMBLEMS[item.key]['name']
+                for item in upper.equipment if item.kind == 'emblem')
+            replacement_units[upper.shikigami] = unit
     return {'key': prefix + document.key, 'display_name': document.display_name,
+            'replacements': replacements, 'replacement_shikigami': replacement_units,
             'shikigami': shikigami,
             'primary_bond': document.primary_bond or lineup_bond_counts(document.slots).most_common(1)[0][0],
             'secondary_bond': document.secondary_bond,

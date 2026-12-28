@@ -24,6 +24,10 @@ class DraftDuelConfig(ConfigBase):
         title='单次匹配等待时间', default=60, ge=1,
         description='draft_duel_match_wait_seconds_help',
     )
+    use_trained_model: bool = Field(
+        title='启用训练模型', default=True,
+        description='使用 kongdr 协同训练模型；失败或不可用时自动回退到规则矩阵',
+    )
     round_count: int = Field(
         title='完成大轮数', default=1, ge=1,
         description='draft_duel_round_count_help',

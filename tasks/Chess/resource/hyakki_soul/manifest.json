@@ -11,7 +11,7 @@
   "templates": {
     "zheng": {
       "name": "狰",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_111150_365764.png",
+      "source": "chess_picture\\chess_20261021_111150_365764.png",
       "crop_xywh": [
         275,
         296,
@@ -21,7 +21,7 @@
     },
     "jingji": {
       "name": "镜姬",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_111150_365764.png",
+      "source": "chess_picture\\chess_20261021_111150_365764.png",
       "crop_xywh": [
         464,
         321,
@@ -31,7 +31,7 @@
     },
     "bangjing": {
       "name": "蚌精",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_111150_365764.png",
+      "source": "chess_picture\\chess_20261021_111150_365764.png",
       "crop_xywh": [
         791,
         321,
@@ -41,7 +41,7 @@
     },
     "beichuifang": {
       "name": "贝吹坊",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_111353_262985.png",
+      "source": "chess_picture\\chess_20261021_111353_262985.png",
       "crop_xywh": [
         732,
         246,
@@ -51,7 +51,7 @@
     },
     "qingnvfang": {
       "name": "青女房",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_111353_262985.png",
+      "source": "chess_picture\\chess_20261021_111353_262985.png",
       "crop_xywh": [
         991,
         289,
@@ -62,7 +62,7 @@
     },
     "mumei": {
       "name": "木魅",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_112737_220086.png",
+      "source": "chess_picture\\chess_20261021_112737_220086.png",
       "crop_xywh": [
         411,
         229,
@@ -72,7 +72,7 @@
     },
     "diaopinghuo": {
       "name": "钓瓶火",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_113531_112759.png",
+      "source": "chess_picture\\chess_20261021_113531_112759.png",
       "crop_xywh": [
         49,
         286,
@@ -82,7 +82,7 @@
     },
     "poshi": {
       "name": "破势",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_113531_112759.png",
+      "source": "chess_picture\\chess_20261021_113531_112759.png",
       "crop_xywh": [
         571,
         269,
@@ -92,7 +92,7 @@
     },
     "yinmoluo": {
       "name": "阴摩罗",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_113531_112759.png",
+      "source": "chess_picture\\chess_20261021_113531_112759.png",
       "crop_xywh": [
         833,
         305,
@@ -102,7 +102,7 @@
     },
     "wangqie": {
       "name": "网切",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_113602_888214.png",
+      "source": "chess_picture\\chess_20261021_113602_888214.png",
       "crop_xywh": [
         373,
         269,
@@ -112,7 +112,7 @@
     },
     "beifu": {
       "name": "被服",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_115052_335798.png",
+      "source": "chess_picture\\chess_20261021_115052_335798.png",
       "crop_xywh": [
         452,
         317,
@@ -122,7 +122,7 @@
     },
     "shanghunniao": {
       "name": "伤魂鸟",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_115052_335798.png",
+      "source": "chess_picture\\chess_20261021_115052_335798.png",
       "crop_xywh": [
         715,
         272,
@@ -132,7 +132,7 @@
     },
     "huoling": {
       "name": "火灵",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_115052_335798.png",
+      "source": "chess_picture\\chess_20261021_115052_335798.png",
       "crop_xywh": [
         977,
         316,
@@ -142,7 +142,7 @@
     },
     "zhaocaimao": {
       "name": "招财猫",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_111136_069264.png",
+      "source": "chess_picture\\chess_20261021_111136_069264.png",
       "crop_xywh": [
         784,
         302,
@@ -152,7 +152,7 @@
     },
     "yingshengchong": {
       "name": "应声虫",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_111136_069264.png",
+      "source": "chess_picture\\chess_20261021_111136_069264.png",
       "crop_xywh": [
         1051,
         299,
@@ -162,7 +162,7 @@
     },
     "niepanzhihuo": {
       "name": "涅槃之火",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_111400_403085.png",
+      "source": "chess_picture\\chess_20261021_111400_403085.png",
       "crop_xywh": [
         77,
         269,
@@ -172,7 +172,7 @@
     },
     "wangliangzhixia": {
       "name": "魍魉之匣",
-      "source": "C:\\Users\\Xylitol\\Desktop\\chess_picture\\chess_20261021_111856_918894.png",
+      "source": "chess_picture\\chess_20261021_111856_918894.png",
       "crop_xywh": [
         732,
         332,
@@ -182,7 +182,7 @@
     },
     "fuyi": {
       "name": "蝠翼",
-      "source": "C:/Users/Xylitol/Documents/MuMu共享文件夹/Screenshots/MuMu-20261020-225836-843.png",
+      "source": "MuMu-20261020-225836-843.png",
       "crop_xywh": [
         612,
         320,

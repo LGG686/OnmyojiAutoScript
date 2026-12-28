@@ -103,6 +103,12 @@ class ReplaceShikigami(BaseTask, ReplaceShikigamiAssets):
             if click_interval_timer.reached_and_reset():
                 clicked = False
             self.screenshot()
+            # 「是否育成候补式神」二次确认弹窗必须先处理, 否则选式神和小确认会交替
+            # 连点触发 GameTooManyClickError. 原分支位于循环末尾不可达, 提到最前.
+            if self.appear_then_click(self.I_UI_UNCHECK, interval=1):
+                self.appear_then_click(self.I_UI_CONFIRM, interval=1)
+                clicked = False
+                continue
             if self.appear_then_click(self.I_U_CONFIRM_SMALL, interval=0.5):
                 clicked = False  # 点击了确认, 恢复选式神的操作
                 continue
@@ -116,9 +122,6 @@ class ReplaceShikigami(BaseTask, ReplaceShikigamiAssets):
                 # 有的时候第七个格子被占用到寄养上去了
                 # 导致一直无法选上
                 clicked = True
-                continue
-            if self.appear_then_click(self.I_UI_UNCHECK, interval=2.5):
-                self.appear_then_click(self.I_UI_CONFIRM, interval=1.5)
                 continue
         logger.info('Set shikigami: %d' % shikigami_order)
 

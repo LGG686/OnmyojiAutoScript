@@ -34,8 +34,10 @@ class DraftDuelRoundStateMixin:
         self.draft_planned_lineup = ()
         self.draft_selected = []
         self._draft_transcript = {}
-        self._draft_detail_capture_rounds = set()
-        self._draft_panel_snapshot = None
+        self._draft_team_details = []
+        self._draft_offer_details = []
+        self._draft_panel_round = None
+        self._draft_pending_detail = None
         self._draft_theoretical_lineup = ()
         self._draft_deployment_overrides = {}
         self._draft_peer_transcript = []
@@ -49,6 +51,7 @@ class DraftDuelRoundStateMixin:
         self._draft_pick_decision = None
         self._draft_lineup_plan = None
         self._draft_peer_offer = None
+        self._draft_peer_team_details = []
         self._draft_peer_decision = None
         self._draft_peer_lineup_plan = None
         self._draft_exchange_since = time.time()
@@ -64,7 +67,6 @@ class DraftDuelRoundStateMixin:
         self._draft_deployment_state = None
         self._draft_match_state = None
         self._draft_selection_pending = None
-        self._draft_field_weights = None
         self.draft_unresolved_slots = []
         self._draft_small_game_result = None
         self._initialize_round_statistics()

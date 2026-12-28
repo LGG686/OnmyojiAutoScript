@@ -26,7 +26,7 @@ class ChessAssets:
 	# 右侧符咒刷新
 	C_GRIGRI_REFRESH_3 = RuleClick(roi_front=(862,599,122,40), roi_back=(862,599,122,40), name="grigri_refresh_3")
 	# 关闭式神详情界面
-	C_CLICK_CLOSE_SPECIFICS_AREA = RuleClick(roi_front=(193,95,91,430), roi_back=(193,95,91,430), name="click_close_specifics_area")
+	C_CLICK_CLOSE_SPECIFICS_AREA = RuleClick(roi_front=(164,91,108,165), roi_back=(164,91,108,165), name="click_close_specifics_area")
 	# 
 	C_SIXREALMS_1 = RuleClick(roi_front=(238,408,167,140), roi_back=(238,408,167,140), name="sixrealms_1")
 	# 

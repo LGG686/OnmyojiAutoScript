@@ -190,9 +190,9 @@ page_main.add_enter_success_hooks(
     GameUiAssets.I_AD_CLOSE_RED, GlobalGameAssets.I_UI_BACK_RED, GlobalGameAssets.I_UI_CANCEL,
 )
 
-# 阵容助手可能从多个页面误触进入，黄色返回会回到实际来源页。
-# 不绑定固定父页面；导航器识别到该无出边全局页后，使用全局未知页
-# 关闭动作点击黄色返回，再重新识别返回后的页面。
+# 阵容助手可从式神录上方入口进入，也可能从多个副本页面误触进入，
+# 黄色返回会回到实际来源页。不绑定固定父页面；导航器识别到该无出边
+# 全局页后，使用全局未知页关闭动作点击黄色返回，再重新识别返回后的页面。
 page_lineup_helper = Page(
     GameUiAssets.I_CHECK_LINEUP_HELPER,
     category="global",
@@ -232,6 +232,8 @@ page_shikigami_records.add_enter_failure_hooks(conditional_action(condition=Game
                                                                   action=RestartAssets.C_LOGIN_SCROLL_CLOSE_AREA))
 page_shikigami_records.add_enter_success_hooks(GlobalGameAssets.I_UI_CANCEL, GlobalGameAssets.I_UI_CANCEL_SAMLL)
 page_shikigami_records.connect(page_main, GlobalGameAssets.I_UI_BACK_YELLOW, key="page_shikigami_records->page_main")
+page_shikigami_records.connect(page_lineup_helper, GameUiAssets.I_SHIKIGAMI_RECORDS_GOTO_LINEUP_HELPER,
+                               key="page_shikigami_records->page_lineup_helper")
 page_main.connect(page_shikigami_records, GameUiAssets.I_MAIN_GOTO_SHIKIGAMI_RECORDS, key="page_main->page_shikigami_records")
 
 page_onmyodo = Page(GameUiAssets.I_CHECK_ONMYODO, category="global")

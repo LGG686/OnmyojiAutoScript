@@ -122,13 +122,13 @@ def handle_activity_overlay(task) -> bool:
             time.sleep(0.2)
             continue
 
-        if task.appear(ActivityShikigamiAssets.I_CHECK_BATTLE_MAIN):
+        if task.appear(ActivityShikigamiAssets.I_CHECK_ACT_MAIN):
             # 主界面标志可能先于延迟弹窗出现，等待一秒后再确认稳定。
             _settle_activity_auxiliary(task)
             if task.appear(GlobalGameAssets.I_UI_REWARD) or \
                     task.appear(ActivityShikigamiAssets.I_ACTIVITY_SIGNIN_CLOSE):
                 continue
-            if task.appear(ActivityShikigamiAssets.I_CHECK_BATTLE_MAIN):
+            if task.appear(ActivityShikigamiAssets.I_CHECK_ACT_MAIN):
                 logger.info('ActivityShikigami main page ready')
                 return True
 
@@ -141,7 +141,7 @@ def handle_activity_overlay(task) -> bool:
 def handle_activity_popup(task) -> bool:
     """清理活动页上的奖励浮层后立即返回，不等活动主页标志。
 
-    用于爬塔主页这类非主页的活动页面：它们不会出现 I_CHECK_BATTLE_MAIN，
+    用于爬塔主页这类非主页的活动页面：它们不会出现 I_CHECK_ACT_MAIN，
     沿用 handle_activity_overlay 会白等满 15 秒（日志里的 overlays did not
     finish within 15s 就是这段）。
 
@@ -165,13 +165,13 @@ def handle_activity_popup(task) -> bool:
 # 只凭浮层图标会把门票页判成活动主页，进而被 overlay 钩子点掉关闭按钮。
 page_act = Page(
     any_of(
-        ActivityShikigamiAssets.I_CHECK_BATTLE_MAIN,
+        ActivityShikigamiAssets.I_CHECK_ACT_MAIN,
         all_of(
-            not_(ActivityShikigamiAssets.I_CHECK_BATTLE_PASS),
+            not_(ActivityShikigamiAssets.I_CHECK_CLIMB_PASS),
             GlobalGameAssets.I_UI_REWARD,
         ),
         all_of(
-            not_(ActivityShikigamiAssets.I_CHECK_BATTLE_PASS),
+            not_(ActivityShikigamiAssets.I_CHECK_CLIMB_PASS),
             ActivityShikigamiAssets.I_ACTIVITY_SIGNIN_CLOSE,
         ),
     ),
@@ -187,52 +187,47 @@ page_act.add_enter_failure_hooks(
 page_act.connect(page_main, GlobalGameAssets.I_UI_BACK_YELLOW, key='activity->main')
 page_main.connect(page_act, ActivityShikigamiAssets.I_MAIN_GOTO_ACT, key='main->activity')
 
-# 当期探索玩法入口中间层。
-page_activity_exploration = Page(ActivityShikigamiAssets.I_EXP_CHECK_EXPLORATION)
-page_act.connect(page_activity_exploration, ActivityShikigamiAssets.I_TO_EXPLORATION,
-                 key='activity->exploration')
-page_activity_exploration.connect(page_act, GlobalGameAssets.I_UI_BACK_YELLOW,
-                                  key='exploration->activity')
+# 探索玩法页面；活动主页进出探索的连边由 ExplorationAct.setup_exploration_pages() 声明。
+page_exploration = Page(ActivityShikigamiAssets.I_EXP_CHECK_EXPLORATION)
 
-# 当期爬塔入口中间层：活动主页出边统一由 normal.setup_climb_pages() 声明。
-page_climb_main = Page(ActivityShikigamiAssets.I_CHECK_CLIMB_MAIN)
+# 爬塔页面定义；活动主页到各爬塔页面及返回边统一由 normal.setup_climb_pages() 声明。
+# page_climb_home 为旧版爬塔主页中转页，当前活动主页可直达门票页，保留定义兼容旧素材。
+page_climb_home = Page(ActivityShikigamiAssets.I_CHECK_CLIMB_HOME)
 # 爬塔主页只清浮层、不等主页标志，避免每次进入白等 15 秒。
-page_climb_main.add_enter_success_hooks(handle_activity_popup)
-page_climb_main.add_enter_failure_hooks(
+page_climb_home.add_enter_success_hooks(handle_activity_popup)
+page_climb_home.add_enter_failure_hooks(
     find_activity_entry,
     handle_activity_reward,
     handle_activity_close,
     handle_activity_story,
 )
-page_climb_main.connect(page_act, GlobalGameAssets.I_UI_BACK_YELLOW, key='climb_main->activity')
 
-# 当期爬塔四种战斗页面。
-# 体力 / 百体由活动主页直达、返回也回活动主页；门票仍经由爬塔主页、返回爬塔主页。
+# 爬塔战斗页面：体力 / 门票 / 百体 / 首领。
 page_climb_ap = Page(ActivityShikigamiAssets.I_CLIMB_MODE_AP)
-page_climb_ap.connect(page_act, GlobalGameAssets.I_UI_BACK_YELLOW, key='climb_ap->activity')
 
 # 门票页判据：出现门票页标题，且不同时处于体力界面。
 # 优先级高于活动主页：门票页上的关闭/签到同形图标不能再把页面抢判成 page_act。
 page_climb_pass = Page(all_of(
-    ActivityShikigamiAssets.I_CHECK_BATTLE_PASS,
+    ActivityShikigamiAssets.I_CHECK_CLIMB_PASS,
     not_(ActivityShikigamiAssets.I_CLIMB_MODE_AP),
 ), priority=80)
 # 战斗结束回到中间页、再进门票页时可能先弹「获得奖励」全屏层，
 # 进入失败时先清掉奖励层；若是通用大号确认框（点确认才放行），点确认后由导航重试进入。
 page_climb_pass.add_enter_failure_hooks(handle_activity_reward, GlobalGameAssets.I_UI_CONFIRM)
-page_climb_pass.connect(page_climb_main, GlobalGameAssets.I_UI_BACK_RED, key='climb_pass->climb_main')
 
 page_climb_ap100 = Page(ActivityShikigamiAssets.I_CLIMB_MODE_AP100)
 page_climb_ap100.add_enter_failure_hooks(GlobalGameAssets.I_UI_BACK_RED)
-page_climb_ap100.connect(page_act, GlobalGameAssets.I_UI_BACK_YELLOW, key='climb_ap100->activity')
 
-page_climb_boss = Page(ActivityShikigamiAssets.I_CHECK_BATTLE_BOSS)
-page_climb_boss.connect(page_act, GlobalGameAssets.I_UI_BACK_YELLOW, key='climb_boss->activity')
+page_climb_boss = Page(ActivityShikigamiAssets.I_CHECK_CLIMB_BOSS)
 
-# 大富翁棋盘。
+# 大富翁棋盘；活动主页进出棋盘的连边由 RichManAct.setup_rich_man_pages() 声明。
 page_rich_man = Page(ActivityShikigamiAssets.I_CHECK_RM_RICHMAN)
-page_rich_man.connect(page_act, GlobalGameAssets.I_UI_BACK_YELLOW, key='rich_man->activity')
 
 # 伪神降临沿用旧素材作为占位；下次复刻时整体替换 fakegod 子目录。
-page_fakegod_action = Page(ActivityShikigamiAssets.I_FG_CLIMB_MODE_PASS)
-page_fakegod_action.connect(page_act, GlobalGameAssets.I_UI_BACK_YELLOW, key='fakegod_action->activity')
+# 页面对象集中在此，连边统一由 FakeGodAct.setup_fakegod_pages() 声明。
+page_fakegod_climb = Page(ActivityShikigamiAssets.I_FG_CLIMB_MODE_PASS)
+page_fakegod_second = Page(ActivityShikigamiAssets.I_FG_AS_CHECK_MAIN_2)
+page_fakegod_second.add_enter_success_hooks(GlobalGameAssets.I_UI_BACK_RED)
+page_fakegod_dark = Page(ActivityShikigamiAssets.I_FG_AS_CLOSE_EYE, priority=75)
+page_fakegod_dark.add_enter_failure_hooks(GlobalGameAssets.I_UI_BACK_RED)
+page_fakegod_dark.add_enter_success_hooks(ActivityShikigamiAssets.I_FG_AS_LOCATE)

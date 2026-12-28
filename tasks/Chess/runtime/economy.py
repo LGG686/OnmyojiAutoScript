@@ -77,6 +77,8 @@ class ChessEconomyMixin:
 
     def _is_purchase_allowed(self) -> bool:
         """商店动作遇到“鬼”必停；其余阶段由外层状态机调度。"""
+        if getattr(self, '_buying_after_preparation', False):
+            return self._economy_action_allowed()
         mode = self._read_chess_mode()
         if mode == '鬼':
             return False
@@ -464,6 +466,9 @@ class ChessEconomyMixin:
                 return False
             hand_count = self._hand_capacity_count()
             if hand_count >= 10:
+                if getattr(self, '_buying_after_preparation', False):
+                    logger.info('Skip Chess purchase after preparation: hand is full')
+                    return False
                 logger.info(f'Chess hand full before purchase: count={hand_count}/10; clear space first')
                 if emergency_cleanup_done and lineup_sale_done:
                     logger.warning(f'Cancel Chess purchase {matched_name}: hand still full after cleanup')
@@ -604,7 +609,7 @@ class ChessEconomyMixin:
                 matched['name']
             )
 
-            if matched['name'] not in self.shikigami_deploy_positions:
+            if matched['name'] not in self._lineup_purchase_names():
                 logger.debug(
                     f'Chess shop slot {slot_index}: recognized non-lineup '
                     f'card {matched["name"]}'
@@ -634,6 +639,9 @@ class ChessEconomyMixin:
             'Chess shop target scan complete: '
             f'{[(item["slot_index"], item["matched_name"]) for item in targets]}'
         )
+        # 整页扫描完成后统一触发，避免同页先买到已淘汰的下位卡。
+        self._activate_shop_lineup_replacements({item['matched_name'] for item in targets})
+        targets = [item for item in targets if item['matched_name'] in self._lineup_purchase_names()]
         purchased = []
         for target in targets:
             if not self._is_purchase_allowed():
@@ -684,9 +692,14 @@ class ChessEconomyMixin:
 
     @economy_scope
     @timed_action
-    def purchase_lineup_cards_once(self) -> list[str] | None:
+    def purchase_lineup_cards_once(self, *, after_preparation: bool = False) -> list[str] | None:
         """确保商店打开后扫描并购买，不负责关闭商店。"""
-        return self.buy_lineup_shikigami_from_shop()
+        previous = getattr(self, '_buying_after_preparation', False)
+        self._buying_after_preparation = after_preparation
+        try:
+            return self.buy_lineup_shikigami_from_shop()
+        finally:
+            self._buying_after_preparation = previous
 
     def _reset_economy_state(self) -> None:
         """重置单局可暂停的回目结束任务和商店状态。"""

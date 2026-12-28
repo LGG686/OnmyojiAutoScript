@@ -2,7 +2,7 @@
   {
     "itemName": "main_goto_act",
     "imageName": "as_main_goto_act.png",
-    "roiFront": "1189,384,38,29",
+    "roiFront": "1186,470,38,29",
     "roiBack": "1164,134,83,393",
     "method": "Template matching",
     "threshold": 0.7,
@@ -20,14 +20,14 @@
     "description": "右上跳过按钮"
   },
   {
-    "itemName": "check_battle_main",
+    "itemName": "check_act_main",
     "imageName": "as_check_battle_main.png",
-    "roiFront": "296,283,33,78",
-    "roiBack": "196,126,261,391",
+    "roiFront": "128,316,36,86",
+    "roiBack": "8,78,449,478",
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": "活动主界面标志"
+    "description": "活动主页标志"
   },
   {
     "itemName": "confirm_skip",

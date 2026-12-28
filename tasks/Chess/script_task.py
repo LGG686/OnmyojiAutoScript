@@ -254,6 +254,8 @@ class ChessLegacyScriptTask(
     def run_one_game(self) -> int | None:
         """运行一局，停在结算流程并返回 OCR 得到的实际名次。"""
         self._start_chess_game()
+        if self._rank_protection_exit_succeeded:
+            return None
         self._run_round_loop()
         rank = getattr(self, '_last_game_rank', None)
         if isinstance(rank, int) and 1 <= rank <= 8:
@@ -374,7 +376,6 @@ class ChessLegacyScriptTask(
 
                 if phase == 'await_preparation':
                     # 回合开始先独立购买一次：开商店、扫商店、买目标。
-                    # 12 秒保护只约束后面的升级/刷新循环，不影响这次买卡。
                     self.purchase_lineup_cards_once()
                     self._run_preparation_economy_until_time_limit()
                     if not self._is_preparation_mode():
@@ -454,10 +455,11 @@ class ChessLegacyScriptTask(
             # 只有升级/刷新循环受剩余时间限制；第二套布局从第一套阶段
             # 框读取倒计时，第一套布局使用独立 now_time 区域。
             remaining = self._read_remaining_time()
-            if remaining is not None and remaining < 12:
+            cutoff = self.PREPARATION_ECONOMY_STOP_SECONDS
+            if remaining is not None and remaining <= cutoff:
                 logger.info(
                     'Stop Chess preparation upgrade/refresh loop: '
-                    f'remaining_time={remaining} < 12'
+                    f'remaining_time={remaining} <= {cutoff}'
                 )
                 return
             result = self._run_economy_atomic_batch(battle_mode=False)
@@ -486,9 +488,15 @@ class ChessLegacyScriptTask(
             self.screenshot()
 
     def _handle_preparation_stage(self, stage_index: int) -> bool:
-        """执行一次完整备阶段；卖卡已移至独立的战阶段环节。"""
+        """完成上阵和装备后，回商店购买当前页的阵容卡。"""
         logger.debug(f'Chess preparation stage {stage_index}/2')
-        return self._handle_preparation() and self._is_preparation_mode()
+        if not self._handle_preparation():
+            return False
+        self.screenshot()
+        if self._read_round_number() != self._current_round_no or not self._is_preparation_mode():
+            return False
+        self.purchase_lineup_cards_once(after_preparation=True)
+        return True
 
     def _handle_battle_sell_stage(self) -> bool:
         """战阶段独立卖卡：持续清理杂卡和纹章，直到确认手牌干净。"""
@@ -786,6 +794,13 @@ class ChessLegacyScriptTask(
             self.device.stuck_record_clear()
             self.screenshot()
 
+            if (getattr(self, '_rank_protection_exit_requested', False)
+                    and self.appear(self.I_SELECT_SIXREALMS)):
+                if self.Chess_Exit(return_to_lobby=False):
+                    self._rank_protection_exit_succeeded = True
+                    return
+                raise GameStuckError('Chess: unable to exit from six-realms selection')
+
             if self.select_chess_sixrealms_if_visible():
                 deadline = time.monotonic() + timeout
                 continue
@@ -1043,8 +1058,7 @@ class ChessLegacyScriptTask(
             return False
 
         logger.warning(
-            'Chess startup recovery: interrupted in-game state detected '
-            'by I_OPEN_LINEUP or I_QUESTION_CHECK'
+            'Chess startup recovery: interrupted game detected'
         )
         if not self.Chess_Exit():
             raise GameStuckError(

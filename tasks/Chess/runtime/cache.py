@@ -42,12 +42,14 @@ def economy_action_allowed(self):
             or mode not in ('备', '战')
             or self.appear(self.I_SELECT_GRIGRI)):
         return False
+    if getattr(self, '_buying_after_preparation', False):
+        return mode == '备'
     if mode == '战':
         return True
     remaining = self._read_remaining_time()
     cache = getattr(self, '_detail_frame_cache', None)
     age = max(0, time.monotonic() - cache[2]) if cache and len(cache) > 2 else 0
-    return remaining is None or remaining - age >= 12
+    return remaining is None or remaining - age > self.PREPARATION_ECONOMY_STOP_SECONDS
 
 
 def timed_action(method):

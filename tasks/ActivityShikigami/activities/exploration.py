@@ -252,9 +252,24 @@ class ExplorationAct:
                 return False
             self._run_exp_event('encounter')
 
+    def setup_exploration_pages(self):
+        page_act = self.navigator.resolve_page(pages.page_act)
+        page_exploration = self.navigator.resolve_page(pages.page_exploration)
+        page_act.connect(
+            page_exploration,
+            self.I_TO_EXPLORATION,
+            key='activity->exploration',
+        )
+        page_exploration.connect(
+            page_act,
+            self.I_UI_BACK_YELLOW,
+            key='exploration->activity',
+        )
+
     def run_exploration(self):
+        self.setup_exploration_pages()
         self._exp_soul_switched = False
-        self.goto_page(pages.page_activity_exploration)
+        self.goto_page(pages.page_exploration)
         for mode, rule in (('main', self.I_EXP_MAIN), ('encounter', self.I_EXP_ENCOUNTER),
                            ('branch', self.I_EXP_BRANCH), ('delegate', self.I_EXP_DELEGATE)):
             self.current_action_type = f'exp_{mode}'

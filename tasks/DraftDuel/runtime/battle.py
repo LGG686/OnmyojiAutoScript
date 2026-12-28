@@ -3,7 +3,6 @@ import time
 
 from module.logger import logger
 from tasks.DraftDuel.config import DraftMatchMode
-from tasks.DraftDuel.strategy import battle_stats
 from tasks.Component.GeneralInvite.general_invite import CONTINUE_INVITE_RETRY_SECONDS
 from tasks.GameUi.default_pages import page_reward, random_click
 
@@ -38,13 +37,7 @@ class DraftDuelBattleMixin:
         return result
 
     def _resolve_statistic_result(self):
-        result = getattr(self, '_draft_small_game_result', None)
-        pending = getattr(self, '_pending_battle_stats', None)
-        if result and pending and self._can_record_stats():
-            from tasks.DraftDuel.strategy import battle_stats
-            battle_stats.resolve_result(pending['event_id'], result, None)
-            self._pending_battle_stats = None
-            self._save_draft_checkpoint('settlement')
+        return None
 
     def _confirm_small_game_end(self):
         if getattr(self, '_draft_end_recorded', False):

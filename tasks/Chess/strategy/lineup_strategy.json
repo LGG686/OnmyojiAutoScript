@@ -17,62 +17,74 @@
               "kind": "soul",
               "key": "diaopinghuo"
             }
-          ]
+          ],
+          "replacement": null
         },
         {
           "shikigami": "keisei_chihime",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "ichimoku_ren",
           "weight": 2,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "hotarugusa",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "hakurou",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "komatsumaru",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "yamakaze",
           "weight": 2,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "shiki",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         }
       ],
       "primary_bond": "",
@@ -87,62 +99,74 @@
         {
           "shikigami": "omoikane",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "jinkougyou",
           "weight": 2,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "odokuro",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "kuro_douji",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "shiro_douji",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "shiro_mujou",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "hangan",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "kuro_mujou",
           "weight": 2,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "taira_no_masakado",
           "weight": 2,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         }
       ],
       "primary_bond": "",
@@ -157,22 +181,26 @@
         {
           "shikigami": "aoandon",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "miketsu",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "kachou_fuugetsu",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "yasha",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "yume_san_byakuzou",
@@ -186,42 +214,50 @@
               "kind": "soul",
               "key": "zheng"
             }
-          ]
+          ],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "ubume",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "youtou_hime",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "onikiri",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "yamausagi",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         }
       ],
       "primary_bond": "",
@@ -241,81 +277,92 @@
               "kind": "soul",
               "key": "wangliangzhixia"
             }
-          ]
+          ],
+          "replacement": null
         },
         {
           "shikigami": "kaoru",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": {
+            "shikigami": "yume_san_byakuzou",
+            "weight": 1,
+            "equipment": []
+          }
         },
         {
           "shikigami": "umibouzu",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "shouzu",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "kujira",
           "weight": 1,
-          "equipment": []
+          "equipment": [
+            {
+              "kind": "emblem",
+              "key": "huangchuan"
+            },
+            {
+              "kind": "soul",
+              "key": "diaopinghuo"
+            }
+          ],
+          "replacement": null
         },
         {
           "shikigami": "kappa",
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "kingyohime",
           "weight": 1,
-          "equipment": [
-            {
-              "kind": "soul",
-              "key": "kuanggu"
-            },
-            {
-              "kind": "soul",
-              "key": "wangqie"
-            }
-          ]
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": "arakawa_no_nushi",
           "weight": 1,
-          "equipment": [
-            {
-              "kind": "soul",
-              "key": "wangqie"
-            }
-          ]
+          "equipment": [],
+          "replacement": null
         },
         {
           "shikigami": null,
           "weight": 1,
-          "equipment": []
+          "equipment": [],
+          "replacement": null
         }
       ],
       "primary_bond": "",
       "secondary_bond": "回响",
-      "hakuzosu_protect_position": null,
+      "hakuzosu_protect_position": 1,
       "arakawa_goldfish_position": 7
     }
   ]

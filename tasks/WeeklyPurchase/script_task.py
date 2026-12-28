@@ -9,6 +9,7 @@ from module.exception import TaskEnd
 
 
 from tasks.WeeklyPurchase.assets import WeeklyPurchaseAssets
+from tasks.WeeklyPurchase.charisma_obtain import CharismaObtain
 from tasks.WeeklyPurchase.config import WeeklyPurchase
 from tasks.WeeklyPurchase.mall.mall import Mall
 from tasks.WeeklyPurchase.guild import Guild
@@ -17,7 +18,7 @@ from tasks.WeeklyPurchase.shrine import Shrine
 from tasks.WeeklyPurchase.thousand_things import ThousandThings
 
 
-class ScriptTask(Mall, Guild, ThousandThings, Shrine, ItachiCoinShop):
+class ScriptTask(Mall, Guild, ThousandThings, Shrine, ItachiCoinShop, CharismaObtain):
 
     def run(self):
         con: WeeklyPurchase = self.config.weekly_purchase
@@ -29,6 +30,8 @@ class ScriptTask(Mall, Guild, ThousandThings, Shrine, ItachiCoinShop):
         self.execute_guild(con.guild_store)
         # 鼬乐币商店
         self.execute_itachi_coin_shop(con.itachi_coin_shop)
+        # 魅力值自动获取
+        self.execute_charisma_obtain(con.charisma)
         # 商店
         self.execute_mall()
 

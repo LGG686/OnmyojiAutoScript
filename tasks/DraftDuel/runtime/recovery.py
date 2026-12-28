@@ -20,9 +20,9 @@ class DraftDuelRecoveryMixin:
         '_draft_exchange_since', '_draft_wait_lobby_seen', '_draft_matching_bout_active',
         '_draft_round_had_battle', '_draft_battle_seen', '_stats_round_id',
         '_stats_round_finalized', 'draft_victory_count', '_victory_observed_after',
-        '_victory_valid_after', '_pending_battle_stats', '_draft_deploy_time',
+        '_victory_valid_after', '_draft_deploy_time',
         '_draft_deploy_epoch', '_draft_deployment_state', '_draft_selection_pending',
-        '_draft_field_weights', 'draft_unresolved_slots',
+        '_draft_team_details', '_draft_pending_detail', 'draft_unresolved_slots',
         '_draft_offer', '_draft_pick_decision', '_draft_lineup_plan',
         '_draft_small_game_result', '_draft_end_recorded', '_draft_transcript', '_draft_peer_transcript',
         '_draft_deployment_overrides', '_draft_theoretical_lineup',
@@ -128,12 +128,19 @@ class DraftDuelRecoveryMixin:
                                        for i, name in enumerate(hand_names))
                 if any(h.ndim != 3 or not h.size for _, h in hand_templates):
                     raise ValueError('invalid hand template images')
+            if not isinstance(data.get('_draft_team_details', []), list):
+                    raise ValueError('invalid team details checkpoint')
             for key in self._CHECKPOINT_FIELDS:
                 if key in data:
                     value = data[key]
                     if key in ('draft_fielded', 'draft_peer_picks', 'draft_peer_rounds', 'draft_planned_lineup'):
                         value = tuple(value)
                     setattr(self, key, value)
+            self._team_details()
+            self._draft_peer_team_details = []
+            self._draft_peer_offer = None
+            self._draft_offer_details = []
+            self._draft_panel_round = None
             self._draft_transcript = {int(key): value for key, value in
                                       getattr(self, '_draft_transcript', {}).items()}
             self.draft_hand_templates = hand_templates

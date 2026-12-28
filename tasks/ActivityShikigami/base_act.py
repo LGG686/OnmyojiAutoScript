@@ -28,9 +28,11 @@ class ActivityResourceNotEnough(Exception):
 class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigamiAssets):
     """统一保存计数、软时间边界、随机休息、御魂和战斗配置。"""
 
+    # 挑战按钮 OCR 候选文案：不同玩法页面按钮可能是「挑战」或「战斗」
+    FIRE_KEYWORDS = ('挑战', '战斗')
     # 挑战按钮 OCR 引导后的模板缓存位置（log 目录已被 .gitignore 忽略，不会入库）
-    # 文件名必须带玩法：图像服务按模板路径缓存（默认 3600s），同名文件换玩法覆盖写不会生效
-    FIRE_TPL_FILE = './log/as_fire_tpl/as_fire_tpl_{}.png'
+    # 文件名必须带玩法和候选词序号：图像服务按模板路径缓存（默认 3600s），同名覆盖写不会生效
+    FIRE_TPL_FILE = './log/as_fire_tpl/as_fire_tpl_{}_{}.png'
     # 缓存模板相对识别框外扩的搜索余量
     FIRE_TPL_PAD = 20
     # 挑战按钮连续未命中多少轮后放弃，避免匹配不上时死循环
@@ -59,8 +61,7 @@ class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigami
         self.switched_soul = {name: False for name in BATTLE_TYPES}
         self.current_action_type = ''
         self.activity_time_reached = False
-        self._fire_tpl = None
-        self._fire_tpl_key = None
+        self._fire_tpls = {}
 
     @cached_property
     def conf(self) -> ActivityShikigami:
@@ -106,16 +107,41 @@ class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigami
         """返回爬塔挑战按钮规则。
 
         一轮爬塔要打几百次，每轮都走 OCR 开销太大；而按钮在运行中不会变，
-        所以用 OCR 认一次「挑战」，把识别到的位置裁成模板缓存，之后都走模板匹配。
-        换玩法（action_type）时会重新 OCR 引导一次，所以各玩法按钮外观不同也能各自适配。
+        所以用 OCR 认一次候选文案「挑战 / 战斗」，把识别到的位置裁成模板缓存，
+        之后都走模板匹配。换玩法（action_type）时会重新 OCR 引导一次，
+        所以各玩法按钮外观不同也能各自适配。
         """
-        if self._fire_tpl is not None and self._fire_tpl_key == action_type:
-            return self._fire_tpl
-        x, y, w, h = (int(v) for v in self.O_FIRE.ocr(self.device.image))
-        if (x, y, w, h) == (0, 0, 0, 0):
+        for keyword in self.FIRE_KEYWORDS:
+            rule = self._fire_tpls.get((action_type, keyword))
+            if rule is not None:
+                return rule
+
+        matched_keyword = None
+        area = None
+        roi_x, roi_y = self.O_FIRE.roi[:2]
+        for result in self.O_FIRE.detect_and_ocr(self.device.image):
+            keyword = next(
+                (kw for kw in self.FIRE_KEYWORDS if kw in result.ocr_text), None
+            )
+            if keyword is None:
+                continue
+            box = result.box
+            area = (
+                int(box[0, 0]) + roi_x,
+                int(box[0, 1]) + roi_y,
+                int(box[1, 0] - box[0, 0]),
+                int(box[2, 1] - box[0, 1]),
+            )
+            matched_keyword = keyword
+            break
+        if area is None:
             return None
+
+        x, y, w, h = area
         img_h, img_w = self.device.image.shape[:2]
-        tpl_file = self.FIRE_TPL_FILE.format(action_type)
+        tpl_file = self.FIRE_TPL_FILE.format(
+            action_type, self.FIRE_KEYWORDS.index(matched_keyword) + 1
+        )
         os.makedirs(os.path.dirname(tpl_file), exist_ok=True)
         cv2.imwrite(
             tpl_file,
@@ -124,7 +150,7 @@ class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigami
         pad = self.FIRE_TPL_PAD
         back_x, back_y = max(0, x - pad), max(0, y - pad)
         back_w, back_h = min(img_w - back_x, w + pad * 2), min(img_h - back_y, h + pad * 2)
-        self._fire_tpl = RuleImage(
+        rule = RuleImage(
             roi_front=(x, y, w, h),
             roi_back=(back_x, back_y, back_w, back_h),
             threshold=0.8,
@@ -132,17 +158,22 @@ class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigami
             file=tpl_file,
             profile="High",
         )
-        self._fire_tpl_key = action_type
-        logger.info(f'Climb fire template cached from ocr: {action_type} {(x, y, w, h)}')
-        return self._fire_tpl
+        self._fire_tpls[(action_type, matched_keyword)] = rule
+        logger.info(
+            f'Climb fire template cached from ocr: {action_type} '
+            f'keyword={matched_keyword} {(x, y, w, h)}'
+        )
+        return rule
 
     def _exit_matcher(self):
         if self.current_action_type == 'fakegod':
             return self.I_FG_ACT_FIRE
         if self.current_action_type in ('boss', 'ap', 'pass', 'ap100'):
             # 复用 OCR 引导出来的挑战按钮模板；没有缓存时交给 general_battle 的 2 秒兜底
-            if self._fire_tpl is not None and self._fire_tpl_key == self.current_action_type:
-                return self._fire_tpl
+            for keyword in self.FIRE_KEYWORDS:
+                rule = self._fire_tpls.get((self.current_action_type, keyword))
+                if rule is not None:
+                    return rule
         return None
 
     def _handle_result(self, context: BattleContext, config: GeneralBattleConfig) -> BattleAction:

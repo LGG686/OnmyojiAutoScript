@@ -21,10 +21,15 @@ class Equipment(BaseModel):
     key: str
 
 
-class Slot(BaseModel):
+class LineupCard(BaseModel):
+    model_config = {'extra': 'forbid'}
     shikigami: str | None = None
     weight: int = Field(default=1, ge=0, le=99)
     equipment: list[Equipment] = Field(default_factory=list, max_length=2)
+
+
+class Slot(LineupCard):
+    replacement: LineupCard | None = None
 
 
 def lineup_bond_counts(slots):
@@ -61,7 +66,13 @@ class CustomLineup(BaseModel):
         if not self.display_name:
             raise ValueError('阵容名称不能为空')
         names = []
-        for slot in self.slots:
+        population = sum(bool(slot.shikigami) for slot in self.slots)
+        for base in self.slots:
+            if base.replacement is not None and (not base.shikigami or not base.replacement.shikigami):
+                raise ValueError('叠放槽位必须包含上下位两名式神')
+        cards = [card for slot in self.slots for card in
+                 ([slot, slot.replacement] if slot.replacement else [slot])]
+        for slot in cards:
             if slot.shikigami is None:
                 if slot.equipment:
                     raise ValueError('空槽位不能装备御魂或纹章')
@@ -80,7 +91,7 @@ class CustomLineup(BaseModel):
                 if equipment.kind == 'emblem' and EMBLEMS[equipment.key]['name'].removesuffix('纹章') in SHIKIGAMI_BY_ROMAJI[slot.shikigami].bonds:
                     raise ValueError('式神已具有该羁绊，不能装备对应纹章')
                 seen.add(identity)
-        if not 1 <= len(names) <= 10:
+        if not 1 <= population <= 10:
             raise ValueError('阵容需要 1–10 名式神')
         if len(names) != len(set(names)):
             raise ValueError('阵容中不能重复放置同名式神')

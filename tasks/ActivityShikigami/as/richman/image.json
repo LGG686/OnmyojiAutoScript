@@ -37,7 +37,7 @@
     "roiBack": "465,16,349,54",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": ""
+    "description": "抢夺模式标志（点击对方舞台提示）"
   },
   {
     "itemName": "rm_mode_throw",
@@ -57,7 +57,7 @@
     "roiBack": "1121,499,53,51",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": ""
+    "description": "战斗阵容未锁定图标"
   },
   {
     "itemName": "rm_fitght_anchor",
@@ -67,7 +67,7 @@
     "roiBack": "163,100,1011,473",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": ""
+    "description": "大富翁棋盘起点"
   },
   {
     "itemName": "rm_mode_fight",
@@ -77,7 +77,7 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": ""
+    "description": "普通战斗挑战按钮"
   },
   {
     "itemName": "rm_fight_lock",
@@ -87,7 +87,7 @@
     "roiBack": "1121,502,53,51",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": ""
+    "description": "战斗阵容已锁定图标"
   },
   {
     "itemName": "rm_fight_goto_records",
@@ -97,7 +97,7 @@
     "roiBack": "1015,619,69,66",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": ""
+    "description": "普通战斗式神录入口"
   },
   {
     "itemName": "rm_fight_boss_goto_records",
@@ -107,7 +107,7 @@
     "roiBack": "1005,626,69,66",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": ""
+    "description": "Boss 战斗式神录入口"
   },
   {
     "itemName": "rm_mode_fight_boss",
@@ -117,7 +117,7 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": ""
+    "description": "Boss 战斗挑战按钮"
   },
   {
     "itemName": "rm_fight_lock_boss",
@@ -127,7 +127,7 @@
     "roiBack": "1118,502,53,51",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": ""
+    "description": "Boss 阵容已锁定图标"
   },
   {
     "itemName": "rm_fight_unlock_boss",
@@ -137,7 +137,7 @@
     "roiBack": "1118,502,53,51",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": ""
+    "description": "Boss 阵容未锁定图标"
   },
   {
     "itemName": "rm_throw_fight",
@@ -157,7 +157,7 @@
     "roiBack": "494,84,297,104",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": ""
+    "description": "升级成功提示"
   },
   {
     "itemName": "cinque_not_enough",
@@ -167,6 +167,6 @@
     "roiBack": "336,82,129,106",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": ""
+    "description": "云英补给不足提示"
   }
 ]

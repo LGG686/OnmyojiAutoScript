@@ -13,32 +13,22 @@ from tasks.GlobalGame.assets import GlobalGameAssets
 class FakeGodAct:
     def setup_fakegod_pages(self):
         page_act = self.navigator.resolve_page(pages.page_act)
-        page_action = self.navigator.resolve_page(pages.page_fakegod_action)
+        page_action = self.navigator.resolve_page(pages.page_fakegod_climb)
+        page_second = self.navigator.resolve_page(pages.page_fakegod_second)
+        page_dark = self.navigator.resolve_page(pages.page_fakegod_dark)
 
-        page_second = self.navigator.add_page(pages.Page(
-            ActivityShikigamiAssets.I_FG_AS_CHECK_MAIN_2,
-            category='activity_shikigami',
-        ))
-        page_second.add_enter_success_hooks(GlobalGameAssets.I_UI_BACK_RED)
         page_act.connect(page_second, ActivityShikigamiAssets.I_FG_TO_BATTLE_MAIN, key='activity->fakegod_second')
         page_second.connect(page_act, GlobalGameAssets.I_UI_BACK_CIRCLE, key='fakegod_second->activity')
-
-        page_dark = self.navigator.add_page(pages.Page(
-            ActivityShikigamiAssets.I_FG_AS_CLOSE_EYE,
-            category='activity_shikigami',
-            priority=75,
-        ))
-        page_dark.add_enter_failure_hooks(GlobalGameAssets.I_UI_BACK_RED)
-        page_dark.add_enter_success_hooks(ActivityShikigamiAssets.I_FG_AS_LOCATE)
         page_dark.connect(page_act, GlobalGameAssets.I_UI_BACK_CIRCLE, key='fakegod_dark->activity')
         page_second.connect(page_dark, ActivityShikigamiAssets.I_FG_AS_OPEN_EYE, key='fakegod_second->dark')
-        page_action.connect(page_dark, GlobalGameAssets.I_UI_BACK_YELLOW, key='fakegod_action->dark')
-        page_dark.connect(page_action, ActivityShikigamiAssets.I_FG_AS_TO_PASS, key='fakegod_dark->action')
+        page_action.connect(page_dark, GlobalGameAssets.I_UI_BACK_YELLOW, key='fakegod_climb->dark')
+        page_dark.connect(page_action, ActivityShikigamiAssets.I_FG_AS_TO_PASS, key='fakegod_dark->climb')
+        page_action.connect(page_act, GlobalGameAssets.I_UI_BACK_YELLOW, key='fakegod_climb->activity')
 
     def run_fakegod(self):
         logger.hr('Start activity: Fakegod', 1)
         self.setup_fakegod_pages()
-        destination = pages.page_fakegod_action
+        destination = pages.page_fakegod_climb
         self.goto_page(destination)
         self._sync_fakegod_team_lock()
 

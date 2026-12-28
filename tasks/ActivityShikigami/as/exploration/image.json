@@ -47,7 +47,7 @@
     "method": "Template matching",
     "threshold": 0.7,
     "profile": "High",
-    "description": ""
+    "description": "探索事件页关闭按钮"
   },
   {
     "itemName": "shikigami_help",
@@ -97,7 +97,7 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": ""
+    "description": "探索主线入口"
   },
   {
     "itemName": "exp_branch",
@@ -107,7 +107,7 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": ""
+    "description": "探索支线入口"
   },
   {
     "itemName": "exp_encounter",
@@ -117,7 +117,7 @@
     "method": "Template matching",
     "threshold": 0.8,
     "profile": "High",
-    "description": ""
+    "description": "探索遭遇战入口"
   },
   {
     "itemName": "event_story",

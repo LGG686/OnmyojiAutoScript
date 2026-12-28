@@ -37,6 +37,7 @@ class LoginService(
         confirm_timer = Timer(1.5, count=2).start()
         orientation_timer = Timer(10)
         skip_login_animation = True
+        skip_click_mx_cnt = 5
         login_success = False
         enter_game_fallback_used = False
         popup_handled = 0
@@ -172,12 +173,19 @@ class LoginService(
                 logger.info('Cancel switch from early server to normal server')
                 continue
 
-            if self.appear(self.I_LOGIN_8, interval=0.6): # 进入登录页面后不再处理登录动画逻辑
+            # 进入登录页面后或点击超过一定次数不再处理登录动画逻辑
+            if self.appear(self.I_LOGIN_8, interval=0.6):
                 skip_login_animation = False
+            if skip_login_animation and skip_click_mx_cnt <= 0:
+                skip_login_animation = False
+                # 点击会清空卡死记录，停手后重新登记以走 LOGIN_CHECK 的 300 秒长等待
+                self.device.stuck_record_add('LOGIN_CHECK')
+                logger.info('Login animation skip click limit reached; wait for game to load')
             if skip_login_animation:
                 if self.ocr_appear_click(self.O_LOGIN_ANIMATION_SKIP, interval=2.5):  # 点击跳过登录动画
                     continue
-                self.click(self.C_LOGIN_ANIMATION_CENTER, interval=5)  # 点击上方空白区触发跳过显示，避免误触庭院中央装饰
+                if self.click(self.C_LOGIN_ANIMATION_CENTER, interval=5):  # 点击上方空白区触发跳过显示，避免误触庭院中央装饰
+                    skip_click_mx_cnt -= 1
 
             if self.ocr_appear_click(self.O_LOGIN_ENTER_GAME, interval=3) or self.ocr_appear_click(self.O_LOGIN_ENTER_GAME_OLD, interval=3):
                 skip_login_animation = False  # 进入登录页面后不再处理登录动画逻辑

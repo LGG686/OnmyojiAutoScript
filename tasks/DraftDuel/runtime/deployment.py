@@ -4,7 +4,7 @@ import time
 from module.atom.click import RuleClick
 from module.logger import logger
 from tasks.DraftDuel.config import DraftMatchMode
-from tasks.DraftDuel.strategy import battle_stats
+from tasks.DraftDuel.strategy import plan_duel_lineup, plan_lineup
 from tasks.DraftDuel.runtime.portrait_match import (
     HAND_MIDDLE_FIGHT_SCALE, HAND_PORTRAIT_SCALE, HAND_PORTRAIT_THRESHOLDS,
     FIGHT_PORTRAIT_THRESHOLDS,
@@ -134,6 +134,23 @@ class DraftDuelDeploymentMixin:
             return (0, 1, 2)
         return None
 
+    def _plan_duel_side(self, own, mate, own_locked, mate_locked):
+        """按 kongdr 的 plan_duel_lineup 规划；兼容 self 的双方锁定名单。"""
+        mode = self.config.draft_duel.draft_duel_config.match_mode
+        if mode == DraftMatchMode.CAPTAIN:
+            cap, mem, cap_locked, mem_locked, want = own, mate, own_locked, mate_locked, 0
+        else:
+            cap, mem, cap_locked, mem_locked, want = mate, own, mate_locked, own_locked, 1
+        if not cap_locked and not mem_locked:
+            return plan_duel_lineup(cap, mem)[want]
+        if not mem_locked:
+            return plan_duel_lineup(cap, mem, locked=cap_locked)[want]
+        if not cap_locked:
+            swapped = plan_duel_lineup(mem, cap, locked=mem_locked)
+            return swapped[1 - want]
+        # 双方都有锁定：优先保留锁定方，已上阵名单最终仍以实际头像记录为准。
+        return plan_duel_lineup(cap, mem, locked=cap_locked)[want]
+
     def _deployment_plan(self, reserved=()):
         own_locked = tuple(dict.fromkeys((*getattr(self, 'draft_fielded', ()), *reserved)))
         assigned = getattr(self, '_draft_lineup_plan', None)
@@ -162,30 +179,10 @@ class DraftDuelDeploymentMixin:
             return tuple(lineup)
         mate = (() if self.config.draft_duel.draft_duel_config.match_mode == DraftMatchMode.SOLO
                 else getattr(self, 'draft_peer_picks', ()))
-        weights = getattr(self, '_draft_field_weights', None)
-        if weights is None:
-            table = battle_stats._tally('fielded')
-            weights = {name: battle_stats.field_bonus(name, table)
-                       for name in set((*self.draft_selected, *mate))}
-        signature = tuple(sorted(weights.items()))
-        if signature != getattr(self, '_draft_logged_field_weights', None):
-            logger.info(f'DraftDuel field weighting enabled: '
-                        f'{dict((name, value) for name, value in signature if value)} '
-                        '(minimum 3 confirmed samples; unknown outcomes excluded)')
-            self._draft_logged_field_weights = signature
         if not mate:
-            from tasks.DraftDuel.strategy.runtime_policy import plan_lineup as runtime_plan
-            return runtime_plan(self, self.draft_selected, team_size=3, locked=own_locked, field_weights=weights)
+            return plan_lineup(self.draft_selected, team_size=3, locked=own_locked)
         mate_locked = tuple(r['name'] for r in getattr(self, 'draft_peer_rounds', ()))
-        from tasks.DraftDuel.strategy.runtime_policy import plan_duel_lineup
-        # 两端统一以队长为第一参数，保证相同状态下规划一致。
-        if self.config.draft_duel.draft_duel_config.match_mode == DraftMatchMode.CAPTAIN:
-            return plan_duel_lineup(self, self.draft_selected, mate, locked=own_locked,
-                                   mate_locked=mate_locked,
-                                   field_weights=weights)[0]
-        return plan_duel_lineup(self, mate, self.draft_selected, locked=mate_locked,
-                               mate_locked=own_locked,
-                               field_weights=weights)[1]
+        return self._plan_duel_side(self.draft_selected, mate, own_locked, mate_locked)
 
     def _record_deployed_portrait(self, pending, slots, actual):
         index = pending['index']
