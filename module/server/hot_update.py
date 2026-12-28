@@ -39,8 +39,8 @@ DEPLOY_TEMPLATE = ROOT / 'deploy/template'
 STATE_FILE = 'oas-update-state.json'
 COMMIT_FILE = 'OAS_SOURCE_COMMIT'
 
-DEFAULT_REPO = 'https://github.com/nabbitnana/OnmyojiAutoScript'
-DEFAULT_BRANCH = 'self'
+DEFAULT_REPO = 'https://github.com/LGG686/OnmyojiAutoScript'
+DEFAULT_BRANCH = 'OASA'
 
 # rootfs 入口进程认这个退出码，收到就重新拉起 WebUI
 RESTART_EXIT_CODE = 75
@@ -133,7 +133,7 @@ def _truthy(value) -> bool:
 
 
 def load_config() -> dict:
-    """当前的更新源；没配置过就是默认的公开仓库与 self 分支。"""
+    """当前的更新源；没配置过就是默认的公开仓库与 OASA 分支。"""
     data = _deploy_read()
     return {
         'repo': str(data.get('Repository') or DEFAULT_REPO),

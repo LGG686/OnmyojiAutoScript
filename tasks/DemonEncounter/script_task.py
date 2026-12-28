@@ -274,10 +274,7 @@ class ScriptTask(GameUi, GeneralBattle, DemonEncounterAssets, SwitchSoul):
                 refresh_timer.reset()
                 sleep(2)
                 continue
-            # 没赶上准备按钮(如自动准备)时会直接到奖励页, 不处理会一直等准备按钮到卡死重启。
-            # self 没有 dev 的 battle_wait, 交给 run_general_battle 的奖励页处理收尾。
-            missed_prepare = self.appear(self.I_REWARD)
-            if missed_prepare or self.appear(self.I_PREPARE_HIGHLIGHT) or self.appear(self.I_BATTLE_INFO):
+            if self.appear(self.I_PREPARE_HIGHLIGHT) or self.appear(self.I_BATTLE_INFO):
                 if self.best_demon_enable:
                     general_battle_config = convert_to_general_battle_config(self.boss_type,
                                                                              best_demon_battle_conf=self.conf.best_demon_battle_config)
@@ -285,8 +282,6 @@ class ScriptTask(GameUi, GeneralBattle, DemonEncounterAssets, SwitchSoul):
                     general_battle_config = convert_to_general_battle_config(self.boss_type,
                                                                              demon_battle_conf=self.conf.demon_battle_config)
                 self.run_general_battle(config=general_battle_config, battle_key=self.boss_type)
-                if missed_prepare:
-                    break
                 continue
             logger.info('Unknown scene Or Boss fight failed.waiting for Prepare_Button appear...')
             self.wait_until_appear(self.I_PREPARE_HIGHLIGHT, wait_time=2)
@@ -466,40 +461,21 @@ class ScriptTask(GameUi, GeneralBattle, DemonEncounterAssets, SwitchSoul):
                 lambda: self.appear(self.I_JADE_50),
                 'box purchase'):
             return
-        timer = Timer(20).start()
-        pay_timer = Timer(4)
-        pay_count, bought = 0, False
         while 1:
             self.screenshot()
-            if timer.reached():
-                raise GameStuckError('Box can not be closed')
-            # 获得奖励的弹窗里有同样的蓝票/体力图标，要先关掉弹窗，否则会被当成还没购买
-            if self.appear(self.I_UI_REWARD, threshold=0.6):
-                self.ui_reward_appear_click()
-                bought = True
+            if not self.appear(self.I_MYSTERY_AMULET) and not (box_buy_config.box_buy_sushi and self.appear(self.I_SUSHI)):
+                if self.appear_then_click(self.I_DE_FIND, interval=2.5):
+                    break
+            # 默认购买蓝票
+            if self.appear(self.I_MYSTERY_AMULET):
+                logger.info('Buy a mystery amulet for 50 jade')
+                self.click(self.I_JADE_50)
                 continue
-            if self.appear(self.I_JADE_50):
-                item = None
-                if self.appear(self.I_MYSTERY_AMULET):
-                    # 默认购买蓝票
-                    item = 'a mystery amulet'
-                elif box_buy_config.box_buy_sushi and self.appear(self.I_SUSHI):
-                    # 可选购买体力
-                    item = 'one hundred sushi'
-                if item and not bought and pay_count < 3:
-                    if self.click(self.I_JADE_50, interval=3):
-                        logger.info(f'Buy {item} for 50 jade')
-                        pay_count += 1
-                        pay_timer.reset()
-                    continue
-                # 不需要购买（或已买过），点别处收起宝箱
-                self.appear_then_click(self.I_DE_FIND, interval=2.5)
+            # 可选购买体力
+            if box_buy_config.box_buy_sushi and self.appear(self.I_SUSHI):
+                logger.info('Buy one hundred sushi for 50 jade')
+                self.click(self.I_JADE_50)
                 continue
-            # 付款后奖励弹窗可能晚一点出现
-            if pay_count and not bought and not pay_timer.reached():
-                continue
-            if self.appear(self.I_DE_LOCATION):
-                break
         # 跳过购买后必须确认弹窗已关闭，残留弹窗会挡住后面的逢魔极/集结入口
         self._close_box_popup()
 

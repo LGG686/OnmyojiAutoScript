@@ -8,14 +8,12 @@ import random
 from cached_property import cached_property
 from datetime import datetime
 from datetime import timedelta, time
-from module.atom.image import RuleImage
 from module.base.timer import Timer
 from module.base.protect import random_sleep
 from module.exception import TaskEnd
 from module.logger import logger
 from tasks.BondlingFairyland.assets import BondlingFairylandAssets
 from tasks.BondlingFairyland.config import BondlingMode, BondlingClass, BondlingSwitchSoul, BondlingConfig, UserStatus
-from tasks.Component.Costume.config import BattleType
 from tasks.Component.GeneralBattle.config_general_battle import GeneralBattleConfig
 from tasks.Component.GeneralBattle.general_battle import BattleAction, BattleContext, ExitMatcher, GeneralBattle
 from tasks.Component.GeneralInvite.general_invite import GeneralInvite
@@ -50,41 +48,14 @@ class ScriptTask(GameUi, GeneralInvite, GeneralRoom, GeneralBattle, SwitchSoul, 
     def _exit_matcher(self) -> ExitMatcher | None:
         return any_of(self.I_BALL_FIRE, self.I_CHECK_BONDLING_FAIRYLAND, self.I_GI_EMOJI_1, self.I_GI_EMOJI_2)
 
-    def _bond_end_default_rule(self):
-        """非默认战斗主题下契灵结束页的默认胜利模板兜底。
-
-        check_costume_battle 会把 I_WIN 替换成主题模板，但契灵结束页
-        显示的仍是默认胜利图，主题模板匹配不到会卡在结束页。独立
-        RuleImage 不受主题替换影响；默认主题时 I_WIN 本身就是该模板，
-        不需要兜底。结果缓存在实例上，避免每帧重建模板。
-        """
-        if not hasattr(self, '_bond_end_default_rule_cache'):
-            costume = self.config.global_game.costume_config
-            if costume.costume_battle_type == BattleType.COSTUME_BATTLE_DEFAULT:
-                self._bond_end_default_rule_cache = None
-            else:
-                self._bond_end_default_rule_cache = RuleImage(
-                    roi_front=(385, 47, 100, 100),
-                    roi_back=(296, 33, 414, 224),
-                    threshold=0.8,
-                    method="Template matching",
-                    profile="High",
-                    file="./tasks/Component/GeneralBattle/gb/gb_win.png",
-                )
-        return self._bond_end_default_rule_cache
-
     def _register_custom_pages(self) -> None:
         page_result = self.navigator.resolve_page(page_battle_result)
         if page_result is None:
             return
         logger.info('Update page_battle_result')
-        recognizers = [self.I_BATTLE_FAIL_ABANDON, self.I_CAP_AGAIN, self.I_CAP_SUCCESS,
-                       self.I_CAP_FAILURE, self.I_BATTLE_FAIL, self.I_BATTLE_SUCCESS]
-        bond_end = self._bond_end_default_rule()
-        if bond_end is not None:
-            recognizers.append(bond_end)
-        recognizers.append(page_result.recognizer)
-        page_result.recognizer = any_of(*recognizers)
+        page_result.recognizer = any_of(self.I_BATTLE_FAIL_ABANDON, self.I_CAP_AGAIN, self.I_CAP_SUCCESS,
+                                        self.I_CAP_FAILURE, self.I_BATTLE_FAIL, self.I_BATTLE_SUCCESS,
+                                        page_result.recognizer)
         # 契灵结算弹窗会叠在战斗页面上，需要更高优先级避免被底层战斗页抢先识别。
         page_result.priority = 50
 
@@ -100,9 +71,7 @@ class ScriptTask(GameUi, GeneralInvite, GeneralRoom, GeneralBattle, SwitchSoul, 
             self.device.click_record_clear()
         else:
             clicked = self._handle_battle_fail_abandon()
-        bond_end = self._bond_end_default_rule()
-        context.is_win = (self.appear(self.I_CAP_SUCCESS) or self.appear(self.I_BATTLE_SUCCESS)
-                          or (bond_end is not None and self.appear(bond_end, threshold=0.6)))
+        context.is_win = self.appear(self.I_CAP_SUCCESS) or self.appear(self.I_BATTLE_SUCCESS)
         if not clicked:
             self.click(self._battle_settlement_click(), interval=1.2)
         return BattleAction.CONTINUE
