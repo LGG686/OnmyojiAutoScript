@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  no-test-images:
+    name: No images in tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check tests for image files
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+          import sys
+
+          IMAGE_EXTS = {
+              'png', 'apng', 'gif', 'jpg', 'jpeg', 'webp', 'bmp',
+              'ico', 'tif', 'tiff', 'avif', 'heic', 'heif', 'svg', 'psd',
+          }
+
+          def is_image(path):
+              ext = os.path.splitext(path)[1].lstrip('.').lower()
+              if ext in IMAGE_EXTS:
+                  return True
+              # 改后缀也拦：按文件头 magic bytes 识别图片
+              with open(path, 'rb') as f:
+                  h = f.read(16)
+              if h.startswith((b'\x89PNG\r\n\x1a\n', b'GIF87a', b'GIF89a',
+                               b'\xff\xd8\xff', b'BM', b'II*\x00', b'MM\x00*',
+                               b'\x00\x00\x01\x00')):
+                  return True
+              if h[:4] == b'RIFF' and h[8:12] == b'WEBP':
+                  return True
+              if h[4:8] == b'ftyp' and h[8:12] in (b'avif', b'avis', b'heic', b'heix', b'mif1'):
+                  return True
+              return False
+
+          def exists(ref):
+              return subprocess.run(['git', 'rev-parse', '--verify', ref],
+                                    capture_output=True).returncode == 0
+
+          # pull_request 默认 checkout refs/pull/N/merge，HEAD^1 是当前 base tip；
+          # 若 checkout 的是 head，则退回 PR 创建时的 base.sha
+          base = 'HEAD^1' if exists('HEAD^2') else os.environ['BASE_SHA']
+          files = subprocess.check_output(
+              ['git', 'diff', '--name-only', '--diff-filter=AMRC', base, 'HEAD', '--', 'tests/'],
+              text=True,
+          ).splitlines()
+
+          bad = sorted(f for f in files if os.path.isfile(f) and is_image(f))
+          if bad:
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as s:
+                  s.write('## tests/ 不允许提交图片\n\n'
+                          '请改用代码合成画面或复用 tasks/ 下已有模板，不要入库图片：\n\n')
+                  for f in bad:
+                      s.write(f'- `{f}`\n')
+              for f in bad:
+                  print(f'::error file={f}::tests 下不允许图片文件，请改用代码合成或复用现有模板')
+              sys.exit(1)
+
+          print('OK: no image files in tests/')
+          PY
