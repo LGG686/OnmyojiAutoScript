@@ -305,6 +305,26 @@ def list_desktop_windows(titles=None) -> list:
     return result
 
 
+def desktop_instance_exists(config):
+    """不构造 Device、只探活：本配置的桌面客户端实例是否已在运行。
+
+    返回 True/False 表示结论明确；None 表示无法归属（未配档案目录且枚举到
+    多个同标题窗口），调用方应走原有流程。空闲 close_game 用它避免「为了关
+    游戏先把客户端拉起来」——Device 初始化在窗口缺失时会自动启动客户端，
+    拉起后停在登录页，app_is_running() 又因未登录判 False，登录窗就残留了。
+    """
+    probe = DesktopWindow()
+    probe.config = config
+    pid, _hwnd = probe._desktop_locate_window()
+    if pid:
+        return True
+    if probe.desktop_profile_dir() is not None:
+        # 档案模式只认状态文件，认领不到即本档案实例确实没在运行
+        return False
+    # 未配档案：枚举不到窗口才是明确不存在；有窗口但归属不明交回原流程
+    return False if not list_desktop_windows(desktop_window_titles(config)) else None
+
+
 # ---------------------------------------------------------------------- 多开档案隔离
 
 def desktop_make_junction(link: Path, target: Path) -> bool:
