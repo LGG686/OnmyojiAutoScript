@@ -485,9 +485,9 @@ class ScriptTask(GameUi, ReplaceShikigami, KekkaiUtilizeAssets):
         # 判断好友的有两个位置还是一个坑位
         stop_image = None
         self.screenshot()
-        if self.appear(self.I_U_ADD_1):  # 右侧第一个有（无论左侧有没有）
+        if self.appear(self.I_U_ADD_1) and self.appear(self.I_U_ADD_2):  # 右侧第一个有（无论左侧有没有）
             logger.info('Right side has one')
-            stop_image = self.I_U_ADD_1
+            stop_image = [self.I_U_ADD_1, self.I_U_ADD_2]
         elif self.appear(self.I_U_ADD_2) and not self.appear(self.I_U_ADD_1):  # 右侧第二个有 但是最左边的没有，这表示只留有一个坑位
             logger.info('Right side has two')
             stop_image = self.I_U_ADD_2
