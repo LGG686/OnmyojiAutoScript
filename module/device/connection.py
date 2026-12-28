@@ -788,17 +788,6 @@ class Connection(ConnectionAttr):
             logger.info(device.serial)
         if not len(available):
             logger.info('No available devices')
-            # A stopped local emulator may still have a valid configured emulator
-            # instance, but its serial will not appear in `adb devices`. Signal
-            # Device.__init__ to launch that emulator before package detection.
-            if self.is_emulator:
-                emulator_instance = getattr(self, 'emulator_instance', None)
-                if emulator_instance is not None:
-                    logger.warning(
-                        f'Configured emulator serial {self.serial} is not connected; '
-                        'start emulator before continuing'
-                    )
-                    raise EmulatorNotRunningError
 
         # Show unavailable devices if having any
         unavailable = devices.delete(available)
