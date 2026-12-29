@@ -285,12 +285,60 @@ class ScriptRuntimeController:
 
         return ScriptRuntimeDecision.READY
 
+    def _desktop_client_absent(self) -> bool:
+        """
+        桌面模式且 Device 尚未构造时，先探活确认客户端确实不在运行。
+
+        访问 `self.device` 会构造 Device，桌面模式下窗口缺失时初始化会自动
+        启动客户端——空闲 close_game 若走这条路，就会「为了关游戏先把客户端
+        拉起来」，且拉起的客户端停在登录页、未登录，app_is_running() 判
+        False 后又不会去关它，登录窗残留（2026-12-29 实测）。
+        """
+        if 'device' in self.script.__dict__:
+            return False
+        try:
+            from module.config.utils import desktop_mode_enabled
+            if not desktop_mode_enabled(self.config):
+                return False
+            from module.device.method.desktop_impl import desktop_instance_exists
+            return desktop_instance_exists(self.config) is False
+        except Exception as e:
+            logger.info(f'Probe desktop client failed, fall back to device flow: {e}')
+            return False
+
+    def _release_during_wait(self) -> None:
+        """
+        等待前释放设备资源；桌面模式 Device 未构造时不为此构造它。
+
+        release_during_wait 只处理 scrcpy/nemu_ipc，桌面模式用不上，而构造
+        Device 会把刚确认不存在的客户端又拉起来。
+        """
+        if 'device' not in self.script.__dict__:
+            try:
+                from module.config.utils import desktop_mode_enabled
+                if desktop_mode_enabled(self.config):
+                    return
+            except Exception:
+                pass
+        self.device.release_during_wait()
+
     def _ensure_game_closed(self) -> ScriptRuntimeDecision:
         """
         确保模拟器已启动，但游戏处于关闭状态。
         """
+        if self._desktop_client_absent():
+            logger.info('Game is already closed during wait '
+                        '(no desktop client instance, skip launching it just to close it)')
+            return ScriptRuntimeDecision.READY
+
         self._ensure_emulator_running('Wake emulator before ensuring close_game state')
-        if self.device.app_is_running():
+        # 桌面模式按窗口存在判断：停在登录页的客户端 app_is_running() 为
+        # False（未登录），但窗口实实在在开着，close_game 必须把它关掉
+        if getattr(self.device, 'is_desktop', False):
+            running = self.device.app_is_alive()
+        else:
+            running = self.device.app_is_running()
+        if running:
             logger.info('Ensure game is closed during wait')
             self.device.app_stop()
             return ScriptRuntimeDecision.READY
@@ -436,7 +484,7 @@ class ScriptRuntimeController:
             decision = self._prepare_idle_close_game()
             if decision is not ScriptRuntimeDecision.READY:
                 return decision
-            self.device.release_during_wait()
+            self._release_during_wait()
             if not self.script.wait_until(next_run):
                 logger.info('Idle close_game wait was interrupted by config reload, reschedule scheduler')
                 return ScriptRuntimeDecision.RESCHEDULE
@@ -445,7 +493,7 @@ class ScriptRuntimeController:
         decision = self._prepare_idle_keep_game_running()
         if decision is not ScriptRuntimeDecision.READY:
             return decision
-        self.device.release_during_wait()
+        self._release_during_wait()
         if not self.script.wait_until(next_run):
             logger.info('Idle short wait was interrupted by config reload, reschedule scheduler')
             return ScriptRuntimeDecision.RESCHEDULE
@@ -464,7 +512,7 @@ class ScriptRuntimeController:
         decision = self._prepare_idle_goto_main()
         if decision is not ScriptRuntimeDecision.READY:
             return decision
-        self.device.release_during_wait()
+        self._release_during_wait()
         if not self.script.wait_until(next_run):
             logger.info('Idle goto_main wait was interrupted by config reload, reschedule scheduler')
             return ScriptRuntimeDecision.RESCHEDULE
@@ -551,7 +599,7 @@ class ScriptRuntimeController:
             return self._wait_until_with_emulator_preheat(next_run)
 
         logger.info('Stay_there (no action) during wait')
-        self.device.release_during_wait()
+        self._release_during_wait()
         if not self.script.wait_until(next_run):
             logger.info('Idle stay_there wait was interrupted by config reload, reschedule scheduler')
             return ScriptRuntimeDecision.RESCHEDULE
