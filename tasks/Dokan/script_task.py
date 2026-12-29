@@ -622,15 +622,17 @@ class ScriptTask(GameUi, SwitchSoul, GeneralBattle, DokanAssets):
             return
         logger.hr('Start switch soul', 2)
         switch_soul = getattr(self.config.dokan, f'dokan_{switch_type}_switch_soul', None)
-        switch_soul_by_name = getattr(self.config.dokan, f'dokan_{switch_type}_switch_soul_by_name', None)
-        if switch_soul is not None and switch_soul.enable:
+        # 按名称(OCR)切换的开关在同一个 SwitchSoulConfig 里(enable_switch_by_name),
+        # 与其他任务一致: 开了按名称就走 OCR, 否则 enable 时按编号切。
+        # 旧代码去找不存在的 dokan_*_switch_soul_by_name 配置项, OCR 分支永远进不去。
+        if switch_soul is not None and switch_soul.enable_switch_by_name:
+            self.goto_page(pages.page_shikigami_records)
+            self.run_switch_soul_by_name(switch_soul_dict[switch_type]['group_team_name'][0].strip(),
+                                         switch_soul_dict[switch_type]['group_team_name'][1].strip())
+            self.goto_page(pages.page_dokan)
+        elif switch_soul is not None and switch_soul.enable:
             self.goto_page(pages.page_shikigami_records)
             self.run_switch_soul(switch_soul_dict[switch_type]['group_team'])
-            self.goto_page(pages.page_dokan)
-        elif switch_soul_by_name is not None and switch_soul_by_name.enable:
-            self.goto_page(pages.page_shikigami_records)
-            self.run_switch_soul_by_name(switch_soul_dict[switch_type]['group_team_name'][0],
-                                         switch_soul_dict[switch_type]['group_team_name'][1])
             self.goto_page(pages.page_dokan)
         else:
             logger.info('Skip switch soul')
