@@ -4,6 +4,8 @@
 import cv2
 from numpy import frombuffer, uint8, array, random
 import numpy as np
+import math
+import random as py_random
 import time
 
 from math import dist
@@ -200,9 +202,9 @@ class Window(Handle):
         x = int(x / self.window_scale_rate)
         y = int(y / self.window_scale_rate)
         if fast:
-            press_time: float = (random.randint(10, 40)) / 1000.0
+            press_time: float = (py_random.triangular(15, 40, 25) if self._humanize_mouse_timing_enabled() else random.randint(10, 40)) / 1000.0
         else:
-            press_time: float = (random.randint(100, 200)) / 1000.0
+            press_time: float = (py_random.triangular(100, 200, 140) if self._humanize_mouse_timing_enabled() else random.randint(100, 200)) / 1000.0
         emulator_type = len(self.control_handle_list)
         if emulator_type == 2:  # mumu模拟器
             SendMessage(self.control_handle_list[0], WM_ACTIVATE, WA_ACTIVE, 0)  # 激活窗口
@@ -235,6 +237,23 @@ class Window(Handle):
         virtual_w, virtual_h = self.desktop_client_size_virtual()
         return int(round(x * virtual_w / target_w)), int(round(y * virtual_h / target_h))
 
+    def _humanize_mouse_timing_enabled(self) -> bool:
+        anti_ban = getattr(getattr(getattr(self, 'config', None), 'script', None), 'anti_ban', None)
+        return bool(getattr(anti_ban, 'humanize_mouse_timing_enable', False))
+
+    def _avoid_repeat_desktop_click(self, x: int, y: int) -> tuple:
+        """避免连续两次桌面点击命中完全相同的像素点（仅拟人化节奏开关开启时生效）。"""
+        last = getattr(self, '_last_desktop_click', None)
+        x, y = int(x), int(y)
+        if last is not None and math.hypot(x - last[0], y - last[1]) < 4.0:
+            angle = py_random.uniform(0.0, 2.0 * math.pi)
+            push = py_random.uniform(4.0, 7.0)
+            target_w, target_h = self.screenshot_size
+            x = max(0, min(target_w - 1, int(round(x + math.cos(angle) * push))))
+            y = max(0, min(target_h - 1, int(round(y + math.sin(angle) * push))))
+        self._last_desktop_click = (x, y)
+        return x, y
+
     def _desktop_press(self, x: int, y: int, press_time: float) -> None:
         """后台按下并保持 press_time 秒。
 
@@ -243,7 +262,12 @@ class Window(Handle):
         """
         self.desktop_window_restore_if_minimized()
         hwnd = self.root_handle_num
+        humanize = self._humanize_mouse_timing_enabled()
+        if humanize:
+            x, y = self._avoid_repeat_desktop_click(x, y)
         self.move_desktop_window_message(x, y)
+        if humanize:
+            time.sleep(py_random.triangular(15, 50, 28) / 1000.0)
         lparam = MAKELONG(*self.desktop_message_coord(x, y))
         PostMessage(hwnd, WM_LBUTTONDOWN, MK_LBUTTON, lparam)
         time.sleep(press_time)
@@ -256,7 +280,10 @@ class Window(Handle):
 
         按压时长只保留随机抖动：点击由客户端按 down/up 事件判定，不需要真人按压。
         """
-        press_time: float = (random.randint(10, 25) if fast else random.randint(30, 60)) / 1000.0
+        if self._humanize_mouse_timing_enabled():
+            press_time = (py_random.triangular(15, 40, 25) if fast else py_random.triangular(50, 120, 75)) / 1000.0
+        else:
+            press_time = (random.randint(10, 25) if fast else random.randint(30, 60)) / 1000.0
         self._desktop_press(x, y, press_time)
 
     def long_click_desktop_window_message(self, x: int, y: int, duration: float):
@@ -286,8 +313,16 @@ class Window(Handle):
         if len(trace) > self.DESKTOP_MOVE_MAX_POINTS:
             step = len(trace) / self.DESKTOP_MOVE_MAX_POINTS
             trace = [trace[int(i * step)] for i in range(self.DESKTOP_MOVE_MAX_POINTS)]
+        humanize = self._humanize_mouse_timing_enabled()
+        step_base_s = 0.0
+        if humanize:
+            move_dist = math.hypot(target[0] - start[0], target[1] - start[1])
+            total_ms = max(70.0, min(260.0, (70.0 + 9.0 * math.sqrt(move_dist)) * py_random.uniform(0.85, 1.15)))
+            step_base_s = (total_ms / 1000.0) / max(1, len(trace))
         for px, py in trace:
             post_move(px, py)
+            if humanize:
+                time.sleep(step_base_s * py_random.uniform(0.8, 1.2))
         post_move(target[0], target[1])
         self._desktop_cursor = target
 
@@ -367,12 +402,12 @@ class Window(Handle):
             lparam = MAKELONG(pos[0], pos[1])
             PostMessage(handleNum, WM_MOUSEMOVE, MK_LBUTTON, lparam)
             if manual_control >= total_len - index:
-                time.sleep(0.08)
+                time.sleep(py_random.triangular(0.05, 0.11, 0.075) if self._humanize_mouse_timing_enabled() else 0.08)
             else:
                 time.sleep((interval + random.randint(-2, 2)) / 1000.0)
 
         # 最后释放鼠标
-        time.sleep(0.05)
+        time.sleep(py_random.triangular(0.03, 0.08, 0.05) if self._humanize_mouse_timing_enabled() else 0.05)
         end_lparam = MAKELONG(trace[-1][0], trace[-1][1])
         PostMessage(handleNum, WM_LBUTTONUP, 0, end_lparam)
 
@@ -393,10 +428,10 @@ class Window(Handle):
             lparam = MAKELONG(*self.desktop_message_coord(pos[0], pos[1]))
             PostMessage(hwnd, WM_MOUSEMOVE, MK_LBUTTON, lparam)
             if manual_control >= total_len - index:
-                time.sleep(0.08)
+                time.sleep(py_random.triangular(0.05, 0.11, 0.075) if self._humanize_mouse_timing_enabled() else 0.08)
             else:
                 time.sleep((interval + random.randint(-2, 2)) / 1000.0)
-        time.sleep(0.05)
+        time.sleep(py_random.triangular(0.03, 0.08, 0.05) if self._humanize_mouse_timing_enabled() else 0.05)
         end_lparam = MAKELONG(*self.desktop_message_coord(endPos[0], endPos[1]))
         PostMessage(hwnd, WM_LBUTTONUP, 0, end_lparam)
         SendMessage(hwnd, WM_CAPTURECHANGED, 0, 0)

@@ -16,3 +16,9 @@ class AntiBan(BaseModel):
                                           description='daily_active_limit_help')
     long_rest_duration: TimeDelta = Field(default=timedelta(hours=2),
                                           description='long_rest_duration_help')
+    # 拟人化定时走神停顿（默认关闭）：每 3~6 分钟停顿 5~15 秒，自动跳过高时效任务
+    humanize_idle_enable: bool = Field(default=False,
+                                       description='humanize_idle_enable_help')
+    # 拟人化鼠标节奏（默认关闭）：启用防同点连击、到达停顿、Fitts 步间延时与三角分布按压/滑动末端延时
+    humanize_mouse_timing_enable: bool = Field(default=False,
+                                               description='humanize_mouse_timing_enable_help')

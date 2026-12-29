@@ -1,6 +1,8 @@
 
 from collections import deque
 from datetime import datetime
+import random
+import time
 
 # Patch pkg_resources before importing adbutils and uiautomator2
 from module.device.pkg_resources import get_distribution
@@ -71,6 +73,19 @@ class Device(DesktopDevice, Platform, Screenshot, Control, AppControl):
     stuck_timer = Timer(60, count=60).start()
     stuck_timer_long = Timer(300, count=300).start()
     stuck_long_wait_list = ['BATTLE_STATUS_S', 'PAUSE', 'LOGIN_CHECK', 'PREPARE_BEFORE_BATTLE']
+    # 高时效任务不触发随机走神停顿
+    humanize_idle_whitelist = frozenset({
+        'Duel',
+        'Dokan',
+        'Hyakkiyakou',
+        'RyouToppa',
+        'DemonEncounter',
+        'DemonRetreat',
+        'Arena',
+        'Restart',
+        'TalismanPass',
+        'AreaBoss',
+    })
 
     def __init__(self, *args, **kwargs):
         for trial in range(4):
@@ -222,10 +237,30 @@ class Device(DesktopDevice, Platform, Screenshot, Control, AppControl):
         else:
             raise GameNotRunningError('Game died')
 
+    def _humanize_idle_tick(self):
+        """轻量定时随机走神：仅在 script.anti_ban.humanize_idle_enable 开启时生效。"""
+        anti_ban = getattr(getattr(getattr(self, 'config', None), 'script', None), 'anti_ban', None)
+        if not getattr(anti_ban, 'humanize_idle_enable', False):
+            return
+        task = getattr(getattr(getattr(self, 'config', None), 'task', None), 'command', '')
+        if task in self.humanize_idle_whitelist:
+            return
+        now = time.monotonic()
+        next_at = getattr(self, '_next_humanize_idle_at', None)
+        if next_at is None:
+            self._next_humanize_idle_at = now + random.uniform(180.0, 360.0)
+            return
+        if now >= next_at:
+            pause_s = round(random.uniform(5.0, 15.0), 1)
+            logger.info(f'Humanize idle pause: {pause_s}s (task={task or "unknown"})')
+            time.sleep(pause_s)
+            self._next_humanize_idle_at = time.monotonic() + random.uniform(180.0, 360.0)
+
     def handle_control_check(self, button):
         self.stuck_record_clear()
         self.click_record_add(button)
         self.click_record_check()
+        self._humanize_idle_tick()
 
     def click_record_add(self, button):
         self.click_record.append(str(button))
