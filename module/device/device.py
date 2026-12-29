@@ -237,13 +237,17 @@ class Device(DesktopDevice, Platform, Screenshot, Control, AppControl):
         else:
             raise GameNotRunningError('Game died')
 
-    def _humanize_idle_tick(self):
-        """轻量定时随机走神：仅在 script.anti_ban.humanize_idle_enable 开启时生效。"""
+    def _humanize_idle_tick(self, button=None):
+        """轻量定时随机走神：仅在 script.anti_ban.humanize_idle_enable 开启时生效，跳过战斗结算点击。"""
         anti_ban = getattr(getattr(getattr(self, 'config', None), 'script', None), 'anti_ban', None)
         if not getattr(anti_ban, 'humanize_idle_enable', False):
             return
         task = getattr(getattr(getattr(self, 'config', None), 'task', None), 'command', '')
         if task in self.humanize_idle_whitelist:
+            return
+        # 避免在结算鼓、领奖、准备、加成等有时效的按钮前停顿导致画面切走/误判卡死
+        btn_name = str(button or '').upper()
+        if any(k in btn_name for k in ('WIN', 'REWARD', 'PREPARE', 'BUFF', 'GHOST', 'PRESET', 'FAIL', 'DEFEAT', 'INVITE')):
             return
         now = time.monotonic()
         next_at = getattr(self, '_next_humanize_idle_at', None)
@@ -252,7 +256,7 @@ class Device(DesktopDevice, Platform, Screenshot, Control, AppControl):
             return
         if now >= next_at:
             pause_s = round(random.uniform(5.0, 15.0), 1)
-            logger.info(f'Humanize idle pause: {pause_s}s (task={task or "unknown"})')
+            logger.info(f'Humanize idle pause: {pause_s}s (task={task or "unknown"}, before={button})')
             time.sleep(pause_s)
             self._next_humanize_idle_at = time.monotonic() + random.uniform(180.0, 360.0)
 
@@ -260,7 +264,7 @@ class Device(DesktopDevice, Platform, Screenshot, Control, AppControl):
         self.stuck_record_clear()
         self.click_record_add(button)
         self.click_record_check()
-        self._humanize_idle_tick()
+        self._humanize_idle_tick(button)
 
     def click_record_add(self, button):
         self.click_record.append(str(button))
