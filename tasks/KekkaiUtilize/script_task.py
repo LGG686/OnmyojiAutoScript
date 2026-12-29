@@ -485,12 +485,17 @@ class ScriptTask(GameUi, ReplaceShikigami, KekkaiUtilizeAssets):
         # 判断好友的有两个位置还是一个坑位
         stop_image = None
         self.screenshot()
-        if self.appear(self.I_U_ADD_1) and self.appear(self.I_U_ADD_2):  # 右侧第一个有（无论左侧有没有）
+        appear_add_1 = self.appear(self.I_U_ADD_1)
+        appear_add_2 = self.appear(self.I_U_ADD_2)
+        if appear_add_1 and appear_add_2:  # 右侧第一个有（无论左侧有没有）
             logger.info('Right side has one')
             stop_image = [self.I_U_ADD_1, self.I_U_ADD_2]
-        elif self.appear(self.I_U_ADD_2) and not self.appear(self.I_U_ADD_1):  # 右侧第二个有 但是最左边的没有，这表示只留有一个坑位
+        elif appear_add_2 and not appear_add_1:  # 右侧第二个有 但是最左边的没有，这表示只留有一个坑位
             logger.info('Right side has two')
             stop_image = self.I_U_ADD_2
+        elif appear_add_1:
+            logger.info('Right side has one')
+            stop_image = self.I_U_ADD_1
         if not stop_image:
             # 没有坑位可能是其他人的手速太快了抢占了
             self.save_image(content='没有坑位了', wait_time=0, push_flag=False, image_type='png')
