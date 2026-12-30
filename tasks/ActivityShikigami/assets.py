@@ -52,6 +52,8 @@ class ActivityShikigamiAssets:
 	I_AUTOFIGHT = RuleImage(roi_front=(533,98,207,46), roi_back=(470,73,330,86), threshold=0.8, method="Template matching", profile="High", file="./tasks/ActivityShikigami/as/climb/climb_autofight.png")
 	# 未选御魂 
 	I_ORCHI_SELECT_NONE = RuleImage(roi_front=(180,520,38,39), roi_back=(0,505,240,65), threshold=0.8, method="Template matching", profile="High", file="./tasks/ActivityShikigami/as/climb/climb_orchi_select_none.png")
+	# 门票爬塔挂饼按钮 
+	I_PASS_AUTO_FEED = RuleImage(roi_front=(899,660,35,34), roi_back=(721,521,394,199), threshold=0.8, method="Template matching", profile="High", file="./tasks/ActivityShikigami/as/climb/climb_pass_auto_feed.png")
 
 
 	# Ocr Rule Assets

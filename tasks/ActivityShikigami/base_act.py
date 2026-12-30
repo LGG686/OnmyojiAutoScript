@@ -168,6 +168,9 @@ class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigami
     def _exit_matcher(self):
         if self.current_action_type == 'fakegod':
             return self.I_FG_ACT_FIRE
+        if self.current_action_type == 'pass' and self.conf.general_config.pass_auto_feed:
+            # 挂饼模式不走挑战按钮 OCR，退出战斗后回到门票页时以静态挂饼按钮识别。
+            return self.I_PASS_AUTO_FEED
         if self.current_action_type in ('boss', 'ap', 'pass', 'ap100'):
             # 复用 OCR 引导出来的挑战按钮模板；没有缓存时交给 general_battle 的 2 秒兜底
             for keyword in self.FIRE_KEYWORDS:

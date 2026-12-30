@@ -4,6 +4,7 @@ from datetime import datetime
 import random
 import time
 
+from module.base.timer import Timer
 from module.exception import GameStuckError
 from module.logger import logger
 from tasks.ActivityShikigami.assets import ActivityShikigamiAssets
@@ -16,6 +17,10 @@ class NormalClimbAct:
     """体力、门票、首领和百体四种爬塔战斗。"""
 
     CLIMB_OCR_REDIRECT_AFTER_CORRECTIONS = 5
+    PASS_AUTO_FEED_FIND_TIMEOUT = 4
+    PASS_AUTO_FEED_SKIP_TIMEOUT = 60
+    PASS_AUTO_FEED_STOP_TIMEOUT = 15
+    PASS_SWITCH_SOUL_RECORDS_TIMEOUT = 60
 
     def setup_climb_pages(self):
         page_act = self.navigator.resolve_page(pages.page_act)
@@ -164,6 +169,10 @@ class NormalClimbAct:
         logger.hr(f'Start climb type: {action_type}', 2)
         self.current_action_type = action_type
         self.current_pass_mode = pass_mode
+        pass_auto_feed_enabled = (
+            action_type == 'pass'
+            and self.conf.general_config.pass_auto_feed
+        )
         destination = getattr(pages, f'page_climb_{action_type}')
         self.goto_page(destination)
         if pass_mode is not None and not self.pass_single_mode:
@@ -182,7 +191,7 @@ class NormalClimbAct:
             self.screenshot()
             if self.appear_then_click(self.I_USELESS_MESSAGE_CLOSE, interval=1):
                 continue
-            if self.appear_then_click(
+            if not pass_auto_feed_enabled and self.appear_then_click(
                 self.I_AUTOFIGHT,
                 action=self.C_RANDOM_CLOSE_AUTOFIGHT,
                 interval=1,
@@ -280,6 +289,8 @@ class NormalClimbAct:
             # 困难门票使用独立的御魂预设及切换状态。
             soul_action_type = 'pass_hard'
             logger.info('Pass hard mode uses its own soul preset')
+        if action_type == 'pass':
+            self._ensure_pass_switch_soul_records_entry(soul_action_type)
         self.switch_soul_for(
             soul_action_type,
             self.I_TO_RECORDS,
@@ -528,7 +539,129 @@ class NormalClimbAct:
         )
         return remain
 
+    def _ensure_pass_switch_soul_records_entry(self, soul_action_type: str) -> None:
+        """换御魂前若停在答题页导致没有式神录入口，先用挂饼跳过答题页。"""
+        conf = self.conf.switch_soul_config
+        enabled = (
+            getattr(conf, f'enable_switch_{soul_action_type}')
+            or getattr(conf, f'enable_switch_{soul_action_type}_by_name')
+        )
+        if not enabled or self.switched_soul[soul_action_type]:
+            return
+        self.screenshot()
+        if self.appear(self.I_TO_RECORDS):
+            return
+
+        logger.info(
+            'Pass records entry missing before switch soul; '
+            'click auto feed to skip quiz page'
+        )
+        timer = Timer(self.PASS_SWITCH_SOUL_RECORDS_TIMEOUT).start()
+        clicked_auto_feed = False
+        while not timer.reached():
+            self.screenshot()
+            if self.appear(self.I_TO_RECORDS):
+                if clicked_auto_feed:
+                    self._stop_pass_auto_feed_until_button()
+                logger.info('Pass records entry appeared; continue switch soul')
+                return
+            if self.appear_then_click(self.I_UI_CONFIRM_SAMLL, interval=1) or \
+                    self.appear_then_click(self.I_UI_CONFIRM, interval=1):
+                continue
+            if self.appear_then_click(self.I_PASS_AUTO_FEED, interval=1):
+                clicked_auto_feed = True
+                self.device.click_record_clear()
+                logger.info('Clicked pass auto feed on quiz page')
+        self.screenshot()
+        if self.appear(self.I_TO_RECORDS):
+            if clicked_auto_feed:
+                self._stop_pass_auto_feed_until_button()
+            logger.info('Pass records entry appeared; continue switch soul')
+            return
+        raise GameStuckError(
+            'Pass records entry did not appear after skipping quiz page within '
+            f'{self.PASS_SWITCH_SOUL_RECORDS_TIMEOUT}s'
+        )
+
     def _enter_climb_battle(self, action_type: str) -> bool:
+        if action_type == 'pass' and self.conf.general_config.pass_auto_feed:
+            self.screenshot()
+            if self.appear(self.I_TO_RECORDS):
+                logger.info(
+                    'Pass normal page detected; use original fire button battle entry'
+                )
+            else:
+                entered = self._enter_pass_auto_feed_battle()
+                if entered:
+                    return True
+                if entered is None:
+                    logger.warning(
+                        'Pass auto feed button not found; fallback to fire button flow'
+                    )
+                else:
+                    logger.info(
+                        'Pass auto feed skipped non-battle page; '
+                        'fallback to original fire button flow'
+                    )
+        return self._enter_climb_battle_by_fire(action_type)
+
+    def _enter_pass_auto_feed_battle(self) -> bool | None:
+        """点击挂饼跳过非战斗页；按钮不存在返回 None，恢复门票页返回 False。"""
+        find_timer = Timer(self.PASS_AUTO_FEED_FIND_TIMEOUT).start()
+        while not find_timer.reached():
+            self.screenshot()
+            if self.is_in_battle(False):
+                return True
+            if self.appear(self.I_TO_RECORDS):
+                return False
+            if self.appear_then_click(self.I_PASS_AUTO_FEED, interval=1):
+                self.device.click_record_clear()
+                logger.info('Clicked pass auto feed; waiting for battle or normal page')
+                break
+        else:
+            return None
+
+        skip_timer = Timer(self.PASS_AUTO_FEED_SKIP_TIMEOUT).start()
+        while not skip_timer.reached():
+            self.screenshot()
+            if self.appear(self.I_TO_RECORDS):
+                logger.info('Pass normal page restored after auto feed')
+                self._stop_pass_auto_feed_until_button()
+                return False
+            if self.is_in_battle(False):
+                raise GameStuckError(
+                    'Pass auto feed entered battle before pass records entry appeared'
+                )
+            if self.appear_then_click(self.I_UI_CONFIRM_SAMLL, interval=1) or \
+                    self.appear_then_click(self.I_UI_CONFIRM, interval=1):
+                continue
+            if self.appear_then_click(self.I_PASS_AUTO_FEED, interval=1):
+                logger.info('Pass auto feed button still visible; retry click')
+        raise GameStuckError(
+            'Pass normal page did not reappear after auto feed within '
+            f'{self.PASS_AUTO_FEED_SKIP_TIMEOUT}s'
+        )
+
+    def _stop_pass_auto_feed_until_button(self) -> None:
+        """随机点击安全区域，直到挂饼自动模式结束、挂饼按钮重新出现。"""
+        logger.info('Stop pass auto feed by random click until button appears')
+        timer = Timer(self.PASS_AUTO_FEED_STOP_TIMEOUT).start()
+        while not timer.reached():
+            self.screenshot()
+            if self.appear(self.I_PASS_AUTO_FEED):
+                logger.info('Pass auto feed stopped; auto feed button appeared')
+                return
+            self.click(self._battle_settlement_click(), interval=1)
+        self.screenshot()
+        if self.appear(self.I_PASS_AUTO_FEED):
+            logger.info('Pass auto feed stopped; auto feed button appeared')
+            return
+        raise GameStuckError(
+            'Pass auto feed button did not reappear within '
+            f'{self.PASS_AUTO_FEED_STOP_TIMEOUT}s after random click'
+        )
+
+    def _enter_climb_battle_by_fire(self, action_type: str) -> bool:
         click_times = 0
         miss_times = 0
         max_times = random.randint(3, 5)
@@ -536,6 +669,11 @@ class NormalClimbAct:
             self.screenshot()
             if self.is_in_battle(False):
                 return True
+            if action_type == 'pass' and self.conf.general_config.pass_auto_feed \
+                    and not self.appear(self.I_TO_RECORDS):
+                entered = self._enter_pass_auto_feed_battle()
+                if entered:
+                    return True
             if click_times >= max_times:
                 logger.warning(f'{action_type} cannot enter battle, click reach max times')
                 raise ActivityResourceNotEnough

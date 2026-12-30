@@ -148,5 +148,15 @@
     "threshold": 0.8,
     "profile": "High",
     "description": "未选御魂"
+  },
+  {
+    "itemName": "pass_auto_feed",
+    "imageName": "climb_pass_auto_feed.png",
+    "roiFront": "899,660,35,34",
+    "roiBack": "721,521,394,199",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "profile": "High",
+    "description": "门票爬塔挂饼按钮"
   }
 ]

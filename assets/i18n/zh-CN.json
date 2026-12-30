@@ -316,6 +316,8 @@
   "duel_random_sleep_help": "在下一局斗技匹配开始前，沿用式神活动随机休眠；休眠后会重新检查任务时间。",
   "use_penta_pass": "使用五倍卷",
   "use_penta_pass_help": "勾选在体力爬塔中使用五倍卷。",
+  "pass_auto_feed": "门票爬塔挂饼模式",
+  "pass_auto_feed_help": "当期爬塔非纯战斗时可开启此项，用于绕过答题/画画/舞台等场景(ps:确保小纸人拥有饱食度哦)",
   "climb_drink_break": "爬塔喝水时间",
   "climb_drink_break_help": "勾选启用爬塔喝水休息。",
   "climb_drink_interval": "爬塔喝水间隔（分钟）",

@@ -143,6 +143,11 @@ class GeneralConfig(ConfigBase):
         title='Use Penta Pass',
         description='use_penta_pass_help',
     )
+    pass_auto_feed: bool = Field(
+        default=False,
+        title='Pass Auto Feed',
+        description='pass_auto_feed_help',
+    )
     climb_drink_break: bool = Field(
         default=False,
         title='Climb Drink Break',
