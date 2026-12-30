@@ -159,33 +159,49 @@ class BezierTrajectory:
 
 def human_track(start, end, interval=10):
     """
-    生成 start → end 的拟人贝塞尔轨迹点，相邻两点间隔约 interval 像素。
-    轨迹阶数、波动幅度、速度分布随机，供模拟器滑动与桌面客户端滑动共用。
-
-    两种退化输入单独处理：起点终点 x 相同时贝塞尔以 x 做参数化会除零，
-    纯垂直移动退化为直线插值；距离不足以生成一个点时直接返回终点，
-    避免调用方拿到空轨迹再去取 [0]。
+    生成 start → end 的拟人二次贝塞尔轨迹点，相邻两点间隔约 interval 像素。
+    使用 t ∈ [0, 1] Smoothstep 参数化 + 按距离比例缩放的法向微弧 + 长距轻度过冲：
+    - 避免固定 20~40px 偏移导致短距离移动划出夸张大弧
+    - 避免起点终点 x 相同时除零或退化为纯直线
+    - 末点严格落在 end
     """
-    number_list = int(math.dist(start, end) / (1 * interval))
-    if number_list < 1:
-        return [tuple(end)]
-    if start[0] == end[0]:
-        dy = end[1] - start[1]
-        return [[int(start[0]), int(start[1] + dy * i / number_list)]
-                for i in range(1, number_list + 1)]
-    le = random.randint(2, 4)
-    deviation = random.randint(20, 40)
-    obbs_type = random.random()
-    # 0.8 概率先快中间慢后面快，0.1 先快后慢，0.1 先慢后快
-    if 0 < obbs_type <= 0.8:
-        b_type = 3
-    elif obbs_type < 0.9:
-        b_type = 2
-    else:
-        b_type = 1
-    return BezierTrajectory.trackArray(start=list(start), end=list(end), numberList=number_list,
-                                       le=le, deviation=deviation, bias=0.5, type=b_type,
-                                       cbb=0, yhh=20)
+    x1, y1 = float(start[0]), float(start[1])
+    x2, y2 = float(end[0]), float(end[1])
+    dx = x2 - x1
+    dy = y2 - y1
+    dist = math.hypot(dx, dy)
+    if dist < 1.0:
+        return [[int(round(x2)), int(round(y2))]]
+
+    steps = max(2, min(80, int(dist / max(1.0, float(interval)))))
+    sign = 1.0 if random.random() < 0.5 else -1.0
+    arc_ratio = sign * random.uniform(0.04, 0.14)
+    offset = max(-60.0, min(60.0, dist * arc_ratio))
+    nx = -dy / dist
+    ny = dx / dist
+    ctrl_x = (x1 + x2) * 0.5 + nx * offset
+    ctrl_y = (y1 + y2) * 0.5 + ny * offset
+
+    overshoot_px = 0.0
+    if dist > 260.0 and random.random() < 0.2:
+        overshoot_px = random.uniform(4.0, 10.0)
+
+    points = []
+    for i in range(1, steps + 1):
+        u = i / steps
+        t = u * u * (3.0 - 2.0 * u)  # Smoothstep: 慢-快-慢
+        omt = 1.0 - t
+        bx = omt * omt * x1 + 2.0 * omt * t * ctrl_x + t * t * x2
+        by = omt * omt * y1 + 2.0 * omt * t * ctrl_y + t * t * y2
+        if overshoot_px > 0.0:
+            bump = math.sin(math.pi * u) * u * u * overshoot_px
+            bx += (dx / dist) * bump
+            by += (dy / dist) * bump
+        if i == steps:
+            points.append([int(round(x2)), int(round(y2))])
+        else:
+            points.append([int(round(bx)), int(round(by))])
+    return points
 
 # print(BezierTrajectory.trackArray(start=[0, 0], end=[100, 100], numberList=50, le=2,
 #                     deviation=0, bias=0.5, type=0, cbb=0, yhh=10))
