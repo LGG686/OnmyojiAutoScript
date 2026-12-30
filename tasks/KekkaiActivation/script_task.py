@@ -288,15 +288,9 @@ class ScriptTask(KU, KekkaiActivationAssets):
                     return None
                 logger.warning("未找到符合条件的结果, 准备往上滑动")
                 duration = 2
-                safe_pos_x = random.randint(200, 400)
-                safe_pos_y = random.randint(580, 600)
-                p1 = (safe_pos_x, safe_pos_y)
-                p2 = (safe_pos_x, safe_pos_y - 410)
-                logger.info('Swipe %s -> %s, %sS ' % (point2str(*p1), point2str(*p2), duration))
-                if self._is_oasaos():
-                    self.device.swipe_oasaos(p1, p2, duration=duration)
-                else:
-                    self.device.swipe_adb(p1, p2, duration=duration)
+                p1 = (random.randint(200, 400), random.randint(580, 600))
+                p2 = (random.randint(200, 400), random.randint(170, 190))
+                self.device.swipe(p1, p2, duration=duration, control_name='ACTIVATION_SWIPE')
                 time.sleep(1)
                 continue
 

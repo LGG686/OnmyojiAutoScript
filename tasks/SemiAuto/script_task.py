@@ -24,6 +24,9 @@ instance across tasks is harmless (timers are keyed by object name and the tool 
 in its own process). Every screen's challenge button looks different, so all of them
 are listed; each keeps its original `roi_back` so it only matches where it belongs.
 """
+import random
+import time
+
 import tasks.GameUi.page as pages
 from module.logger import logger
 from tasks.Component.GeneralBattle.general_battle import GeneralBattle
@@ -38,6 +41,12 @@ from tasks.GoryouRealm.assets import GoryouRealmAssets
 from tasks.LBS.assets import LBSAssets
 from tasks.Orochi.assets import OrochiAssets
 from tasks.RealmRaid.assets import RealmRaidAssets
+
+
+# 随机节拍：每个按钮独立冷却，命中后短暂反应延迟，循环轮询带轻微休眠。
+SEMI_AUTO_CLICK_COOLDOWN = (1.2, 1.9)
+SEMI_AUTO_REACTION_DELAY = (0.03, 0.10)
+SEMI_AUTO_LOOP_SLEEP = (0.08, 0.20)
 
 
 class SemiAuto(GeneralBattle, GameUi):
@@ -74,6 +83,8 @@ class SemiAuto(GeneralBattle, GameUi):
         # click_record_check, and the "same button clicked ten times" guard
         # (GameTooManyClickError) is exactly what stops a dead-end click loop.
         self.device.stuck_record_check = lambda *args, **kwargs: False
+        # 每个规则名的下次可点击时间（monotonic 秒）。
+        self._rule_next_click = {}
 
     def _battle_page(self):
         """只认准备页与战斗中页；结算/奖励交给通用战斗内部处理，普通弹窗不算战斗。"""
@@ -82,10 +93,20 @@ class SemiAuto(GeneralBattle, GameUi):
 
     def _click_rule_once(self) -> bool:
         """按规则表点一次；命中返回 True。"""
+        now = time.monotonic()
         for rule in self._rules():
-            if self.appear_then_click(rule, interval=1.5):
-                logger.info(f'Semi auto: click {rule.name}')
-                return True
+            if now < self._rule_next_click.get(rule.name, 0.0):
+                continue
+            if not self.appear(rule):
+                continue
+            time.sleep(random.uniform(*SEMI_AUTO_REACTION_DELAY))
+            x, y = rule.coord()
+            self.device.click(x, y, control_name=rule.name)
+            self._rule_next_click[rule.name] = (
+                time.monotonic() + random.uniform(*SEMI_AUTO_CLICK_COOLDOWN)
+            )
+            logger.info(f'Semi auto: click {rule.name}')
+            return True
         return False
 
     def run(self) -> None:
@@ -98,3 +119,4 @@ class SemiAuto(GeneralBattle, GameUi):
                 self.run_general_battle()
                 continue
             self._click_rule_once()
+            time.sleep(random.uniform(*SEMI_AUTO_LOOP_SLEEP))

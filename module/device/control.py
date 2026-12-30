@@ -162,15 +162,15 @@ class Control(Minitouch, Adb, Scrcpy, Window):
         self._invalidate_image_batch_cache()
         start = time.perf_counter()
         if method == 'minitouch':
-            self.swipe_minitouch(p1, p2)
+            self.swipe_minitouch(p1, p2, duration=duration)
         elif method == 'window_message':
-            self.swipe_window_message(p1, p2)
+            self.swipe_window_message(p1, p2, duration=duration)
         elif method == 'uiautomator2':
             self.swipe_uiautomator2(p1, p2, duration=duration)
         elif method == 'oasaos':
             self.swipe_oasaos(p1, p2, duration=duration)
         elif method == 'scrcpy':
-            self.swipe_scrcpy(p1, p2)
+            self.swipe_scrcpy(p1, p2, duration=duration)
         # elif method == 'MaaTouch':
         #     self.swipe_maatouch(p1, p2)
         else:
@@ -213,7 +213,8 @@ class Control(Minitouch, Adb, Scrcpy, Window):
         hold_duration 和 swipe_duration 的单位为秒；retry 使用较慢的默认时序，
         不会自动重放手势。minitouch、uiautomator2、scrcpy、window_message（含
         桌面客户端）支持完整触摸/鼠标事件与起点停顿，其余通道沿用 ADB swipe 兜底。
-        curve='hook' 使用越过目标上方再圆弧回钩的轻微随机路径。
+        curve='hook' 使用越过目标上方再圆弧回钩的轻微随机路径；
+        curve='human' 使用每次独立随机的多控制点拟人滑动。
         """
         return _press_and_drag(
             self, p1, p2, hold_duration=hold_duration, point_random=point_random,

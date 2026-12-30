@@ -15,6 +15,7 @@ from module.base.decorator import Config, cached_property, del_cached_property
 from module.base.timer import Timer
 from module.base.utils import random_rectangle_point
 from module.device.connection import Connection
+from module.device.human_swipe import generate_human_swipe_steps
 from module.device.method.utils import RETRY_TRIES, retry_sleep, handle_adb_error
 from module.exception import RequestHumanTakeover, ScriptError
 from module.logger import logger
@@ -592,19 +593,18 @@ class Minitouch(Connection):
         self.minitouch_send()
 
     @retry
-    def swipe_minitouch(self, p1, p2):
-        points = insert_swipe(p0=p1, p3=p2)
+    def swipe_minitouch(self, p1, p2, duration=0.3):
+        steps = generate_human_swipe_steps(p1, p2, duration)
         builder = self.minitouch_builder
-
-        builder.down(*points[0]).commit()
-        self.minitouch_send()
-
-        for point in points[1:]:
-            builder.move(*point).commit().wait(10)
-        self.minitouch_send()
-
-        builder.up().commit()
-        self.minitouch_send()
+        builder.clear()
+        try:
+            builder.down(*p1).commit()
+            for point, wait in steps:
+                builder.move(*point).commit().wait(max(1, round(wait * 1000)))
+            builder.up().commit()
+            self.minitouch_send()
+        finally:
+            builder.clear()
 
     @retry
     def drag_minitouch(self, p1, p2, point_random=(-10, -10, 10, 10)):

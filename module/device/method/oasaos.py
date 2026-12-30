@@ -14,6 +14,7 @@ import array
 import json
 import mmap
 import os
+import random
 import re
 import shlex
 import socket
@@ -24,15 +25,16 @@ from contextlib import contextmanager
 import numpy as np
 
 from module.base.decorator import cached_property, del_cached_property
+from module.device.human_swipe import generate_human_swipe_steps
 from module.exception import GameNotRunningError, RequestHumanTakeover, ScriptError
 from module.logger import logger
 
 OASAOS_DEFAULT_ADDR = '127.0.0.1:22301'
 OASAOS_SERIAL = 'oasaos'
 
-# 桥的内建 click 是固定 50ms 的手势并同步等回调；用原地 swipe 表达同一次点击，
-# 10ms 实测被游戏正常接受（庭院点开头像弹设置面板），单次耗时从约 60ms 降到 20~33ms。
-OASAOS_CLICK_DURATION_MS = 10
+# 桥的内建 click 是固定 50ms 的手势并同步等回调；用原地 swipe 表达同一次点击。
+# 按压时长采用三角分布 (min, mode, max) 毫秒，避免固定时长的机械节拍。
+OASAOS_CLICK_DURATION_TRIANGULAR_MS = (30.0, 55.0, 90.0)
 
 # 共享内存帧通道：抽象 Unix socket，App 侧监听，握手时用 SCM_RIGHTS 交出只读映射 FD。
 OASAOS_FRAME_SOCKET = 'com.oas.ghio.frames.v1'
@@ -358,24 +360,51 @@ class Oasaos:
         return np.ascontiguousarray(image)
 
     def click_oasaos(self, x, y) -> None:
-        # 桥的内建 click 固定 50ms 手势；原地 swipe 表达同一次点击，10ms 已被游戏接受。
+        # 原地 swipe 模拟点击；三角分布按压时长更接近人手点按，且保持在百毫秒内。
+        duration = int(round(random.triangular(*OASAOS_CLICK_DURATION_TRIANGULAR_MS)))
         self._oasaos_call_ok({
             'method': 'swipe',
             'x1': int(x), 'y1': int(y), 'x2': int(x), 'y2': int(y),
-            'duration': OASAOS_CLICK_DURATION_MS,
+            'duration': max(1, duration),
         })
 
     def long_click_oasaos(self, x, y, duration) -> None:
-        # 桥没有独立长按端点，等效为原地点击式 swipe；duration 由秒转毫秒
+        # 桥没有独立长按端点，等效为原地点击式 swipe；duration 由秒转毫秒。
+        # 只向上抖动，避免原本刚好达到长按阈值时被缩短。
+        duration = max(0.001, float(duration)) * random.uniform(1.0, 1.06)
         self._oasaos_call_ok({
             'method': 'swipe',
             'x1': int(x), 'y1': int(y), 'x2': int(x), 'y2': int(y),
-            'duration': int(duration * 1000),
+            'duration': max(1, int(round(duration * 1000))),
         })
 
+    def oasaos_supports_swipe_path(self) -> bool:
+        """桥是否支持逐点轨迹（swipe_path）；结果按设备实例缓存一次。"""
+        supported = self.__dict__.get('_oasaos_swipe_path_supported')
+        if supported is None:
+            supported = bool(self.oasaos_capabilities().get('swipePath'))
+            self.__dict__['_oasaos_swipe_path_supported'] = supported
+            if not supported:
+                logger.warning('Oasaos bridge has no swipePath capability, fallback to endpoint swipe')
+        return supported
+
     def swipe_oasaos(self, p1, p2, duration=0.1, hold_duration=None) -> None:
-        # press_and_drag 需要起点停顿，但桥只暴露一次 swipe；把停顿折进总时长
-        total = float(duration) + (float(hold_duration) if hold_duration else 0.0)
+        # 总滑动时长小幅波动，覆盖直接传固定 duration 的调用；下限避免过短。
+        duration = max(0.03, float(duration) * random.uniform(0.95, 1.05))
+        # press_and_drag 需要起点停顿，但旧桥只暴露一次 swipe；把停顿折进总时长
+        total = duration + (float(hold_duration) if hold_duration else 0.0)
+        if (tuple(int(v) for v in p1) != tuple(int(v) for v in p2)
+                and self.oasaos_supports_swipe_path()):
+            steps = generate_human_swipe_steps(p1, p2, duration)
+            points = [[int(x), int(y), max(1, int(round(wait * 1000)))]
+                      for (x, y), wait in steps]
+            self._oasaos_call_ok({
+                'method': 'swipe_path',
+                'x1': int(p1[0]), 'y1': int(p1[1]),
+                'hold': int(round(float(hold_duration or 0.0) * 1000)),
+                'points': points,
+            })
+            return
         self._oasaos_call_ok({
             'method': 'swipe',
             'x1': int(p1[0]), 'y1': int(p1[1]),

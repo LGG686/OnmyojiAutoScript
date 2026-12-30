@@ -12,6 +12,7 @@ from lxml import etree
 
 from module.base.utils import point2str, random_rectangle_point, random_line_segments
 from module.device.connection import Connection
+from module.device.human_swipe import generate_human_swipe_steps
 from module.device.method.utils import (RETRY_TRIES, retry_sleep, handle_adb_error,
                                         ImageTruncated, PackageNotInstalled, possible_reasons)
 from module.exception import RequestHumanTakeover
@@ -140,7 +141,23 @@ class Uiautomator2(Connection):
 
     @retry
     def swipe_uiautomator2(self, p1, p2, duration=0.1):
-        self.u2.swipe(*p1, *p2, duration=duration)
+        steps = generate_human_swipe_steps(p1, p2, duration)
+        completed = False
+        last = p1
+        try:
+            self.u2.touch.down(*p1)
+            for point, wait in steps:
+                last = point
+                self.u2.touch.move(*point)
+                self.sleep(wait)
+            self.u2.touch.up(*p2)
+            completed = True
+        finally:
+            if not completed:
+                try:
+                    self.u2.touch.up(*last)
+                except Exception:
+                    pass
 
     @retry
     def _drag_along(self, path):

@@ -6,6 +6,7 @@ from adbutils.errors import AdbError
 
 import module.device.method.scrcpy.const as const
 from module.base.utils import random_rectangle_point
+from module.device.human_swipe import generate_human_swipe_steps
 from module.device.method.minitouch import insert_swipe
 from module.device.method.scrcpy.core import ScrcpyCore, ScrcpyError
 from module.device.method.uiautomator_2 import Uiautomator2
@@ -111,22 +112,28 @@ class Scrcpy(ScrcpyCore, Uiautomator2):
             self.sleep(0.05)
 
     @retry
-    def swipe_scrcpy(self, p1, p2):
+    def swipe_scrcpy(self, p1, p2, duration=0.3):
         self.scrcpy_ensure_running()
+        steps = generate_human_swipe_steps(p1, p2, duration)
 
         with self._scrcpy_control_socket_lock:
-            # Unlike minitouch, scrcpy swipes needs to be continuous
-            # So 5 times smother
-            points = insert_swipe(p0=p1, p3=p2, speed=4, min_distance=2)
             self._scrcpy_control.touch(*p1, const.ACTION_DOWN)
-
-            for point in points[1:-1]:
-                self._scrcpy_control.touch(*point, const.ACTION_MOVE)
-                self.sleep(0.002)
-
-            self._scrcpy_control.touch(*p2, const.ACTION_MOVE)
-            self._scrcpy_control.touch(*p2, const.ACTION_UP)
-            self.sleep(0.05)
+            last = p1
+            released = False
+            try:
+                for point, wait in steps:
+                    last = point
+                    self._scrcpy_control.touch(*point, const.ACTION_MOVE)
+                    self.sleep(wait)
+                self._scrcpy_control.touch(*last, const.ACTION_UP)
+                released = True
+                self.sleep(0.05)
+            finally:
+                if not released:
+                    try:
+                        self._scrcpy_control.touch(*last, const.ACTION_UP)
+                    except Exception:
+                        pass
 
     @retry
     def drag_scrcpy(self, p1, p2, point_random=(-10, -10, 10, 10)):

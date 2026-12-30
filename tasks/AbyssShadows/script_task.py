@@ -835,10 +835,7 @@ class ScriptTask(GeneralBattle, GameUi, SwitchSoul, QuickLoadout, AbyssShadowsAs
         import random
         dx, dy = random.randint(-radius, radius), random.randint(-radius, radius)
         p2 = (p1[0] + dx, p1[1] + dy)
-        if self._is_oasaos():
-            self.device.swipe_oasaos(p1, p2, duration=0.5)
-        else:
-            self.device.swipe_adb(p1, p2, duration=0.5)
+        self.device.swipe(p1, p2, duration=0.5, control_name='ABYSS_MOVE')
         logger.info(f"Swipe {p1} to {p2}")
 
     def get_next_dt(self, now: datetime, success: bool = False) -> datetime:

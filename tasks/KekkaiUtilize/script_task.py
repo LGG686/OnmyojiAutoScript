@@ -1142,17 +1142,11 @@ class ScriptTask(GameUi, ReplaceShikigami, KekkaiUtilizeAssets):
         return False
 
     def perform_swipe_action(self):
-        """统一滑动操作"""
+        """统一滑动操作：起终点在安全区域内独立随机，轨迹由设备层按拟人路径生成。"""
         duration = 2
-        safe_pos_x = random.randint(340, 600)
-        safe_pos_y = random.randint(500, 565)
-        p1 = (safe_pos_x, safe_pos_y)
-        p2 = (safe_pos_x, safe_pos_y - 416)
-        logger.info('Swipe %s -> %s, %sS ' % (point2str(*p1), point2str(*p2), duration))
-        if self._is_oasaos():
-            self.device.swipe_oasaos(p1, p2, duration=duration)
-        else:
-            self.device.swipe_adb(p1, p2, duration=duration)
+        p1 = (random.randint(340, 600), random.randint(500, 565))
+        p2 = (random.randint(340, 600), random.randint(84, 149))
+        self.device.swipe(p1, p2, duration=duration, control_name='UTILIZE_SWIPE')
 
         # self.swipe(self.S_U_UP, duration=1, wait_up_time=1)
         self.device.click_record_clear()

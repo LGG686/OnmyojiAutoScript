@@ -11,6 +11,7 @@ from module.base.utils import (
     point2str,
     random_rectangle_point,
 )
+from module.device.human_swipe import generate_human_swipe_steps
 from module.logger import logger
 
 
@@ -126,6 +127,9 @@ def _motion_steps(p1, p2, swipe_duration, curve=False):
     p1, p2 = np.asarray(p1, dtype=float), np.asarray(p2, dtype=float)
     if curve == 'hook':
         return _hook_motion_steps(p1, p2, swipe_duration)
+    if curve in ('human', 'natural'):
+        return [(point, wait) for point, wait in
+                generate_human_swipe_steps(p1, p2, swipe_duration)]
     if curve:
         return _rounded_motion_steps(p1, p2, swipe_duration)
     delta = p2 - p1

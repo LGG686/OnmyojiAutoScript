@@ -23,6 +23,7 @@ from win32con import SRCCOPY
 
 
 from module.base.cBezier import human_track
+from module.device.human_swipe import generate_human_swipe_steps
 from module.exception import RequestHumanTakeover, ScriptError
 from module.base.decorator import Config
 from module.base.timer import timer
@@ -336,18 +337,17 @@ class Window(Handle):
             SendMessage(self.control_handle_list[0], WM_LBUTTONUP, 0, clickPos)  # 模拟鼠标弹起
 
     # @timer
-    def swipe_window_message(self, startPos: list, endPos: list) -> None:
+    def swipe_window_message(self, startPos: list, endPos: list, duration: float = 0.3) -> None:
         """
         后台滑动
         :param startPos:
         :param endPos:
+        :param duration: 滑动总时长，秒
         :return:
         """
         if getattr(self, 'is_desktop_window', False):
-            return self.swipe_desktop_window_message(startPos, endPos)
-        # 生成的坐标点列表
-        interval: int = 10  # 每次移动的间隔时间
-        trace: list = human_track(startPos, endPos, interval=interval)
+            return self.swipe_desktop_window_message(startPos, endPos, duration=duration)
+        steps = generate_human_swipe_steps(startPos, endPos, duration)
 
         # 使用生成的点列表进行拖拽
         handleNum = None
@@ -363,51 +363,40 @@ class Window(Handle):
         # SendMessage(self.control_handle_list[0], WM_MOUSEACTIVATE, WM_LBUTTONDOWN, tmpPos)
         # PostMessage(handleNum, WM_ACTIVATE, WA_ACTIVE, 0)
 
-        # 先移动到第一个点
-        tmpPos = MAKELONG(trace[0][0], trace[0][1])
+        # 先移动到起点
+        tmpPos = MAKELONG(startPos[0], startPos[1])
         SendMessage(handleNum, WM_NCHITTEST, 0, tmpPos)
         SendMessage(handleNum, WM_SETCURSOR, handleNum, MAKELONG(HTCLIENT, WM_LBUTTONDOWN))
         PostMessage(handleNum, WM_LBUTTONDOWN, 0, tmpPos)
 
-        # 一点一点移动鼠标
-        manual_control: int = 3  # 手动控制最后几个点的数量
-        total_len: int = len(trace)
-        for index, pos in enumerate(trace):
+        # 一点一点移动鼠标，节点自带随机时间片
+        for pos, wait in steps:
             lparam = MAKELONG(pos[0], pos[1])
             PostMessage(handleNum, WM_MOUSEMOVE, MK_LBUTTON, lparam)
-            if manual_control >= total_len - index:
-                time.sleep(0.08)
-            else:
-                time.sleep((interval + random.randint(-2, 2)) / 1000.0)
+            time.sleep(wait)
 
         # 最后释放鼠标
         time.sleep(0.05)
-        end_lparam = MAKELONG(trace[-1][0], trace[-1][1])
+        end_lparam = MAKELONG(endPos[0], endPos[1])
         PostMessage(handleNum, WM_LBUTTONUP, 0, end_lparam)
 
-    def swipe_desktop_window_message(self, startPos: list, endPos: list) -> None:
+    def swipe_desktop_window_message(self, startPos: list, endPos: list, duration: float = 0.3) -> None:
         """桌面客户端后台滑动：与模拟器同一套拟人轨迹，坐标换算到消息空间后逐点投递。"""
         self.desktop_window_restore_if_minimized()
         hwnd = self.root_handle_num
-        interval: int = 10
-        trace = human_track(startPos, endPos, interval=interval)
+        steps = generate_human_swipe_steps(startPos, endPos, duration)
         # 先移到起点再按下：客户端靠 hover 状态识别拖拽
         self.move_desktop_window_message(startPos[0], startPos[1])
         start_lparam = MAKELONG(*self.desktop_message_coord(startPos[0], startPos[1]))
         PostMessage(hwnd, WM_LBUTTONDOWN, MK_LBUTTON, start_lparam)
-        # 最后几个点放慢，避免被判定为瞬移
-        manual_control: int = 3
-        total_len: int = len(trace)
-        for index, pos in enumerate(trace):
+        for pos, wait in steps:
             lparam = MAKELONG(*self.desktop_message_coord(pos[0], pos[1]))
             PostMessage(hwnd, WM_MOUSEMOVE, MK_LBUTTON, lparam)
-            if manual_control >= total_len - index:
-                time.sleep(0.08)
-            else:
-                time.sleep((interval + random.randint(-2, 2)) / 1000.0)
+            time.sleep(wait)
         time.sleep(0.05)
         end_lparam = MAKELONG(*self.desktop_message_coord(endPos[0], endPos[1]))
         PostMessage(hwnd, WM_LBUTTONUP, 0, end_lparam)
+        self._desktop_cursor = (int(endPos[0]), int(endPos[1]))
         SendMessage(hwnd, WM_CAPTURECHANGED, 0, 0)
         self._desktop_cursor = (int(endPos[0]), int(endPos[1]))
 
