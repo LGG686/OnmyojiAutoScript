@@ -63,14 +63,14 @@ class ScriptTask(GameUi, GeneralBattle, GeneralRoom, GeneralInvite, SwitchSoul, 
                     logger.warning('Wait for too long and start the challenge')
                     self.click_fire()
                     count += 1
-                    self.run_general_battle()
+                    self.run_general_battle(config=self.config.gold_youkai.general_battle)
                     break
                 if not self.appear(self.I_ADD_5_1):
                     # 有人进来了，可以进行挑战
                     logger.info('There is someone in the room and start the challenge')
                     self.click_fire()
                     count += 1
-                    self.run_general_battle()
+                    self.run_general_battle(config=self.config.gold_youkai.general_battle)
                     break
         # 退出 (要么是在组队界面要么是在庭院)
         self.gold_exit(con)
