@@ -2,7 +2,7 @@
   {
     "itemName": "shi",
     "imageName": "as_shi.png",
-    "roiFront": "1188,381,39,28",
+    "roiFront": "1190,464,33,22",
     "roiBack": "1165,128,83,393",
     "method": "Template matching",
     "threshold": 0.7,
@@ -38,8 +38,8 @@
   {
     "itemName": "to_battle_main",
     "imageName": "as_to_battle_main.png",
-    "roiFront": "294,289,35,65",
-    "roiBack": "172,122,238,269",
+    "roiFront": "120,321,35,65",
+    "roiBack": "79,231,238,269",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "进入主要的战斗界面"
