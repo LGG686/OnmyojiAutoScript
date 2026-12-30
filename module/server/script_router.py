@@ -108,7 +108,7 @@ async def task_group_copy(task_name: str, group_name: str, dest_config_name: str
 async def script_start(script_name: str):
     if script_name not in mm.script_process:
         mm.script_process[script_name] = ScriptProcess(script_name)
-    mm.script_process[script_name].start()
+    await mm.script_process[script_name].start()
     return
 
 @script_app.get('/{script_name}/stop')
@@ -116,7 +116,7 @@ async def script_stop(script_name: str):
     if script_name not in mm.script_process:
         logger.warning(f'[{script_name}] script process does not exist')
         return
-    mm.script_process[script_name].stop()
+    await mm.script_process[script_name].stop()
     return
 
 @script_app.get('/{script_name}/{task}/args')
@@ -169,16 +169,16 @@ async def script_task(script_name: str, task: str, group: str, argument: str, ty
 
 @script_app.put('/{script_name}/{task}/sync_next_run')
 async def sync_next_run(script_name: str, task: str, target_dt: str):
-    if script_name not in mm.script_process:
-        return False
     config = mm.config_cache(script_name)
     target = datetime.strptime(target_dt, '%Y-%m-%d %H:%M:%S') if target_dt else None
-    config.task_delay(task=task, success=True, target=target)
-    script_process = mm.script_process[script_name]
-    config.get_next()
-    await script_process.broadcast_state(
-        {"schedule": build_schedule_payload(config, running=script_process.state != ScriptState.INACTIVE)}
-    )
+    # 显式指定 target_dt（如前端点「立即执行」）时不得被 server_update 改写到明天 09:05
+    config.task_delay(task=task, success=True, server_update=(target is None), target=target)
+    if script_name in mm.script_process:
+        script_process = mm.script_process[script_name]
+        config.get_next()
+        await script_process.broadcast_state(
+            {"schedule": build_schedule_payload(config, running=script_process.state != ScriptState.INACTIVE)}
+        )
     return True
 
 
