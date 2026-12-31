@@ -25,6 +25,11 @@ _TASK_ENDED_RE = re.compile(r"^(?P<title>.+?)\s+task ended\b", re.IGNORECASE)
 _SCHEDULER_END_RE = re.compile(r"^Scheduler:\s*End task\s+`(?P<title>[^`]+)`")
 _BATTLE_TITLE = "GENERAL BATTLE START"
 _START_TITLE = "START"
+_BATTLE_RESULT_RE = re.compile(r"Battle result[:：]\s*(?P<result>Win|Lose)\b", re.IGNORECASE)
+_DRAFT_NEW_ROUND_RE = re.compile(r"DraftDuel new big round:\s*(?P<round>\d+)")
+_DRAFT_RESULT_RE = re.compile(r"DraftDuel statistic result:\s*(?P<result>win|loss)\b", re.IGNORECASE)
+_DRAFT_VICTORY_RE = re.compile(r"DraftDuel victory_count=(?P<fan>\d+),\s*finished_small_games=(?P<games>\d+)")
+_CHESS_RANK_RE = re.compile(r"Chess game ended:\s*第(?P<rank>\d+)名")
 _SIX_REALMS_TITLE = "SIXREALMS"
 _SIX_REALMS_TASK_NAMES = {
     "MOONSEA": "MoonSea",
@@ -44,6 +49,7 @@ MAX_EVENTS = 200
 class BattleState:
     start_time: datetime | None = None
     last_time: datetime | None = None
+    result: str | None = None
 
 
 @dataclass
@@ -53,6 +59,10 @@ class TaskRunState:
     last_time: datetime | None = None
     battle_count: int = 0
     battle_total_duration_seconds: float = 0.0
+    battle_win_count: int = 0
+    battle_loss_count: int = 0
+    draft_rounds: list[dict[str, Any]] = field(default_factory=list)
+    chess_ranks: list[int] = field(default_factory=list)
 
 
 @dataclass
@@ -290,11 +300,69 @@ class LogStatsParser:
         elif self._active_battle is not None:
             self._active_battle.last_time = ts
 
+        if self._active_task is not None:
+            self._consume_task_detail_line(line)
+
         task_ended_title = self._extract_task_ended_title(line)
         if task_ended_title is not None:
             self._handle_task_ended(task_ended_title)
 
         self._consume_event_line(line, ts)
+
+    def _consume_task_detail_line(self, line: str) -> None:
+        message = line.rsplit("|", 1)[-1].strip()
+        if self._active_battle is not None:
+            matched = _BATTLE_RESULT_RE.search(message)
+            if matched:
+                self._active_battle.result = matched.group("result").lower()
+
+        if self._active_task is None:
+            return
+        matched = _DRAFT_NEW_ROUND_RE.search(message)
+        if matched:
+            self._active_task.draft_rounds.append(
+                {
+                    "round": int(matched.group("round")),
+                    "games": 0,
+                    "wins": 0,
+                    "losses": 0,
+                    "fan_wins": None,
+                }
+            )
+            return
+        matched = _DRAFT_RESULT_RE.search(message)
+        if matched:
+            round_data = self._ensure_active_draft_round()
+            result = matched.group("result").lower()
+            round_data["games"] = int(round_data.get("games", 0)) + 1
+            if result == "win":
+                round_data["wins"] = int(round_data.get("wins", 0)) + 1
+            else:
+                round_data["losses"] = int(round_data.get("losses", 0)) + 1
+            return
+        matched = _DRAFT_VICTORY_RE.search(message)
+        if matched:
+            round_data = self._ensure_active_draft_round()
+            round_data["fan_wins"] = int(matched.group("fan"))
+            return
+        matched = _CHESS_RANK_RE.search(message)
+        if matched:
+            self._active_task.chess_ranks.append(int(matched.group("rank")))
+
+    def _ensure_active_draft_round(self) -> dict[str, Any]:
+        if self._active_task is None:
+            return {}
+        if not self._active_task.draft_rounds:
+            self._active_task.draft_rounds.append(
+                {
+                    "round": 1,
+                    "games": 0,
+                    "wins": 0,
+                    "losses": 0,
+                    "fan_wins": None,
+                }
+            )
+        return self._active_task.draft_rounds[-1]
 
     def _consume_event_line(self, line: str, ts: datetime) -> None:
         message = line.rsplit("|", 1)[-1].strip()
@@ -352,6 +420,10 @@ class LogStatsParser:
                 self._active_task.battle_total_duration_seconds + duration,
                 3,
             )
+            if self._active_battle.result == "win":
+                self._active_task.battle_win_count += 1
+            elif self._active_battle.result == "lose":
+                self._active_task.battle_loss_count += 1
 
         self._active_battle = None
         self._pending_battle_start = False
@@ -376,6 +448,10 @@ class LogStatsParser:
                 "total_duration_seconds": 0.0,
                 "battle_count": 0,
                 "battle_total_duration_seconds": 0.0,
+                "battle_win_count": 0,
+                "battle_loss_count": 0,
+                "draft_rounds": [],
+                "chess_ranks": [],
                 "runs": [],
             },
         )
@@ -386,6 +462,12 @@ class LogStatsParser:
             task_data["battle_total_duration_seconds"] + self._active_task.battle_total_duration_seconds,
             3,
         )
+        task_data["battle_win_count"] += self._active_task.battle_win_count
+        task_data["battle_loss_count"] += self._active_task.battle_loss_count
+        draft_rounds = [dict(round_data) for round_data in self._active_task.draft_rounds]
+        chess_ranks = list(self._active_task.chess_ranks)
+        task_data["draft_rounds"].extend(draft_rounds)
+        task_data["chess_ranks"].extend(chess_ranks)
         task_data["runs"].append(
             {
                 "start_time": start_time.strftime("%Y-%m-%d %H:%M:%S.%f")[:-3],
@@ -394,7 +476,11 @@ class LogStatsParser:
                 "battle": self._build_battle_payload(
                     self._active_task.battle_count,
                     self._active_task.battle_total_duration_seconds,
+                    self._active_task.battle_win_count,
+                    self._active_task.battle_loss_count,
                 ),
+                "draft_rounds": draft_rounds,
+                "chess_ranks": chess_ranks,
             }
         )
 
@@ -410,7 +496,11 @@ class LogStatsParser:
                 "battle": self._build_battle_payload(
                     int(task_data.get("battle_count", 0)),
                     float(task_data.get("battle_total_duration_seconds", 0.0)),
+                    int(task_data.get("battle_win_count", 0)),
+                    int(task_data.get("battle_loss_count", 0)),
                 ),
+                "draft_rounds": task_data.get("draft_rounds", []),
+                "chess_ranks": task_data.get("chess_ranks", []),
                 "runs": task_data.get("runs", []),
             }
         return cleaned_tasks
@@ -424,12 +514,19 @@ class LogStatsParser:
         return round(total_duration, 3)
 
     @staticmethod
-    def _build_battle_payload(count: int, total_duration_seconds: float) -> dict[str, Any] | None:
+    def _build_battle_payload(
+        count: int,
+        total_duration_seconds: float,
+        win_count: int = 0,
+        loss_count: int = 0,
+    ) -> dict[str, Any] | None:
         if count <= 0:
             return None
         return {
             "count": int(count),
             "avg_duration_seconds": round(total_duration_seconds / count, 3),
+            "wins": int(win_count),
+            "losses": int(loss_count),
         }
 
     @staticmethod

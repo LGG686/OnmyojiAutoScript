@@ -588,8 +588,15 @@ class Script:
         Main loop of scheduler.
         :return:
         """
+        log_retention_days = getattr(
+            self.config.script.optimization, 'log_retention_days', 14
+        )
         with _log_switch_lock:
-            logger.set_file_logger(self.config_name, do_cleanup=True)
+            logger.set_file_logger(
+                self.config_name,
+                do_cleanup=True,
+                keep_days=log_retention_days,
+            )
         start_day = date.today()
         logger.info(f'Start scheduler loop: {self.config_name}')
         self._cooperation = Cooperation(self.config_name)
@@ -619,8 +626,15 @@ class Script:
                 
         while 1:
             if date.today() > start_day:
+                log_retention_days = getattr(
+                    self.config.script.optimization, 'log_retention_days', 14
+                )
                 with _log_switch_lock:
-                    logger.set_file_logger(self.config_name, do_cleanup=True)
+                    logger.set_file_logger(
+                        self.config_name,
+                        do_cleanup=True,
+                        keep_days=log_retention_days,
+                    )
                 start_day = date.today()
 
             task = ""

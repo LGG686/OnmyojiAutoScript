@@ -17,11 +17,15 @@ from rich.rule import Rule
 from typing import Callable, List
 
 
-def cleanup_logs(log_dir: str = "./log", keep_days: int = 7):
+def cleanup_logs(log_dir: str = "./log", keep_days: int = 14):
     """删除 log_dir 下所有早于 keep_days 的文件夹和文件"""
     log_path = Path(log_dir)
     if not log_path.exists():
         return  # 目录都没有，直接退出
+    try:
+        keep_days = max(1, int(keep_days))
+    except (TypeError, ValueError):
+        keep_days = 14
     keep_days_ago_ts = (datetime.now() - timedelta(days=keep_days)).timestamp()
     for name in os.listdir(log_path):
         full_path = os.path.join(log_path, name)
@@ -260,12 +264,13 @@ class RichFileHandler(RichHandler):
 pyw_name = os.path.splitext(os.path.basename(sys.argv[0]))[0]
 
 
-def set_file_logger(name=pyw_name, *, do_cleanup=False):
+def set_file_logger(name=pyw_name, *, do_cleanup=False, keep_days: int = 14):
     """设置当前进程的脚本文件日志。
 
     Args:
         name: 脚本配置名, 会用于生成 `log/YYYY-MM-DD_<name>.txt`。
         do_cleanup: 是否在设置文件日志后清理过期日志和错误目录。
+        keep_days: 日志与错误目录保留天数，默认 14 天。
     """
     name = normalize_log_name(name)
     today = date.today()
@@ -312,8 +317,8 @@ def set_file_logger(name=pyw_name, *, do_cleanup=False):
 
     # ---------- 可选：清理旧文件 ----------
     if do_cleanup:
-        cleanup_logs()
-        logger.info("Log cleanup finished")
+        cleanup_logs(keep_days=keep_days)
+        logger.info(f"Log cleanup finished (keep_days={max(1, int(keep_days or 14))})")
 
 
 # ======================================================================================================================

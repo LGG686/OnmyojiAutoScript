@@ -240,6 +240,8 @@
   "notify_config_help": "Input is in YAML format, there is a space after the colon \":\", for details please refer to the documentation [Message Push]",
   "screenshot_interval_help": "The minimum interval between two screenshots, limited to 0.1 ~ 0.3, can reduce CPU usage for high-configuration computers",
   "combat_screenshot_interval_help": "The minimum interval between two screenshots, limited to 0.1 ~ 1.0, can reduce CPU usage during battles",
+  "log_retention_days": "Log retention days",
+  "log_retention_days_help": "Automatically remove logs and error screenshot folders older than this many days. Defaults to 14, minimum 1",
   "task_hoarding_duration_help": "Can reduce the frequency of game operations during farming periods. After a task is triggered, wait X minutes, then execute the accumulated tasks all at once",
   "when_task_queue_empty_help": "Close the game when there are no tasks, which can reduce CPU usage during farming periods",
   "schedule_rule_help": "The scheduling objects referred to here are those in Pending; tasks in Waiting are not included. \nFilter-based scheduling: The default option. The execution order of tasks will be scheduled according to the order determined during development, which is generally the optimal solution. \nFirst-In, First-Out (FIFO)-based scheduling: Tasks will be sorted by their next execution time, and those at the front will be executed first. \nPriority-based scheduling: High-priority tasks are executed before low-priority tasks. Tasks with the same priority are executed in a first-come, first-served order",

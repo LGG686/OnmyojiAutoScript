@@ -1189,6 +1189,8 @@
   "screenshot_interval_help": "执行两次截图之间的最小间隔，限制在 0.1 ~ 0.3，对于高配置电脑能降低 CPU 占用",
   "combat_screenshot_interval": "战斗中放慢截图速度至 X 秒一张",
   "combat_screenshot_interval_help": "执行两次截图之间的最小间隔，限制在 0.1 ~ 1.0，能降低战斗时的 CPU 占用",
+  "log_retention_days": "日志保留天数",
+  "log_retention_days_help": "自动清理早于该天数的日志与错误截图目录，默认 14 天，最小 1 天",
   "task_hoarding_duration": "囤积任务 X 分钟",
   "task_hoarding_duration_help": "能在收菜期间降低操作游戏的频率,任务触发后，等待 X 分钟，再一次性执行囤积的任务",
   "schedule_rule": "选择任务调度规则",
