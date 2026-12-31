@@ -153,9 +153,9 @@
     "itemName": "pass_auto_feed",
     "imageName": "climb_pass_auto_feed.png",
     "roiFront": "899,660,35,34",
-    "roiBack": "721,521,394,199",
+    "roiBack": "715,458,565,262",
     "method": "Template matching",
-    "threshold": 0.8,
+    "threshold": 0.72,
     "profile": "High",
     "description": "门票爬塔挂饼按钮"
   }

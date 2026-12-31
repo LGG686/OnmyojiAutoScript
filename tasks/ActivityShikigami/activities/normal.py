@@ -664,16 +664,12 @@ class NormalClimbAct:
     def _enter_climb_battle_by_fire(self, action_type: str) -> bool:
         click_times = 0
         miss_times = 0
+        refresh_times = 0
         max_times = random.randint(3, 5)
         while True:
             self.screenshot()
             if self.is_in_battle(False):
                 return True
-            if action_type == 'pass' and self.conf.general_config.pass_auto_feed \
-                    and not self.appear(self.I_TO_RECORDS):
-                entered = self._enter_pass_auto_feed_battle()
-                if entered:
-                    return True
             if click_times >= max_times:
                 logger.warning(f'{action_type} cannot enter battle, click reach max times')
                 raise ActivityResourceNotEnough
@@ -703,9 +699,19 @@ class NormalClimbAct:
                 self.device.click_record_clear()
                 click_times += 1
                 miss_times = 0
+                refresh_times = 0
                 logger.info(f'Try click fire, remain times[{max_times - click_times}]')
             elif self.interval_timer[fire_rule.name].reached():
                 # 节流窗口已过仍未命中才算一次未命中，并重新计时，避免刷帧把偶发抖动算进去
+                if refresh_times < self.MAX_FIRE_REFRESH:
+                    refreshed = self._fire_template(action_type, refresh=True)
+                    if refreshed is not None and refreshed.name != fire_rule.name:
+                        refresh_times += 1
+                        logger.info(
+                            f'Refresh {action_type} fire template after miss '
+                            f'[{refresh_times}/{self.MAX_FIRE_REFRESH}]'
+                        )
+                        continue
                 miss_times += 1
                 self.interval_timer[fire_rule.name].reset()
                 if miss_times >= self.MAX_FIRE_MISS:

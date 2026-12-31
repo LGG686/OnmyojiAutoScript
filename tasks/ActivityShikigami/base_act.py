@@ -1,6 +1,7 @@
 """式神活动三种玩法共用运行能力。"""
 
 import os
+import time
 from datetime import datetime
 
 import cv2
@@ -31,8 +32,10 @@ class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigami
     # 挑战按钮 OCR 候选文案：不同玩法页面按钮可能是「挑战」或「战斗」
     FIRE_KEYWORDS = ('挑战', '战斗')
     # 挑战按钮 OCR 引导后的模板缓存位置（log 目录已被 .gitignore 忽略，不会入库）
-    # 文件名必须带玩法和候选词序号：图像服务按模板路径缓存（默认 3600s），同名覆盖写不会生效
-    FIRE_TPL_FILE = './log/as_fire_tpl/as_fire_tpl_{}_{}.png'
+    # 文件名带玩法和候选词序号，并加入刷新时间戳：图像服务按模板路径缓存，同名覆盖写不会生效
+    FIRE_TPL_FILE = './log/as_fire_tpl/as_fire_tpl_{}_{}_{}.png'
+    # 缓存模板连续未命中时最多重新 OCR 的次数
+    MAX_FIRE_REFRESH = 2
     # 缓存模板相对识别框外扩的搜索余量
     FIRE_TPL_PAD = 20
     # 挑战按钮连续未命中多少轮后放弃，避免匹配不上时死循环
@@ -103,18 +106,22 @@ class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigami
             return True
         return False
 
-    def _fire_template(self, action_type: str):
+    def _fire_template(self, action_type: str, *, refresh: bool = False):
         """返回爬塔挑战按钮规则。
 
         一轮爬塔要打几百次，每轮都走 OCR 开销太大；而按钮在运行中不会变，
         所以用 OCR 认一次候选文案「挑战 / 战斗」，把识别到的位置裁成模板缓存，
         之后都走模板匹配。换玩法（action_type）时会重新 OCR 引导一次，
         所以各玩法按钮外观不同也能各自适配。
+
+        refresh=True 时忽略缓存重新 OCR，用于运行中页面外观变化导致缓存模板失效。
+        刷新失败时保留原缓存，返回 None。
         """
-        for keyword in self.FIRE_KEYWORDS:
-            rule = self._fire_tpls.get((action_type, keyword))
-            if rule is not None:
-                return rule
+        if not refresh:
+            for keyword in self.FIRE_KEYWORDS:
+                rule = self._fire_tpls.get((action_type, keyword))
+                if rule is not None:
+                    return rule
 
         matched_keyword = None
         area = None
@@ -140,7 +147,9 @@ class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigami
         x, y, w, h = area
         img_h, img_w = self.device.image.shape[:2]
         tpl_file = self.FIRE_TPL_FILE.format(
-            action_type, self.FIRE_KEYWORDS.index(matched_keyword) + 1
+            action_type,
+            self.FIRE_KEYWORDS.index(matched_keyword) + 1,
+            time.time_ns() // 1_000_000,
         )
         os.makedirs(os.path.dirname(tpl_file), exist_ok=True)
         cv2.imwrite(
@@ -158,20 +167,23 @@ class BaseAct(GameUi, GeneralBattle, SwitchSoul, BaseActivity, ActivityShikigami
             file=tpl_file,
             profile="High",
         )
+        for keyword in self.FIRE_KEYWORDS:
+            self._fire_tpls.pop((action_type, keyword), None)
         self._fire_tpls[(action_type, matched_keyword)] = rule
         logger.info(
             f'Climb fire template cached from ocr: {action_type} '
             f'keyword={matched_keyword} {(x, y, w, h)}'
+            f'{" (refreshed)" if refresh else ""}'
         )
         return rule
 
     def _exit_matcher(self):
         if self.current_action_type == 'fakegod':
             return self.I_FG_ACT_FIRE
-        if self.current_action_type == 'pass' and self.conf.general_config.pass_auto_feed:
-            # 挂饼模式不走挑战按钮 OCR，退出战斗后回到门票页时以静态挂饼按钮识别。
-            return self.I_PASS_AUTO_FEED
-        if self.current_action_type in ('boss', 'ap', 'pass', 'ap100'):
+        if self.current_action_type == 'pass':
+            # 用式神录入口判断已回到稳定的门票页；转场动画期间按钮未出现时不会提前命中。
+            return self.I_TO_RECORDS
+        if self.current_action_type in ('boss', 'ap', 'ap100'):
             # 复用 OCR 引导出来的挑战按钮模板；没有缓存时交给 general_battle 的 2 秒兜底
             for keyword in self.FIRE_KEYWORDS:
                 rule = self._fire_tpls.get((self.current_action_type, keyword))
