@@ -80,7 +80,13 @@ class BaseTask(GlobalGameAssets, CostumeBase):
         :return: 没有出现返回False, 其他True
         """
         image = self.device.image
-        appear_invitation = self.appear(self.I_G_ACCEPT)
+        # 协助弹窗位置会随堆叠/界面变化漂移，接受按钮没认出来时
+        # 拒绝/忽略按钮在也算弹窗出现，避免它挡住页面识别一直卡死。
+        appear_invitation = (
+            self.appear(self.I_G_ACCEPT)
+            or self.appear(self.I_G_REJECT)
+            or self.appear(self.I_G_IGNORE)
+        )
         if not appear_invitation:
             return False
         logger.info('Invitation appearing')
@@ -115,13 +121,35 @@ class BaseTask(GlobalGameAssets, CostumeBase):
                 raise ScriptError(f'Unknown friend invitation type: {invite_type}')
         if not click_button:
             raise ScriptError(f'Unknown click button type: {invite_type}')
-        while 1:
-            self.device.screenshot()
-            if not self.appear(target=click_button):
-                logger.info('Deal with invitation done')
-                break
+        # 有界处理：首选按钮认不出来时退到忽略/拒绝关掉弹窗，
+        # 不要无限循环，也不要把弹窗留给页面识别去卡死。
+        for _ in range(6):
             if self.appear_then_click(click_button, interval=0.8):
+                self.device.screenshot()
+                if not (
+                    self.appear(self.I_G_ACCEPT)
+                    or self.appear(self.I_G_REJECT)
+                    or self.appear(self.I_G_IGNORE)
+                ):
+                    logger.info('Deal with invitation done')
+                    break
                 continue
+            if self.appear(click_button):
+                # 按钮在但点击间隔没到，等一帧再点，不要误退到忽略。
+                self.device.screenshot()
+                continue
+            fallback = next(
+                (button for button in (self.I_G_IGNORE, self.I_G_REJECT)
+                 if button is not click_button and self.appear(button)),
+                None,
+            )
+            if fallback is None:
+                logger.warning('Invitation popup seen but no button matched')
+                break
+            logger.info(f'Fallback to {fallback.name} to close invitation')
+            click_button = fallback
+        else:
+            logger.warning('Invitation popup still present after retries')
         # 有的时候长战斗 点击后会取消战斗状态
         self.device.detect_record = detect_record
         # 如果接受邀请则立即执行悬赏任务
