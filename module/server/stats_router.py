@@ -20,6 +20,16 @@ stats_app = APIRouter(
 class BattleStatsResponse(BaseModel):
     count: int
     avg_duration_seconds: float
+    wins: int = 0
+    losses: int = 0
+
+
+class DraftRoundStatsResponse(BaseModel):
+    round: int
+    games: int
+    wins: int
+    losses: int
+    fan_wins: int | None = None
 
 
 class TaskRunStatsResponse(BaseModel):
@@ -27,12 +37,16 @@ class TaskRunStatsResponse(BaseModel):
     end_time: str
     duration_seconds: float
     battle: BattleStatsResponse | None = None
+    draft_rounds: list[DraftRoundStatsResponse] = Field(default_factory=list)
+    chess_ranks: list[int] = Field(default_factory=list)
 
 
 class TaskStatsResponse(BaseModel):
     run_count: int
     total_duration_seconds: float
     battle: BattleStatsResponse | None = None
+    draft_rounds: list[DraftRoundStatsResponse] = Field(default_factory=list)
+    chess_ranks: list[int] = Field(default_factory=list)
     runs: list[TaskRunStatsResponse] = Field(default_factory=list)
 
 
