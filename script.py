@@ -793,6 +793,7 @@ class Script:
 
     def _request_human_takeover(self, e: Exception, command: str) -> None:
         logger.critical(e)
+        self.save_error_log()
         self.exception_handler(e=e, command=command)
         logger.critical('Request human takeover')
         self.config.notifier.push(

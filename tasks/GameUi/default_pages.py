@@ -6,10 +6,7 @@ from tasks.ActivityShikigami.assets import ActivityShikigamiAssets
 from tasks.Component.GeneralInvite.assets import GeneralInviteAssets
 from tasks.Exploration.assets import ExplorationAssets
 from tasks.GameUi.action import conditional_action, sequence
-from tasks.GameUi.chess_battle import (
-    handle_chess_battle_page,
-    handle_chess_result_page,
-)
+from tasks.GameUi.chess_battle import handle_chess_battle_page
 from tasks.Pets.assets import PetsAssets
 from typing import Union
 
@@ -352,8 +349,9 @@ page_chess.connect(
     key="page_chess->page_entertainment",
 )
 
-# 棋局内页面属于全局异常恢复节点。任意任务启动时若停留在遗留棋局，
+# 棋局内战斗页属于全局异常恢复节点。任意任务启动时若停留在遗留棋局，
 # 导航器会先调用统一退出流程返回棋局大厅，再继续规划原目标页面。
+# 棋局结算页（page_chess_result）归属 tasks/Chess/page.py，仅 chess 任务作用域识别。
 page_chess_battle = Page(
     GameUiAssets.I_CHECK_CHESS_BATTLE,
     category="global",
@@ -363,25 +361,6 @@ page_chess_battle.connect(
     page_chess,
     handle_chess_battle_page,
     key="page_chess_battle->page_chess",
-)
-# 棋局可能在脚本已判定进入超时后才落到名次结算页。将全部既有结算
-# 标志注册为独立全局页面，使任何导航过程都能继续结算并返回大厅。
-page_chess_result = Page(
-    any_of(
-        GameUiAssets.I_CHESS_EXIT_TO_LOBBY,
-        GameUiAssets.I_CHESS_EXIT_TO_LOBBY_2,
-        ChessAssets.I_SHARE,
-        GameUiAssets.I_CHECK_CHESS_RANK,
-        GameUiAssets.I_CHESS_RANK_GOTO_LOBBY,
-        all_of(GlobalGameAssets.I_UI_REWARD, not_(GameUiAssets.I_CHECK_FRIENDS)),
-    ),
-    category="global",
-    priority=96,
-)
-page_chess_result.connect(
-    page_chess,
-    handle_chess_result_page,
-    key="page_chess_result->page_chess",
 )
 page_entertainment.connect(
     page_town,

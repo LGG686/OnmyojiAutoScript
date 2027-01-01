@@ -784,6 +784,14 @@ class GameUi(ChessBattleNavigationMixin, BaseTask, GameUiAssets):
             repeated_failure_transition_key = None
             repeated_failure_count = 0
 
+        def finish_on_timeout_fallback() -> bool:
+            """导航超时兜底：当前画面已满足目标页自身识别条件时，直接按到达收尾。"""
+
+            if not self.confirm_page(destination, skip_first_screenshot=False):
+                return False
+            logger.warning(f"Navigation timeout fallback: {destination} recognizer matched current screen")
+            return self._finalize_arrival(destination, confirm_wait, start_time)
+
         while True:
             current = self._refresh_current_page(destination, skip_first_screenshot)
             skip_first_screenshot = False
@@ -795,6 +803,8 @@ class GameUi(ChessBattleNavigationMixin, BaseTask, GameUiAssets):
                     last_detected_page_key = None
                     reset_repeated_transition_failures()
                 elif progress_timer.reached():
+                    if finish_on_timeout_fallback():
+                        return True
                     self._log_navigation_timeout(
                         destination,
                         last_path_signature=last_progress_signature,
@@ -823,6 +833,8 @@ class GameUi(ChessBattleNavigationMixin, BaseTask, GameUiAssets):
                     reset_repeated_transition_failures()
                     continue
                 if progress_timer.reached():
+                    if finish_on_timeout_fallback():
+                        return True
                     self._log_navigation_timeout(
                         destination,
                         last_path_signature=last_progress_signature,
@@ -865,6 +877,8 @@ class GameUi(ChessBattleNavigationMixin, BaseTask, GameUiAssets):
                 # _execute_transition 的到达等待已对目标页完成两帧确认，直接收尾返回，避免回环重复确认。
                 return self._finalize_arrival(destination, confirm_wait, start_time)
             if progress_timer.reached():
+                if finish_on_timeout_fallback():
+                    return True
                 self._log_navigation_timeout(
                     destination,
                     last_path_signature=last_progress_signature,

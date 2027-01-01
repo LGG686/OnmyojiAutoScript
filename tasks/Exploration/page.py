@@ -7,10 +7,13 @@ from tasks.GameUi.page import (all_of, any_of, page_battle, page_battle_prepare,
 from tasks.GameUi.page_definition import Page
 from tasks.GlobalGame.assets import GlobalGameAssets
 
-# 探索大地图 · 主线 tab（"章"字锚点，优先级高于 page_exploration 的兜底识别）
-page_mainline = Page(all_of(GameUiAssets.I_CHECK_EXPLORATION, ExplorationAssets.I_CHECK_MAIN_TITLE), priority=60)
+# 探索大地图只认 page_exploration：主线/玩法两个页签画面上 I_CHECK_EXPLORATION 都成立，
+# 判页时 page_exploration(优先级 50) 永远排在前面。下面两个页签页保留定义仅作为 goto 目标状态
+# （到达确认仍由目标页自己的标题锚点校验），不再参与自动判页。
+# 探索大地图 · 主线 tab（"章"字锚点）
+page_mainline = Page(all_of(GameUiAssets.I_CHECK_EXPLORATION, ExplorationAssets.I_CHECK_MAIN_TITLE), priority=40)
 # 探索大地图 · 玩法 tab（"御魂"标题锚点）
-page_gameplay = Page(all_of(GameUiAssets.I_CHECK_EXPLORATION, ExplorationAssets.I_CHECK_PLAY_TITLE), priority=60)
+page_gameplay = Page(all_of(GameUiAssets.I_CHECK_EXPLORATION, ExplorationAssets.I_CHECK_PLAY_TITLE), priority=40)
 
 
 def inherit_transitions(source: Page, *targets: Page) -> None:
@@ -63,6 +66,10 @@ page_gameplay.connect(page_mainline, ExplorationAssets.C_CLICK_MAIN_TITLE, key="
 # 导航缓存也会停在 page_exploration，tab 页必须从这里可达才能从庭院方向进入
 page_exploration.connect(page_mainline, ExplorationAssets.C_CLICK_MAIN_TITLE, key="page_exploration->page_mainline")
 page_exploration.connect(page_gameplay, ExplorationAssets.C_CLICK_PALY_TITLE, key="page_exploration->page_gameplay")
+
+# 页签态与探索大地图同屏等价：无需点击，回到 page_exploration 直接视为到达
+page_mainline.connect(page_exploration, lambda task: True, key="page_mainline->page_exploration")
+page_gameplay.connect(page_exploration, lambda task: True, key="page_gameplay->page_exploration")
 
 # tab 页继承大地图全部出口（回庭院、底部栏玩法入口等），此后 page_exploration 新增出边自动跟随
 inherit_transitions(page_exploration, page_mainline, page_gameplay)
