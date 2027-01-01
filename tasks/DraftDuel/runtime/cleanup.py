@@ -19,19 +19,33 @@ class DraftDuelCleanupMixin:
         self._publish_draft_abort(reason)
         self._finalize_round_stats(completed=False, reason=reason)
         deadline = time.monotonic() + 30
+        returned = False
         while True:
             self.device.stuck_record_clear()
             self.screenshot()
             if self.appear(GameUiAssets.I_CHECK_TOWN):
+                returned = True
                 break
             if time.monotonic() >= deadline:
-                raise TaskEnd(f'协同对弈{reason}，离队返回町中未确认')
+                break
+            if self.appear(self.I_WIN_FAN) or self.appear(self.I_UI_AWARD):
+                self._dismiss_round_report()
+                continue
+            if self._dismiss_draft_lobby_overlay() is True:
+                time.sleep(0.3)
+                continue
             handle_draft_duel_exit(self)
             time.sleep(0.3)
-        self.set_next_run(task='DraftDuel', finish=success, success=success)
+        if not returned:
+            logger.warning(f'协同对弈{reason}，离队返回町中未确认，结束本次任务')
+            self.save_error_log()
+        self.set_next_run(task='DraftDuel', finish=True, success=success)
         self._clear_draft_checkpoint()
-        self.config.notifier.push(title='协同对弈', content=f'{reason}，已离队返回町中并结束任务。')
-        raise TaskEnd(f'协同对弈{reason}，已离队返回町中')
+        if returned:
+            self.config.notifier.push(title='协同对弈', content=f'{reason}，已离队返回町中并结束任务。')
+            raise TaskEnd(f'协同对弈{reason}，已离队返回町中')
+        self.config.notifier.push(title='协同对弈', content=f'{reason}，离队返回町中未确认，已结束本次任务。')
+        raise TaskEnd(f'协同对弈{reason}，离队返回町中未确认')
 
     def _finish_member_wait_timeout(self):
         self._finish_wait_timeout('等待开始过长', '600秒内队长未开始')

@@ -5,9 +5,9 @@ from tasks.GlobalGame.assets import GlobalGameAssets
 
 def handle_draft_duel_exit(task):
     if task.appear(DraftDuelAssets.I_EXIT):
-        return task.appear_then_click(DraftDuelAssets.I_EXIT, interval=2)
+        return task.appear_then_click(DraftDuelAssets.I_EXIT, interval=1)
     if (task.appear(DraftDuelAssets.I_EXIT_MOMENT) or
             task.appear(DraftDuelAssets.I_EXIT_CANCEL)):
-        # 弹窗已打开，离队按钮单帧未识别时等待下一帧，不点暂离或背后的返回。
-        return False
-    return task.appear_then_click(GlobalGameAssets.I_UI_BACK_YELLOW, interval=3)
+        # 弹窗已打开但“离队”模板漏识别时，按模板位置点击离队按钮，避免一直等待。
+        return task.click(DraftDuelAssets.I_EXIT, interval=1)
+    return task.appear_then_click(GlobalGameAssets.I_UI_BACK_YELLOW, interval=1)

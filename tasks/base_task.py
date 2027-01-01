@@ -63,6 +63,38 @@ class BaseTask(GlobalGameAssets, CostumeBase):
         # 战斗次数相关
         self.current_count = 0  # 战斗次数
 
+    def save_error_log(self):
+        """保存最近截图与当前任务日志到 ./log/error/<script_name>_<timestamp_ms>。"""
+        import os
+        import re
+        from module.base.utils import save_image
+        from module.handler.sensitive_info import handle_sensitive_image, handle_sensitive_logs
+        from module.server.log_service import build_error_log_dir_name
+
+        if not self.config.script.error.save_error:
+            return
+        if not os.path.exists('./log/error'):
+            os.makedirs('./log/error', exist_ok=True)
+        config_name = self.config.config_name
+        folder_name = build_error_log_dir_name(config_name, int(time() * 1000))
+        folder = f'./log/error/{folder_name}'
+        logger.warning(f'Saving error: {folder}')
+        os.makedirs(folder, exist_ok=True)
+        for data in self.device.screenshot_deque:
+            image_time = datetime.strftime(data['time'], '%Y-%m-%d_%H-%M-%S-%f')
+            image = handle_sensitive_image(data['image'])
+            save_image(image, f'{folder}/{image_time}.png')
+        with open(logger.log_file, 'r', encoding='utf-8') as f:
+            lines = f.readlines()
+        start = 0
+        for index, line in enumerate(lines):
+            line = line.strip(' \r\t\n')
+            if re.match('^═{15,}$', line):
+                start = index
+        lines = handle_sensitive_logs(lines[max(0, start - 2):])
+        with open(f'{folder}/log.txt', 'w', encoding='utf-8') as f:
+            f.writelines(lines)
+
     def _is_oasaos(self) -> bool:
         """当前设备是否走 Oasaos 桥（手机虚拟屏）。
 
