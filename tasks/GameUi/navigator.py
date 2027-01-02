@@ -43,6 +43,10 @@ class GameUi(ChessBattleNavigationMixin, BaseTask, GameUiAssets):
 
     # 全局未知页关闭动作，所有任务共享。
     DEFAULT_UNKNOWN_CLOSERS = [
+        # 协助邀请弹窗会挡住庭院等页面识别，先忽略/拒绝关掉，
+        # 不要让后面的通用确认误点接受。
+        GlobalGameAssets.I_G_IGNORE,
+        GlobalGameAssets.I_G_REJECT,
         GlobalGameAssets.I_UI_CONFIRM,
         GlobalGameAssets.I_UI_CONFIRM_SAMLL,
         GlobalGameAssets.I_UI_BACK_RED,
@@ -689,7 +693,9 @@ class GameUi(ChessBattleNavigationMixin, BaseTask, GameUiAssets):
             是否成功触发某个关闭动作。
         """
 
-        self.maybe_screenshot(skip_first_screenshot)
+        # 强制新截图：screenshot() 会先处理协助邀请等突发弹窗，
+        # 复用旧帧会让弹窗继续挡住页面识别。
+        self.screenshot()
 
         # 客户端掉回登录态（掉线/被顶号）时页面上的标志全部不可信，点关闭动作
         # 没有意义，交回 Restart 处理（登录流程会关掉弹窗）
